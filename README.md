@@ -4,7 +4,9 @@ A browser calculator for the **work function minus electron affinity** descripto
 
 **D = W(surface) − EA(molecule)**, in electronvolts.
 
-Select a molecule and metal surface, inspect the source values, and compare the result with the paper's approximate 7 eV criterion. The app includes literature presets, custom inputs, sensitivity checks, an energy alignment diagram, pinned comparisons, CSV export, text copying, and printing.
+Search a molecule by formula, name, or CAS number, select an individual electron-affinity record, and compare **W − EA** with the paper's approximate 7 eV criterion. The app combines the eight original screening presets with a versioned **NIST CCCBDB electron-affinity catalogue**. Each experimental or calculated value keeps its own provenance; methods and basis sets are never averaged.
+
+The browser includes record-level method selection, source notes, experimental uncertainties, catalogue filters and pagination, full-snapshot and selected-species downloads, custom inputs, sensitivity checks, an energy diagram, pinned comparisons, and text/CSV/print exports.
 
 The app is a complete static website. It uses plain HTML, CSS, and JavaScript: no installation, build command, server, API key, or paid service is required to run it. Calculations and custom entries stay in your browser. Source links open external reference websites.
 
@@ -19,7 +21,16 @@ Opening the HTML directly is sufficient. Node.js and Git are only needed for the
 
 ## Use the calculator
 
-Choose a molecular preset and a surface preset. Check the displayed method and source before interpreting the result. The presets contain eight molecules and selected clean single-crystal metal surfaces; this is a curated dataset, not a complete chemistry database.
+1. Search the **Gas-phase molecule** field using a formula such as `H2S` or `H₂S`, a species name, or a CAS number with or without hyphens. Select the exact species; isomers are distinguished by their source identity, not merged by formula.
+2. Select an **Electron-affinity record**. The method/basis search narrows this list. Open **Record details & source notes** to inspect the reported value, uncertainty, definition, ZPE convention, and provenance.
+3. Select a clean metal surface and inspect its work function and source.
+4. Compare alternative records by adding each result to the comparison table. The table and its CSV retain the method actually selected.
+
+The eight historical presets retain their original defaults, including H₂O, HCl, and CH₄'s special methods. For an additional species, the default is a usable **G4** record when available, then an **experimental** record. If neither exists, you must choose a calculated record explicitly. Values flagged as extreme, or outside the calculator's ±20 eV safeguard, cannot become defaults. The app never chooses an arbitrary HF result or averages available calculations.
+
+An experimental fallback is a practical input-selection policy, not a claim that it reproduces the paper's mainly calculated EA convention. The result and exports label alternative inputs. The approximately 7 eV relationship has not been recalibrated for each new method or species.
+
+Atoms appear in a separate catalogue tab and can be enabled in the selector using **Include atoms**. Their numerical differences are available, but the molecular dissociative-chemisorption criterion is suppressed. A custom species-type control preserves this distinction when editing an atomic value.
 
 For a species or surface that is missing, use the custom option and enter a referenced value. Optional source/method fields preserve the citation in your exported result. Editing a preset energy automatically marks it as custom and clears the inherited source and range. Enter **signed electron affinities**: a negative affinity remains negative. For example, `5.07 - (-1.162)` is `6.232`, not `3.908`. All energies and sensitivity inputs use eV.
 
@@ -47,7 +58,58 @@ The default **±0.25 eV borderline band is an app setting**, chosen to make prox
 
 Optional ± inputs describe sensitivity to the supplied energies. The app combines them conservatively by adding their magnitudes, rather than assuming independent Gaussian errors. A missing uncertainty means unknown, not exactly zero. Treat a range based on only one known input as partial.
 
-The app performs arithmetic and applies transparent rules. It does not run DFT, predict unknown affinities with AI, scrape databases, or automatically establish whether a new chemical system belongs to the paper's domain. See [DATA.md](DATA.md) for provenance, method exceptions, and limitations.
+At runtime the app performs local arithmetic and applies transparent rules. It does not run DFT, predict missing affinities, request NIST pages from a visitor's browser, or automatically establish whether a new chemical system belongs to the paper's domain. A separate maintainer script retrieves and validates the source snapshot. See [DATA.md](DATA.md) for provenance, method exceptions, and limitations.
+
+## Browse and download the CCCBDB data
+
+The **Electron affinities** section has separate Molecules, Atoms, and Surfaces tabs. Filter EA records by experimental/calculated/original value type, method, basis set, and text. Only 30 rows are rendered per page. **Use** loads that exact record into the calculator. Search and switching records do not request any external database.
+
+| Download | Contents |
+| --- | --- |
+| CCCBDB snapshot JSON | The complete *included snapshot*, with species, records, coverage metadata, source conventions, and limitations |
+| CCCBDB snapshot CSV | Every imported record, preserving numerical EA, original printed value, uncertainty, method/basis identifiers, source URL, reference code/DOI, overview precision source and original table text, quality flags, snapshot date, and coverage status |
+| Selected species JSON/CSV | All included records for the selected species, including its preserved historical preset where applicable; JSON also identifies the selected record |
+| Comparison CSV / result text | The numerical inputs and unrounded result/range endpoints actually used, source method and basis, uncertainties, interpretation, and snapshot provenance/completeness |
+| [Public source cache package](data/cccbdb-package.json) | Verified small file parts restore the ZIP containing 408 cached source pages and their manifest; see the restore command below |
+
+### Included snapshot: 2026-11-28
+
+| Coverage | Included data |
+| --- | --- |
+| Calculated EA records | **44,171**, from **192 / 192** calculated overview pages |
+| Calculated methods and bases | **47** method IDs; **33** explicit basis sets, plus methods with predefined bases |
+| Experimental reference records | **129**, from retrieved experimental tables and calculated-page reference headers |
+| Total EA records | **44,300** |
+| Distinct species | **203**: **169 molecules** and **34 atoms** |
+| Molecular EA records | **36,203**: **36,100 calculated** and **103 experimental** |
+| Atomic EA records | **8,097**: **8,071 calculated** and **26 experimental** |
+| Experimental page audit | **214 / 1,583** checked: **74** with an EA, **140** without one |
+| Experimental pages still unchecked | **1,369** |
+
+The calculated overview audit is complete under CCCBDB's default method settings. **Experimental coverage remains incomplete:** NIST returned HTTP 429 during the extended scan, and the importer stopped requests. Accordingly, `metadata.complete` and `coverage.experimentalComplete` are `false`, while `coverage.overviewComplete` is `true`. The catalogue contains **11 experimental-only species**, which would have been missed by importing only the calculated index. It also retains and flags **95** extreme calculated source entries rather than deleting them or using them as automatic screening defaults.
+
+A download of the included snapshot must not be described as every EA in the entire CCCBDB unless the coverage audit supports that claim. The generated [manifest](data/cccbdb-manifest.json) and metadata in the site's **CCCBDB snapshot JSON** download are authoritative for the number of source pages checked, missing pages, records, molecules, and atoms. The 44,300 imported records exclude the eight preserved historical presets. The browser displays an **incomplete snapshot** banner whenever the manifest coverage flags are false. If the snapshot cannot load, it explicitly falls back to the original eight presets.
+
+### Coverage and scientific distinctions
+
+The calculated importer enumerates the species in NIST's [calculated EA index](https://cccbdb.nist.gov/elecaff1x.asp) and reads every nonblank numerical method/basis cell on each successfully retrieved overview page under the source's default method settings. These include predefined composite methods, standard basis sets, and effective-core-potential tables. The optional single-point-ion setting and other session-option variants were not audited. Blank cells remain unavailable. Record counts reflect distinct source cells, not the number of chemically independent experiments.
+
+Experimental references displayed on those overview pages and the separately audited experimental-species scan have their own coverage information. The full import enumerates NIST's [neutral-species inventory](https://cccbdb.nist.gov/getgroupx.asp) with `ion=noion` and checks each neutral species' experimental page for an EA, including species without calculated affinities. A page checked with no EA is distinct from a page that was never retrieved. **Completing the calculated index does not establish that the experimental inventory is complete.** Temporary source access failures or an unfinished scan must remain visible in the manifest; they are not filled with estimates. This repository is designed to resume from cached source pages and expand that coverage.
+
+Calculated molecular overview values use the source's **unscaled vibrational zero-point energy** convention. The importer does not turn them into vertical attachment energies and does not automatically import every scaled-ZPE variant from calculation-detail pages. Experimental results remain identified as experimental; their definitions and source notes should be inspected before comparisons.
+
+The source itself contains extreme calculated numbers, including some with magnitudes far above ordinary molecular electron affinities. They are preserved for traceability and export, flagged with `extreme-source-value`, and excluded from defaults and calculator screening outside ±20 eV. The bound is an application safeguard, not a physical validation test for values inside it. See [DATA.md](DATA.md) for the full contract.
+
+## Update this existing GitHub Pages site
+
+The project is hosted at [mathtoriyama.github.io/gga-surface-check](https://mathtoriyama.github.io/gga-surface-check/) from [mathtoriyama/gga-surface-check](https://github.com/mathtoriyama/gga-surface-check).
+
+1. Pull or upload the changed files to the existing repository, keeping `index.html` at the root and the generated snapshot files under `data/`.
+2. Keep `data.js`, every generated `data/cccbdb-ea.part-*.js` file, `data/cccbdb-ea.js`, `catalog.js`, `model.js`, and `app.js` in the script order used by `index.html`. The importer maintains the marked script block automatically.
+3. Commit the complete update to the branch configured for Pages, currently the intended `main` / `/(root)` setup. The site has no backend or build service to configure.
+4. Check the repository's Pages deployment, then reload the public site with **Ctrl+F5**. Confirm H₂S/Fe(110) is still **6.232 eV**, inspect the coverage banner/counts, select an alternative EA, and verify a comparison export.
+
+The following section also describes setting up a separate new copy.
 
 ## Publish on GitHub Pages: browser-only steps
 
@@ -61,7 +123,7 @@ Sign in at [github.com](https://github.com/), open the **+** menu, and choose **
 
 On the empty repository page, select the link to **upload an existing file**. If files already exist, choose **Add file → Upload files**.
 
-In File Explorer, open the extracted folder that contains `index.html`. Drag its **contents** into the GitHub upload area, including the `tests` folder. Upload the files, not the ZIP and not the outer `gga-surface-check` folder. The file list at the repository's top level must show `index.html` directly. [GitHub's upload instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=windows) explain the upload and commit controls.
+In File Explorer, open the extracted folder that contains `index.html`. Drag its **contents** into the GitHub upload area, including the `data`, `scripts`, and `tests` folders. The loader `data/cccbdb-ea.js` and all `data/cccbdb-ea.part-*.js` files are required for the expanded catalogue. Keep the included binary `.part` files intact. Upload the extracted project contents, not the outer project ZIP or the outer `gga-surface-check` folder. The file list at the repository's top level must show `index.html` directly. [GitHub's upload instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository?platform=windows) explain the upload and commit controls.
 
 Use a commit message such as `Add GGA Surface Check`, select the option to commit to **main**, and complete the commit.
 
@@ -95,7 +157,7 @@ Edit the local files, preview `index.html`, then upload the changed files to the
 | --- | --- |
 | A 404 page | Confirm Pages uses `main` and `/(root)`, and that `index.html` is at the repository's top level. Check the repository's **Actions** tab for deployment status. |
 | A README appears instead of the app | Confirm `index.html` was uploaded to the publishing root, not inside an extra folder. |
-| Styling or controls are missing | Confirm `styles.css`, `app.js`, `data.js`, and `model.js` are alongside `index.html`, with unchanged capitalization. |
+| Styling or controls are missing | Confirm `styles.css`, `app.js`, `data.js`, `catalog.js`, and `model.js` are alongside `index.html`, and that `data/cccbdb-ea.js` and all its `cccbdb-ea.part-*.js` files exist with unchanged capitalization. |
 | An older version remains visible | Wait for deployment to finish, then press **Ctrl+F5** to reload. |
 | Copying is blocked locally | Use text selection or CSV export. Clipboard permissions can differ when opening local HTML. |
 
@@ -120,25 +182,100 @@ Then enable Pages using `main` and `/(root)` as above. These commands assume the
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page content and controls |
-| `styles.css` | Responsive layout and print styles |
-| `app.js` | Browser interactions, comparison table, and exports |
-| `data.js` | Curated values and references |
-| `model.js` | Descriptor and sensitivity calculations |
-| `favicon.svg` | Site icon |
-| `DATA.md` | Scientific provenance and data conventions |
-| `tests/model.test.cjs` | Optional model tests |
-| `.nojekyll` | Static publishing marker |
+| `index.html`, `styles.css` | Accessible controls, responsive layout, and print styles |
+| `app.js` | Local interactions, record selection, comparisons, and exports |
+| `data.js` | Preserved historical molecular presets, clean-surface values, and literature references |
+| `catalog.js` | CAS-based merge, method-aware default selection, and searchable record catalogue |
+| `model.js` | Descriptor arithmetic, sensitivity intervals, and molecular/surface scope |
+| `data/cccbdb-ea.json.gz.*.part` | Versioned gzip parts that restore the full JSON source snapshot and coverage metadata |
+| `data/cccbdb-ea.part-*.js`, `data/cccbdb-ea.js` | Ordered browser data parts and synchronous loader, using classic scripts for `file://` compatibility |
+| `data/cccbdb-manifest.json` | Source audit, coverage, cached-page hashes, and dataset hash |
+| `data/cccbdb-source-cache.zip.*.part` | Versioned parts restoring public HTML responses and their source manifest |
+| `data/cccbdb-package.json`, `data/cccbdb-scripts.html` | Ordered part hashes/sizes and the generated browser script block |
+| `scripts/import_cccbdb.py` | Reproducible source import and validation |
+| `scripts/restore_cccbdb_files.py` | Standard-library-only restoration and hash verification of full JSON and ZIP files |
+| `scripts/requirements.txt` | Python import dependencies: `requests` and `lxml` |
+| `tests/` | Model, catalogue, snapshot, and importer checks where included |
+| `DATA.md` | Source definitions, scientific interpretation, schema, and coverage rules |
+| `.nojekyll` | Optional static Pages publishing marker |
 
-To add a documented preset, edit `data.js` with a text/code editor. Follow a neighboring record rather than changing the schema. Molecular records include an ID, label, formula, name, signed `ea`, uncertainty, method, source information, and a note. Surface records include an ID, label, element, facet, `workFunction`, uncertainty, source information, and a note. References belong in `sources`; record the data version and verification date consistently. Use `null` for unknown uncertainty. Preserve surface reconstruction labels and the actual calculation method, including exceptions to G4.
+### Reproduce or resume the source snapshot
 
-After editing, reopen the app, select the changed preset, and check its number, source, and signed subtraction. If Node.js is installed, run the optional tests from the extracted folder:
+Python is needed only to maintain the data; visitors need no Python runtime. From the repository root, install the small importer dependencies in an environment of your choice:
 
 ```powershell
-node --test tests/model.test.cjs
+python -m pip install -r scripts/requirements.txt
 ```
 
-No dependency installation is required. A passing arithmetic test does not validate a newly entered scientific source; verify the reference separately.
+First, reconstruct and verify the full JSON and source ZIP from the versioned small parts. The restore helper uses only the Python standard library and makes no network requests:
+
+```powershell
+python scripts/restore_cccbdb_files.py
+```
+
+It writes `data/cccbdb-ea.json` and `data/cccbdb-source-cache.zip`. These large local conveniences are ignored by Git; the versioned package contains all their bytes losslessly. The site's **CCCBDB snapshot JSON/CSV** buttons also provide full data downloads without running Python. Every part and reconstructed file is checked against the [package manifest](data/cccbdb-package.json).
+
+Then unpack the restored source archive into a **fresh** local cache directory. Run this once; do not overwrite a working cache containing newer responses:
+
+```powershell
+python -m zipfile -e data/cccbdb-source-cache.zip .cache/cccbdb
+```
+
+The archive has the expected source filenames at its root. The command therefore creates paths such as `.cache/cccbdb/elecaff1x.asp.html` and `.cache/cccbdb/exp2-12385136.html`, without an extra enclosing folder. It includes 192 calculated pages, 214 experimental pages, two inventories, and `source-manifest.json`; it contains no credentials or session files.
+
+To reproduce the **included partial snapshot** entirely offline, preserving its snapshot date:
+
+```powershell
+python scripts/import_cccbdb.py --cache .cache/cccbdb --output data --offline --allow-partial --date 2026-11-28
+```
+
+This reproduces the 44,300 included records and the explicit 214 / 1,583 experimental coverage; it does not fetch the missing pages. The source archive supports the same generated JSON and dataset hash as the published snapshot when used with this importer revision.
+
+To **resume the unfinished audit after NIST permits access**, reuse that same cache, with one worker and a minimum ten-second gap between source requests:
+
+```powershell
+python scripts/import_cccbdb.py --cache .cache/cccbdb --workers 1 --request-interval 10
+```
+
+The default import audits the calculated index **and the complete neutral experimental-species inventory**. This can be a substantial maintenance job; it is never run for a site visitor. The resume command reuses the completed calculated pages and checked experimental pages, then requests missing pages. It does not request the known 140 no-EA pages again. A successful complete run regenerates the browser parts/loader, compressed JSON parts, source ZIP parts, manifests, and `index.html` script block together and removes the incomplete status through the audit results.
+
+`--refresh` requests cached pages again; use it only for an intentional new source check. Keep the working `.cache` directory out of published commits; the versioned ZIP parts deliberately contain only public source responses and their manifest. If NIST reports a temporary ban, throttling, or access failure, stop live requests and wait for service access to return. Reusing the cache is the supported way to resume; do not repeatedly retry or change routes to bypass a block.
+
+After the cache is complete, a strict offline rebuild without the partial option is:
+
+```powershell
+python scripts/import_cccbdb.py --cache .cache/cccbdb --offline --date YYYY-MM-DD
+```
+
+Replace the date with the actual date of the source snapshot. The normal command fails when required pages are missing; it does not label an incomplete cache as complete. `--output` selects a different generated-output folder for development and always emits `cccbdb-scripts.html` with the required script order. When the output is the site's `data` folder, the marked block in the adjacent `index.html` is updated automatically. The experimental and calculated audits are both run by default; inspect their separate completion flags.
+
+If a temporary source-access problem prevents completing the audit, an explicitly partial **offline** snapshot can be prepared without making another network request:
+
+```powershell
+python scripts/import_cccbdb.py --cache .cache/cccbdb --offline --allow-partial --date YYYY-MM-DD
+```
+
+`--allow-partial` is accepted only with `--offline`. It records `metadata.complete: false`, exact missing-source lists, and separate parsed/expected counts. The app displays the incomplete-coverage warning. This option is for an honestly labeled partial artifact, not a way to certify database completeness. Remove the partial status only through a subsequent successful complete audit. A source HTTP 429 stops the live importer and preserves the cache.
+
+Review the generated metadata and manifest before publishing. Inspect new extreme values and changed source definitions. Commit all generated part files, loader, manifests, script block, and corresponding documentation together, so the live app and downloads describe the same snapshot. Each browser part is at most 400,000 bytes; each binary part is at most 300,000 bytes. The restored full JSON and ZIP remain local and untracked. Do not hand-edit generated records to remove inconvenient source values.
+
+Historical screening presets and surface records remain in `data.js`. Update them only after checking a specific source, preserve the paper's exceptions and reconstruction labels, and use `null` for unknown uncertainty. Adding a new CCCBDB record does not authorize replacing a historical paper value.
+
+### Run the checks
+
+The JavaScript tests need Node.js but no package installation:
+
+```powershell
+node --test tests/*.test.cjs
+```
+
+The importer tests use Python with the dependencies above:
+
+```powershell
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+Tests verify parsing, data identity, source-cell coverage where available, default selection, signed subtraction, precision preservation, uncertainty handling, and scope. They do not validate the accuracy of the underlying quantum-chemistry calculations or extend the empirical criterion to additional chemistry.
 
 ## Scientific references
 

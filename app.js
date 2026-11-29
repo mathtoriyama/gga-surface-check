@@ -3,17 +3,22 @@
   'use strict';
 
   const $ = id => document.getElementById(id);
-  const data = window.GGA_DATA;
+  const referenceData = window.GGA_DATA;
   const model = window.GGAModel;
-  if (!data || !model) {
+  const catalogAPI = window.GGACatalog;
+  if (!referenceData || !model || !catalogAPI) {
     $('load-error').hidden = false;
     return;
   }
 
+  const snapshot = window.GGA_CCCBDB;
+  const catalog = catalogAPI.create(referenceData, snapshot);
+  const data = { ...referenceData, molecules: catalog.species };
+  $('catalog-load-error').hidden = catalog.available;
   const molecules = new Map(data.molecules.map(item => [item.id, item]));
   const surfaces = new Map(data.surfaces.map(item => [item.id, item]));
   const sources = new Map(data.sources.map(item => [item.id, item]));
-  const state = { moleculeId: 'h2s', surfaceId: 'fe-110', comparisons: [], nextComparisonId: 1, referenceType: 'molecules', current: null };
+  const state = { moleculeId: 'h2s', surfaceId: 'fe-110', comparisons: [], nextComparisonId: 1, referenceType: 'molecules', current: null, recordId: null, referencePage: 0 };
   const fields = {
     molecule: $('molecule-select'), surface: $('surface-select'), affinity: $('affinity'), workFunction: $('work-function'),
     affinityUncertainty: $('ea-uncertainty'), workFunctionUncertainty: $('wf-uncertainty'),
@@ -26,8 +31,17 @@
   function text(id, value) { $(id).textContent = value; }
   function decimal(value, places = 3) { return Number(value).toFixed(places).replace(/^-0(?=\.0+$)/, '0'); }
   function signed(value, places = 3) { return decimal(value, places).replace('-', '−'); }
+  function sensitivityRange(lower, upper, separator = ' to ') {
+    const halfWidth = (upper - lower) / 2;
+    // Keep ordinary ranges concise, but resolve small experimental half-widths.
+    const places = halfWidth > 0 ? Math.min(8, Math.max(3, Math.ceil(-Math.log10(halfWidth) - 1e-10))) : 3;
+    const low = signed(lower, places), high = signed(upper, places);
+    // At the eight-decimal display limit, retain a nonzero width explicitly.
+    if (halfWidth > 0 && low === high) return signed(lower + halfWidth, 8) + ' ± ' + halfWidth.toExponential(2).replace('e-', 'e−');
+    return low + separator + high;
+  }
   function optional(value) { return value === '' ? null : Number(value); }
-  function normalize(value) { return String(value).toLowerCase().replace(/[₀₁₂₃₄₅₆₇₈₉]/g, char => '₀₁₂₃₄₅₆₇₈₉'.indexOf(char)).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  const normalize = catalogAPI.normalize;
   function shortSource(record) { return sources.get(record.sourceId)?.label || 'User-supplied value'; }
   function conditionLabel(condition) { return { clean: 'Clean, bare metal', covered: 'Oxidized or adsorbate-covered', unknown: 'Other interface / unknown' }[condition] || condition; }
 
@@ -41,8 +55,11 @@
   }
 
   function populateSelectors() {
-    for (const item of data.molecules) fields.molecule.add(new Option(item.label, item.id));
-    fields.molecule.add(new Option('Custom value…', 'custom'));
+    populateMoleculeOptions();
+    for (const [id,key] of [['data-method','method'],['data-basis','basis']]) {
+      const values = [...new Set(catalog.allRecords.map(item => item.record[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+      for (const value of values) $(id).add(new Option(value,value));
+    }
     const grouped = new Map();
     for (const item of [...data.surfaces].sort((a, b) => a.label.localeCompare(b.label))) {
       if (!grouped.has(item.element)) {
@@ -56,22 +73,110 @@
     fields.surface.add(new Option('Custom value…', 'custom'));
   }
 
-  function chooseMolecule(id) {
+  function activeRecord() {
+    return molecules.get(state.moleculeId)?.records.find(record => record.id === state.recordId) || null;
+  }
+
+  function activeMolecule() {
+    const species = molecules.get(state.moleculeId), record = activeRecord();
+    if (!species || !record) return null;
+    const { records, searchText, ...identity } = species;
+    const { id: recordId, kind: eaKind, searchText: ignored, ...value } = record;
+    return { ...identity, ...value, id: species.id, kind: species.kind, recordId, eaKind,
+      method: record.displayMethod || record.method, scopeNote: recordContext(species,record) };
+  }
+
+  function extremeSource(record) { return Boolean(record && ((record.qualityFlags || []).includes('extreme-source-value') || Math.abs(record.ea) > 20)); }
+
+  function recordContext(species,record) {
+    if (!species.records.length) return 'CCCBDB lists this species but supplies no numerical EA in the imported tables. A sourced custom value is required.';
+    if (extremeSource(record)) return 'Extreme value retained exactly as printed in CCCBDB. It is outside the calculator’s −20 to +20 eV input safeguard and is unavailable for screening; inspect the original calculation.';
+    if (species.kind === 'atom') return 'Atomic affinity: a numerical W − EA comparison only. The molecule–metal dissociative-chemisorption criterion does not apply to atoms.';
+    if (!record) return 'No usable automatic default is available. Choose a calculated record explicitly and inspect its method and basis set.';
+    if (record.kind === 'reference') return species.id === 'h2s' ? 'Preserved H₂S extension using the paper’s G4 selection approach. This pair is an extrapolation of the screening criterion.' : 'Original screening input retained from the Gerrits supporting information, including its stated method and exceptions.';
+    if (record.kind === 'experimental') return 'Experimental EA selected. The paper mainly used calculated affinities; this is an alternative input, and the ~7 eV trend has not been recalibrated for this choice.';
+    if (record.method === 'G4') return 'CCCBDB G4 input selected using the paper’s general method preference. Applying the criterion to an additional species or pair is an extrapolation.';
+    return 'Alternative calculated EA selected. Method and basis set can change W − EA substantially; the paper’s ~7 eV trend has not been recalibrated for this choice.';
+  }
+
+  function populateMoleculeOptions() {
+    const query = $('molecule-search').value;
+    const includeAtoms = $('include-atoms').checked;
+    const rows = data.molecules.filter(item => (includeAtoms || item.kind !== 'atom') && catalogAPI.matches(item.searchText,query));
+    fields.molecule.replaceChildren();
+    const selected = molecules.get(state.moleculeId);
+    if (selected && !rows.includes(selected)) {
+      const group = document.createElement('optgroup'); group.label = 'Current selection';
+      group.append(new Option(selected.label,selected.id)); fields.molecule.append(group);
+    }
+    const groups = new Map();
+    for (const item of rows) {
+      const title = item.kind === 'atom' ? 'Atoms · numerical comparison only' : item.records.some(r=>r.kind==='reference') ? 'Original screening presets' : 'CCCBDB molecules';
+      if (!groups.has(title)) {const group=document.createElement('optgroup');group.label=title;groups.set(title,group);fields.molecule.append(group);}
+      groups.get(title).append(new Option(item.label + (item.cas ? ' · '+item.cas : ''),item.id));
+    }
+    fields.molecule.add(new Option('Custom value…','custom'));
+    fields.molecule.value = state.moleculeId;
+    text('molecule-search-status',rows.length.toLocaleString()+' matching species');
+  }
+
+  function recordLabel(record) {
+    const type = {reference:'Screening preset',experimental:'Experimental',calculated:'Calculated'}[record.kind] || record.kind;
+    return (extremeSource(record) ? 'Flagged source value · ' : '') + type + ' · ' + (record.displayMethod || record.method) + ' · ' + (record.eaText ?? String(record.ea)) + ' eV';
+  }
+
+  function populateRecordOptions() {
+    const species = molecules.get(state.moleculeId), select = $('ea-record-select');
+    select.replaceChildren();
+    if (!species) return;
+    select.disabled = species.records.length === 0;
+    select.add(new Option('Choose an EA record…',''));
+    const match = catalogAPI.matcher($('ea-record-search').value);
+    const rows = species.records.filter(record => match(record.searchText));
+    const current = activeRecord();
+    if (current && !rows.includes(current)) {
+      const group=document.createElement('optgroup');group.label='Current selection';group.append(new Option(recordLabel(current),current.id));select.append(group);
+    }
+    const groups = new Map();
+    for (const record of rows) {
+      const title = {reference:'Preserved screening preset',experimental:'Experimental values',calculated:'Calculated values'}[record.kind] || record.kind;
+      if (!groups.has(title)) {const group=document.createElement('optgroup');group.label=title;groups.set(title,group);select.append(group);}
+      groups.get(title).append(new Option(recordLabel(record),record.id));
+    }
+    select.value = state.recordId || '';
+    text('ea-selection-note',current ? rows.length.toLocaleString()+' matching records · '+species.records.length.toLocaleString()+' available. Select a value to compare methods.' : recordContext(species,null));
+  }
+
+  function chooseRecord(id) {
+    const species = molecules.get(state.moleculeId);
+    const record = species?.records.find(item=>item.id===id);
+    state.recordId = record ? record.id : null;
+    fields.affinity.value = record ? record.ea : '';
+    fields.affinityUncertainty.value = record ? record.uncertainty ?? '' : '';
+    populateRecordOptions();
+    refreshSourceLines();
+  }
+
+  function chooseMolecule(id,recordId) {
+    const previous = activeMolecule();
     if (id === 'custom') {
-      const previous = molecules.get(state.moleculeId);
       if (previous) $('custom-molecule').value = previous.formula;
+      $('custom-molecule-kind').value = molecules.get(state.moleculeId)?.kind || $('custom-molecule-kind').value || 'molecule';
       fields.affinityUncertainty.value = '';
       $('custom-molecule-source').value = '';
-    } else {
-      const item = molecules.get(id);
-      if (!item) return;
-      fields.affinity.value = item.ea;
-      fields.affinityUncertainty.value = item.uncertainty ?? '';
-    }
+      state.recordId = null;
+    } else if (!molecules.has(id)) return;
     state.moleculeId = id;
-    fields.molecule.value = id;
+    if (molecules.get(id)?.kind === 'atom') $('include-atoms').checked = true;
+    populateMoleculeOptions();
     $('custom-molecule-wrap').hidden = id !== 'custom';
-    refreshSourceLines();
+    $('ea-record-controls').hidden = id === 'custom';
+    $('ea-provenance').hidden = id === 'custom';
+    $('ea-record-search').value = '';
+    if (id !== 'custom') chooseRecord(recordId || molecules.get(id).defaultRecordId);
+    else refreshSourceLines();
+    $('download-species-json').disabled = id === 'custom';
+    $('download-species-csv').disabled = id === 'custom';
   }
 
   function chooseSurface(id) {
@@ -93,7 +198,8 @@
   }
 
   function refreshSourceLines() {
-    const molecule = molecules.get(state.moleculeId);
+    const molecule = activeMolecule();
+    const species = molecules.get(state.moleculeId);
     const surface = surfaces.get(state.surfaceId);
     const moleculeLine = $('molecule-source');
     const surfaceLine = $('surface-source');
@@ -103,9 +209,17 @@
       moleculeLine.append(document.createTextNode(molecule.method + ' · '), link('View source', molecule.sourceUrl));
       moleculeLine.title = molecule.note;
     } else {
-      moleculeLine.textContent = 'Custom input · method and reliability supplied by you';
+      moleculeLine.textContent = species ? 'Choose an EA record to load its value and provenance.' : 'Custom input · method and reliability supplied by you';
       moleculeLine.removeAttribute('title');
     }
+    const details = $('ea-record-details'); details.replaceChildren();
+    if (molecule) {
+      const entries = [['Species',species.name + (species.cas ? ' · CAS '+species.cas : '')],['Value type',{reference:'Preserved screening preset',experimental:'Experimental',calculated:'Calculated'}[molecule.eaKind]],['Method / basis',molecule.method],['Method details',molecule.methodDescription],['Definition',molecule.definition],['Reported EA',(activeRecord().eaText ?? String(molecule.ea))+' eV'],['Reported ±',molecule.uncertainty === null ? 'Not reported; uncertainty unknown' : (molecule.uncertaintyText ?? String(molecule.uncertainty))+' eV'],['ZPE convention',molecule.zpe || 'See the source and record notes'],['Reference code',molecule.referenceCode || molecule.referenceId],['Reference DOI',molecule.referenceDoi],['Experimental-table EA text',molecule.tableEaText ? molecule.tableEaText+' eV' : ''],['Experimental-table uncertainty text',molecule.tableUncertaintyText ? molecule.tableUncertaintyText+' eV' : ''],['Overview uncertainty text',molecule.overviewUncertaintyText ? molecule.overviewUncertaintyText+' eV' : ''],['Reference',typeof molecule.reference === 'string' ? molecule.reference : molecule.reference ? JSON.stringify(molecule.reference) : 'See linked source'],['Source notes',molecule.note],['Screening interpretation',molecule.scopeNote]];
+      const list=document.createElement('dl');
+      for (const [title,value] of entries) {if(!value)continue;const dt=document.createElement('dt');dt.textContent=title;const dd=document.createElement('dd');dd.textContent=value;list.append(dt,dd);}
+      if (molecule.overviewUrl) {const dt=document.createElement('dt');dt.textContent='Precision source';const dd=document.createElement('dd');dd.append(link('CCCBDB overview',molecule.overviewUrl));list.append(dt,dd);}
+      details.append(list);
+    } else if (species) details.textContent = recordContext(species,null);
     if (surface) {
       const kind = surface.id === 'pt-211' ? 'Empirical + LDA estimate · ' : 'Recommended clean-surface value · ';
       surfaceLine.append(document.createTextNode(kind), link('View source', surface.sourceUrl));
@@ -121,15 +235,15 @@
       workFunction: fields.workFunction.value, affinity: fields.affinity.value,
       workFunctionUncertainty: fields.workFunctionUncertainty.value, affinityUncertainty: fields.affinityUncertainty.value,
       threshold: fields.threshold.value, borderlineWidth: fields.borderlineWidth.value,
-      surfaceCondition: fields.surfaceCondition.value
+      surfaceCondition: fields.surfaceCondition.value, molecularKind: state.moleculeId === 'custom' ? $('custom-molecule-kind').value : molecules.get(state.moleculeId)?.kind || 'molecule'
     };
   }
 
   function currentRecord(result) {
-    const selectedMolecule = molecules.get(state.moleculeId);
+    const selectedMolecule = activeMolecule();
     const selectedSurface = surfaces.get(state.surfaceId);
     const molecule = selectedMolecule ? { ...selectedMolecule } : {
-      id: 'custom', formula: $('custom-molecule').value.trim() || 'Custom molecule',
+      id: 'custom', kind: $('custom-molecule-kind').value, formula: $('custom-molecule').value.trim() || 'Custom molecule',
       name: $('custom-molecule').value.trim() || 'Custom molecule', method: 'User-supplied value',
       sourceId: null, sourceUrl: $('custom-molecule-source').value.trim(), note: 'Custom numerical input; method and uncertainty have not been verified by this app.'
     };
@@ -161,6 +275,7 @@
 
   function renderResult() {
     const result = model.evaluate(readInput());
+    if (extremeSource(activeRecord())) {result.valid=false;result.errors=['This flagged CCCBDB value is retained for traceability but is outside the calculator’s −20 to +20 eV safeguard. Inspect its source; select another record for screening.'];}
     const errors = $('input-errors');
     errors.hidden = result.valid;
     for (const input of [fields.workFunction, fields.affinity, fields.threshold, fields.borderlineWidth, fields.workFunctionUncertainty, fields.affinityUncertainty]) {
@@ -169,6 +284,7 @@
     for (const id of ['add-comparison', 'copy-result', 'download-result']) $(id).disabled = !result.valid;
     if (!result.valid) {
       state.current = null;
+      if (molecules.has(state.moleculeId) && !activeRecord()) result.errors = [molecules.get(state.moleculeId).records.length ? 'Select an electron-affinity record for '+molecules.get(state.moleculeId).formula+'.' : 'No numerical EA is available for this species in the snapshot. Choose a sourced custom value.'];
       const list = document.createElement('ul');
       for (const error of result.errors) { const li = document.createElement('li'); li.textContent = error; list.append(li); }
       errors.replaceChildren(list);
@@ -183,6 +299,7 @@
       text('uncertainty-note', 'No assessment is available until the inputs are valid.');
       text('guidance-text', 'Enter valid inputs to evaluate the screening descriptor.');
       $('criterion-chart').replaceChildren(); $('energy-chart').replaceChildren();
+      text('ea-result-note','');
       $('negative-ea-note').hidden = true;
       return;
     }
@@ -190,6 +307,7 @@
     const record = currentRecord(result);
     state.current = record;
     const kind = result.classification;
+    const atomic = record.molecule.kind === 'atom';
     $('result-panel').dataset.status = kind;
     text('result-title', record.system);
     text('descriptor-value', signed(result.delta));
@@ -203,15 +321,17 @@
       borderline: 'The value or its supplied range touches the near-criterion band. Small input changes could change the assessment.',
       'out-of-scope': 'The numerical difference is shown, but this surface condition is outside the clean-metal criterion. No GGA assessment is assigned.'
     }[kind];
+    if (atomic) explanation = 'The numerical W − EA difference is shown. Atomic species are outside the molecule–metal dissociative-chemisorption criterion, so no GGA assessment is assigned.';
     if (record.customCriterion && kind !== 'out-of-scope') explanation = 'This comparison uses your exploratory threshold. The paper’s empirical trend applies to approximately 7 eV; this setting has not been validated.';
     text('status-explanation', explanation);
     const distance = Math.abs(result.margin);
     text('distance-label', distance < 1e-10 ? 'At the criterion' : decimal(distance, 2) + ' eV ' + (result.margin < 0 ? 'below' : 'above'));
-    text('interval-value', result.uncertaintyKnown ? signed(result.lower, 3) + ' to ' + signed(result.upper, 3) + ' eV' : 'Not quantified');
+    text('interval-value', result.uncertaintyKnown ? sensitivityRange(result.lower, result.upper) + ' eV' : 'Not quantified');
     let provenance = record.customInputs ? 'Includes custom input' : record.surface.id === 'pt-211' ? 'Includes derived W' : 'Reference values';
     if (record.customRanges) provenance += ' · edited range';
     text('provenance-label', provenance);
     text('uncertainty-note', uncertaintyNote(record));
+    text('ea-result-note',record.molecule.scopeNote || (atomic ? 'Atomic affinity supplied by you; numerical comparison only.' : 'Custom electron-affinity input. Its method, definition and reliability are supplied by you.'));
     text('criterion-note', 'Near-criterion band: ±' + decimal(result.borderlineWidth, 2) + ' eV, chosen for this app. ' + (record.customCriterion ? 'Custom criterion; the paper’s reference is ~7 eV.' : 'Empirical screen for dissociative-chemisorption barriers.'));
     const guidance = {
       concern: 'Prioritize a benchmark for the transition state and the relevant reaction pathway. The paper connects the difficult regime with charge-transfer and delocalization errors; the descriptor alone cannot quantify an error or choose a replacement functional.',
@@ -220,6 +340,7 @@
       'out-of-scope': 'The surface condition changes the applicability of the criterion. Use a method and benchmark appropriate to the actual interface; a substituted work function alone does not establish GGA reliability.'
     }[kind];
     text('guidance-text', record.customCriterion && kind !== 'out-of-scope' ? 'You are exploring a user-chosen threshold. Reset the criterion to 7 eV to return to the paper’s reference, and keep any inference about GGA performance tied to its original scope.' : guidance);
+    if (atomic) text('guidance-text','Use atomic affinities as reference data or for a numerical energy comparison. The molecular dissociation benchmark does not establish a GGA-performance interpretation for atomic adsorption.');
     $('negative-ea-note').hidden = record.affinity >= 0;
     renderCriterion(record);
     renderEnergy(record);
@@ -304,25 +425,47 @@
     toastTimer = setTimeout(() => { $('toast').hidden = true; }, 4500);
   }
 
+  function snapshotCoverage() {
+    const coverage=catalog.metadata.coverage||{};
+    const incomplete=catalog.metadata.complete===false||coverage.overviewComplete===false||coverage.experimentalComplete===false;
+    const complete=catalog.metadata.complete===true||(coverage.overviewComplete===true&&coverage.experimentalComplete===true);
+    return [!catalog.available?'unavailable':incomplete?'incomplete':complete?'complete':'not established',coverage.calculatedPagesParsed,coverage.calculatedIndexSpecies,coverage.experimentalPagesParsed,coverage.experimentalInventorySpecies];
+  }
+
+  function snapshotCoverageText() {
+    const [status,calc,calcTotal,exp,expTotal]=snapshotCoverage();
+    return status+'; calculated pages '+(calc??'unknown')+'/'+(calcTotal??'unknown')+'; experimental pages '+(exp??'unknown')+'/'+(expTotal??'unknown')+'. Exact missing-source inventory is in the snapshot JSON/manifest.';
+  }
+
   function reportText(record) {
     const r = record.result;
     return [
       'GGA Surface Check', '=================',
-      'System: ' + record.system, 'Surface condition: ' + conditionLabel(record.surfaceCondition),
-      '', 'Work function W: ' + decimal(record.workFunction) + ' eV',
-      'Electron affinity EA: ' + decimal(record.affinity) + ' eV',
-      'W - EA = ' + decimal(record.workFunction) + ' - (' + decimal(record.affinity) + ') = ' + decimal(r.delta) + ' eV',
+      'System: ' + record.system, 'Species type: ' + (record.molecule.kind || 'molecule'), 'Surface condition: ' + conditionLabel(record.surfaceCondition),
+      '', 'Work function W: ' + String(record.workFunction) + ' eV',
+      'Electron affinity EA: ' + String(record.affinity) + ' eV',
+      'W - EA = ' + String(record.workFunction) + ' - (' + String(record.affinity) + ') = ' + String(r.delta) + ' eV',
       '', 'Assessment: ' + (record.customCriterion && r.classification !== 'out-of-scope' ? 'Exploratory ' + r.classification + ' classification' : labels[r.classification]),
       'Criterion: ' + decimal(r.threshold) + ' eV' + (record.customCriterion ? ' (CUSTOM; original paper reference is approximately 7 eV)' : ' (paper reference is approximate)'),
       'App sensitivity band: +/-' + decimal(r.borderlineWidth) + ' eV; this band is not supplied or calibrated by the paper.',
-      'Work-function +/- range: ' + (record.workFunctionUncertainty === null ? 'unknown / not supplied' : decimal(record.workFunctionUncertainty) + ' eV'),
-      'Electron-affinity +/- range: ' + (record.affinityUncertainty === null ? 'unknown / not supplied' : decimal(record.affinityUncertainty) + ' eV'),
-      'Sensitivity interval: ' + (r.uncertaintyKnown ? decimal(r.lower) + ' to ' + decimal(r.upper) + ' eV' : 'not quantified'),
+      'Work-function +/- range: ' + (record.workFunctionUncertainty === null ? 'unknown / not supplied' : String(record.workFunctionUncertainty) + ' eV'),
+      'Electron-affinity +/- range: ' + (record.affinityUncertainty === null ? 'unknown / not supplied' : String(record.affinityUncertainty) + ' eV'),
+      'Sensitivity interval: ' + (r.uncertaintyKnown ? String(r.lower) + ' to ' + String(r.upper) + ' eV' : 'not quantified'),
       uncertaintyNote(record),
       '', record.customCriterion ? 'This threshold is an exploratory user setting. The paper has not validated this modified criterion.' : r.explanation,
       '', 'Provenance',
+      'EA record: ' + (record.molecule.recordId || 'custom'),
+      'EA type: ' + (record.molecule.eaKind || 'custom'),
+      'EA reported source value: ' + (record.molecule.eaText || String(record.affinity)) + ' eV',
+      'Species CAS: ' + (record.molecule.cas || 'not supplied'),
       'EA method: ' + record.molecule.method,
+      'EA basis: ' + (record.molecule.basis || 'See method'),
+      'EA ZPE: ' + (record.molecule.zpe || 'See source'),
+      'EA interpretation: ' + (record.molecule.scopeNote || 'Custom input'),
       'EA source: ' + (record.molecule.sourceUrl || 'User input; no source supplied'),
+      'EA precision source: ' + (record.molecule.overviewUrl || record.molecule.sourceUrl || 'not supplied'),
+      'EA reference code: ' + (record.molecule.referenceCode || record.molecule.referenceId || 'not supplied'),
+      'EA reference DOI: ' + (record.molecule.referenceDoi || 'not supplied'),
       'EA note: ' + record.molecule.note,
       'W source: ' + (record.surface.sourceUrl || 'User input; no source supplied'),
       'W note: ' + record.surface.note,
@@ -331,6 +474,9 @@
       'Unknown input and model uncertainties are not bounded. Negative electron affinities require care.',
       '', 'Method: https://doi.org/10.1021/acs.jpclett.0c02452',
       'Supporting information: ' + sources.get('gerrits-2020-si').url,
+      'CCCBDB snapshot: ' + (catalog.metadata.retrievedOn || 'unavailable'),
+      'CCCBDB snapshot coverage: ' + snapshotCoverageText(),
+      'CCCBDB snapshot version: ' + (catalog.metadata.version || catalog.metadata.sourceRelease || catalog.metadata.release || 'See full snapshot metadata'),
       'Dataset version: ' + data.version + ' (checked ' + data.verifiedOn + ')',
       'Created: ' + record.createdAt
     ].join('\n');
@@ -362,7 +508,7 @@
     if (!state.current) return;
     if (state.comparisons.length >= 50) { showToast('Export or remove a result before adding more than 50 comparisons.'); return; }
     const record = JSON.parse(JSON.stringify(state.current));
-    const identity = r => JSON.stringify([r.system, r.workFunction, r.affinity, r.workFunctionUncertainty, r.affinityUncertainty, r.result.threshold, r.result.borderlineWidth, r.surfaceCondition, r.molecule.id, r.surface.id, r.molecule.method, r.molecule.sourceUrl, r.surface.sourceUrl]);
+    const identity = r => JSON.stringify([r.system, r.workFunction, r.affinity, r.workFunctionUncertainty, r.affinityUncertainty, r.result.threshold, r.result.borderlineWidth, r.surfaceCondition, r.molecule.id, r.molecule.kind, r.molecule.recordId, r.molecule.eaKind, r.surface.id, r.molecule.method, r.molecule.sourceUrl, r.surface.sourceUrl]);
     if (state.comparisons.some(item => identity(item) === identity(record))) { showToast('This result is already in the comparison.'); return; }
     record.comparisonId = state.nextComparisonId++;
     state.comparisons.push(record); renderComparisons(); showToast('Added ' + record.system + ' to comparison.');
@@ -384,13 +530,14 @@
     for (const item of state.comparisons) {
       const row = document.createElement('tr');
       const system = cell(row, item.system);
-      if (item.customInputs || item.surfaceCondition !== 'clean') {
-        const detail = document.createElement('small'); detail.textContent = item.surfaceCondition !== 'clean' ? conditionLabel(item.surfaceCondition) : 'Custom input'; system.append(detail);
+      if (item.customInputs || item.surfaceCondition !== 'clean' || item.molecule.kind === 'atom') {
+        const detail = document.createElement('small'); detail.textContent = [item.molecule.kind === 'atom' ? 'Atomic species' : '',item.surfaceCondition !== 'clean' ? conditionLabel(item.surfaceCondition) : item.customInputs ? 'Custom input' : ''].filter(Boolean).join(' · '); system.append(detail);
       }
+      const methodCell=cell(row,item.molecule.method);const methodType=document.createElement('small');methodType.textContent=({reference:'Preserved preset',experimental:'Experimental',calculated:'Calculated'})[item.molecule.eaKind]||'Custom';methodCell.append(methodType);
       cell(row, signed(item.workFunction), 'numeric-cell'); cell(row, signed(item.affinity), 'numeric-cell');
       const delta = cell(row, signed(item.result.delta), 'numeric-cell');
       if (item.result.uncertaintyKnown) {
-        const range = document.createElement('small'); range.textContent = signed(item.result.lower) + '–' + signed(item.result.upper) + (item.result.uncertaintyComplete ? ' · sensitivity' : ' · partial'); delta.append(range);
+        const range = document.createElement('small'); range.textContent = sensitivityRange(item.result.lower, item.result.upper, '–') + (item.result.uncertaintyComplete ? ' · sensitivity' : ' · partial'); delta.append(range);
       }
       const tag = document.createElement('span'); tag.className = 'status-tag ' + item.result.classification;
       tag.textContent = item.customCriterion && item.result.classification !== 'out-of-scope' ? 'Exploratory: ' + item.result.classification : labels[item.result.classification];
@@ -413,47 +560,88 @@
 
   function exportCSV() {
     if (!state.comparisons.length) return;
-    const header = ['System','Molecule','Surface','Surface condition','W (eV)','EA (eV)','W - EA (eV)','Assessment','Criterion (eV)','App band half-width (eV)','Custom criterion','W range +/- (eV)','EA range +/- (eV)','Sensitivity lower (eV)','Sensitivity upper (eV)','Both input ranges supplied','Range interpretation','EA method','EA source','W source','EA note','W note','Input ranges edited','Scope','Dataset version','Created UTC'];
+    const header = ['System','Molecule','Species type','Surface','Surface condition','W (eV)','EA (eV)','W - EA (eV)','Assessment','Criterion (eV)','App band half-width (eV)','Custom criterion','W range +/- (eV)','EA range +/- (eV)','Sensitivity lower (eV)','Sensitivity upper (eV)','Both input ranges supplied','Range interpretation','EA record ID','EA type','CAS','EA method','EA basis','EA ZPE','EA interpretation','EA source','W source','EA note','W note','Input ranges edited','Scope','Preset dataset version','CCCBDB snapshot date','CCCBDB snapshot version','Snapshot completeness','Calculated pages checked','Calculated pages expected','Experimental pages checked','Experimental pages expected','Created UTC'];
     const rows = state.comparisons.map(item => [
-      item.system,item.molecule.formula,item.surface.label,conditionLabel(item.surfaceCondition),
-      item.workFunction,item.affinity,Number(decimal(item.result.delta)),
+      item.system,item.molecule.formula,item.molecule.kind||'molecule',item.surface.label,conditionLabel(item.surfaceCondition),
+      item.workFunction,item.affinity,item.result.delta,
       item.customCriterion && item.result.classification !== 'out-of-scope' ? 'Exploratory: '+item.result.classification : labels[item.result.classification],
       item.result.threshold,item.result.borderlineWidth,String(item.customCriterion),item.workFunctionUncertainty,item.affinityUncertainty,
-      item.result.lower===null?null:Number(decimal(item.result.lower)),item.result.upper===null?null:Number(decimal(item.result.upper)),
-      String(item.result.uncertaintyComplete),uncertaintyNote(item),item.molecule.method,item.molecule.sourceUrl||'User input; no source',item.surface.sourceUrl||'User input; no source',
+      item.result.lower,item.result.upper,
+      String(item.result.uncertaintyComplete),uncertaintyNote(item),item.molecule.recordId,item.molecule.eaKind,item.molecule.cas,item.molecule.method,item.molecule.basis,item.molecule.zpe,item.molecule.scopeNote,item.molecule.sourceUrl||'User input; no source',item.surface.sourceUrl||'User input; no source',
       item.molecule.note,item.surface.note,String(Boolean(item.customRanges)),
-      'Empirical screening for clean-metal dissociative-chemisorption barriers; no functional validation; app band is not a paper uncertainty.', data.version,item.createdAt
+      'Empirical screening for clean-metal dissociative-chemisorption barriers; no functional validation; app band is not a paper uncertainty.', data.version,catalog.metadata.retrievedOn||'',catalog.metadata.version||catalog.metadata.sourceRelease||catalog.metadata.release||'',...snapshotCoverage(),item.createdAt
     ]);
     const csv = '\uFEFF' + [header,...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
     download('gga-surface-comparison.csv',csv,'text/csv;charset=utf-8');
     showToast('Comparison CSV downloaded with sources and assumptions.');
   }
 
+  const referencePageSize = 30;
+  function filteredReferences() {
+    const query = $('data-search').value, match = catalogAPI.matcher(query);
+    if (state.referenceType === 'surfaces') return data.surfaces.filter(item=>match(normalize([item.label,item.element,item.facet,item.note].join(' '))));
+    const atomic = state.referenceType === 'atoms';
+    return catalog.allRecords.filter(({species,record}) => (species.kind === 'atom') === atomic &&
+      (!$('data-kind').value || record.kind === $('data-kind').value) &&
+      (!$('data-method').value || record.method === $('data-method').value) &&
+      (!$('data-basis').value || record.basis === $('data-basis').value) &&
+      match(species.searchText+' '+record.searchText));
+  }
+
   function renderReferences() {
-    const moleculeMode = state.referenceType === 'molecules';
-    $('show-molecules').setAttribute('aria-pressed', String(moleculeMode));
-    $('show-surfaces').setAttribute('aria-pressed', String(!moleculeMode));
-    const query = normalize($('data-search').value);
-    const rows = (moleculeMode ? data.molecules : data.surfaces).filter(item => normalize([item.label,item.name||'',item.method||''].join(' ')).includes(query));
-    const head = $('reference-head'); head.replaceChildren();
-    const header = document.createElement('tr');
-    for (const name of moleculeMode ? ['Molecule','EA (eV)','Method','Source',''] : ['Surface','W (eV)','Reported ± (eV)','Source','']) {
-      const th = document.createElement('th'); th.scope = 'col'; th.textContent = name; header.append(th);
+    const surfaceMode = state.referenceType === 'surfaces';
+    for (const type of ['molecules','atoms','surfaces']) $('show-'+type).setAttribute('aria-pressed',String(state.referenceType===type));
+    $('catalog-filters').hidden = surfaceMode;
+    const rows=filteredReferences(),pages=Math.max(1,Math.ceil(rows.length/referencePageSize));
+    state.referencePage=Math.max(0,Math.min(state.referencePage,pages-1));
+    const start=state.referencePage*referencePageSize;
+    text('data-result-count',rows.length.toLocaleString()+' matching '+(surfaceMode?'surfaces':'EA records')+(rows.length?' · showing '+(start+1)+'–'+Math.min(rows.length,start+referencePageSize):''));
+    text('data-page',(state.referencePage+1)+' / '+pages);
+    $('data-prev').disabled=state.referencePage===0;$('data-next').disabled=state.referencePage>=pages-1;
+    const head=$('reference-head');head.replaceChildren();const header=document.createElement('tr');
+    for (const name of surfaceMode ? ['Surface','W (eV)','Reported ± (eV)','Source',''] : ['Species / CAS','EA (eV)','Reported ± (eV)','Type / method / basis','Source','']) {const th=document.createElement('th');th.scope='col';th.textContent=name;header.append(th);}
+    head.append(header);const body=$('reference-body');body.replaceChildren();
+    text('data-description',surfaceMode ? 'Clean surfaces only. Derry’s reported uncertainties are approximately 80% intervals. Ru(0001) and Pt(211) use the SI; their ranges are not reported.' : state.referenceType==='atoms' ? 'Atomic affinities are included for completeness. They support a numerical W − EA comparison, with no molecular GGA assessment.' : 'Each row is a separate reported value. Experimental results, methods and basis sets are never averaged. Original screening presets remain distinct from the current CCCBDB snapshot.');
+    for (const value of rows.slice(start,start+referencePageSize)) {
+      const item=surfaceMode?value:value.species,record=surfaceMode?value:value.record;
+      const row=document.createElement('tr');
+      const name=cell(row,item.label);name.title=record.note;
+      if(!surfaceMode&&item.cas){const cas=document.createElement('small');cas.textContent='CAS '+item.cas;name.append(cas);}
+      cell(row,surfaceMode?signed(item.workFunction):(record.eaText??String(record.ea)).replace('-','−'),'numeric-cell');
+      cell(row,record.uncertainty===null||record.uncertainty===undefined?'Not reported':(record.uncertaintyText??String(record.uncertainty)),'numeric-cell');
+      if(!surfaceMode&&extremeSource(record))row.classList.add('record-warning');
+      if(!surfaceMode){const method=cell(row,record.displayMethod||record.method);const kind=document.createElement('small');kind.textContent=({reference:'Preserved screening preset',experimental:'Experimental',calculated:'Calculated'}[record.kind]||record.kind)+(extremeSource(record)?' · flagged source value':'');if(extremeSource(record))kind.className='catalog-warning';method.prepend(kind);}
+      cell(row,link(shortSource(record),record.sourceUrl));
+      const use=document.createElement('button');use.textContent='Use';use.type='button';use.className='button button-light';use.setAttribute('aria-label','Use '+item.label+(surfaceMode?'':' '+recordLabel(record)));
+      use.addEventListener('click',()=>{
+        if(surfaceMode)chooseSurface(item.id);else{$('molecule-search').value='';chooseMolecule(item.id,record.id);}
+        renderResult();$('calculator').scrollIntoView({behavior:'smooth',block:'start'});(surfaceMode?fields.surface:fields.molecule).focus({preventScroll:true});
+      });cell(row,use);body.append(row);
     }
-    head.append(header);
-    const body = $('reference-body'); body.replaceChildren();
-    text('data-description', moleculeMode ? 'Calculated molecular affinities. No numerical uncertainty is supplied for these presets; preserve the listed method.' : 'Clean surfaces only. Derry’s reported uncertainties are approximately 80% intervals. Ru(0001) and Pt(211) use the SI; their ranges are not reported.');
-    for (const item of rows) {
-      const row = document.createElement('tr');
-      const name = cell(row, item.label); name.title = item.note;
-      cell(row, signed(moleculeMode ? item.ea : item.workFunction), 'numeric-cell');
-      cell(row, moleculeMode ? item.method : item.uncertainty === null ? 'Not reported' : decimal(item.uncertainty, 2));
-      cell(row, link(shortSource(item),item.sourceUrl));
-      const use = document.createElement('button'); use.textContent='Use'; use.type='button'; use.className='button button-light'; use.setAttribute('aria-label','Use '+item.label);
-      use.addEventListener('click',()=>{ if(moleculeMode)chooseMolecule(item.id);else chooseSurface(item.id);renderResult();$('calculator').scrollIntoView({behavior:'smooth',block:'start'});(moleculeMode?fields.molecule:fields.surface).focus({preventScroll:true}); });
-      cell(row,use); body.append(row);
+    if(!rows.length){const row=document.createElement('tr');const td=cell(row,'No matching records. Clear the filters or provide a sourced custom value.');td.colSpan=surfaceMode?5:6;body.append(row);}
+  }
+
+  function catalogCSV(speciesList,includeReference) {
+    const header=['Species','Formula','CAS','Species type','Record ID','Value type','EA (eV)','EA text (eV)','Reported uncertainty +/- (eV)','Reported uncertainty text (eV)','Method','Method ID','Method family','Method description','Basis set','Basis ID','ZPE convention','Reference code','Reference DOI','Reference','Source URL','Overview precision URL','Experimental-table EA text (eV)','Experimental-table uncertainty text (eV)','Overview uncertainty text (eV)','CCCBDB detail path','Notes','Quality flags','Screening eligible','Snapshot date','Snapshot completeness','Calculated pages checked','Calculated pages expected','Experimental pages checked','Experimental pages expected'];
+    const rows=[],coverage=snapshotCoverage();
+    for(const species of speciesList)for(const record of species.records){
+      if(!includeReference&&record.kind==='reference')continue;
+      rows.push([species.name,species.formulaAscii||species.formula,species.cas,species.kind,record.id,record.kind,record.ea,record.eaText,record.uncertainty,record.uncertaintyText,record.method,record.methodId,record.methodFamily,record.methodDescription,record.basis,record.basisId,record.zpe,record.referenceCode||record.referenceId,record.referenceDoi,typeof record.reference==='string'?record.reference:record.reference?JSON.stringify(record.reference):'',record.sourceUrl,record.overviewUrl,record.tableEaText,record.tableUncertaintyText,record.overviewUncertaintyText,record.detailPath,record.note,(record.qualityFlags||[]).join('; '),record.screeningEligible===undefined?'':String(record.screeningEligible),catalog.metadata.retrievedOn||'',...coverage]);
     }
-    if (!rows.length) { const row=document.createElement('tr'); const td=cell(row,'No matching reference values. Use a custom input for an unlisted species or surface.');td.colSpan=5;body.append(row); }
+    return '\uFEFF'+[header,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n');
+  }
+
+  function downloadCatalog(format,selected) {
+    const species=molecules.get(state.moleculeId);
+    if(selected&&!species)return;
+    const filename=selected?'electron-affinities-'+species.casDigits:'cccbdb-electron-affinities';
+    if(format==='csv')download(filename+'.csv',catalogCSV(selected?[species]:(snapshot?.species||[]),selected),'text/csv;charset=utf-8');
+    else {
+      let payload=snapshot;
+      if(selected){payload={metadata:catalog.metadata,species:[{id:species.id,cas:species.cas,casDigits:species.casDigits,name:species.name,formula:species.formulaAscii||species.formula,kind:species.kind,defaultRecordId:species.defaultRecordId,selectedRecordId:state.recordId,records:species.records.map(({searchText,displayMethod,...record})=>record)}]};}
+      download(filename+'.json',JSON.stringify(payload,null,2)+'\n','application/json;charset=utf-8');
+    }
+    showToast((selected?'Selected species':'CCCBDB snapshot')+' downloaded with record provenance.');
   }
 
   function renderSources() {
@@ -463,8 +651,22 @@
       item.append(link(source.label,source.url));
       const p=document.createElement('p');p.textContent=source.citation;item.append(p);wrapper.append(item);
     }
-    text('dataset-count',data.molecules.length+' molecules · '+data.surfaces.length+' surfaces');
-    text('data-version','Data checked '+data.verifiedOn);
+    const c=catalog.counts;
+    text('dataset-count',c.molecules.toLocaleString()+' CCCBDB molecules · '+c.atoms+' atoms · '+data.surfaces.length+' surfaces');
+    const stats=$('catalog-stats');
+    for(const [count,label] of [[c.molecules,'molecules'],[c.calculated,'calculated records'],[c.experimental,'experimental records'],[c.atoms,'atoms']]) {const box=document.createElement('div');const strong=document.createElement('strong');strong.textContent=count.toLocaleString();const small=document.createElement('span');small.textContent=label;box.append(strong,small);stats.append(box);}
+    const coverage=catalog.metadata.coverage||{};
+    const partial=catalog.metadata.complete===false||coverage.overviewComplete===false||coverage.experimentalComplete===false;
+    $('catalog-coverage-warning').hidden=!partial;
+    const calculatedCoverage=Number.isFinite(coverage.calculatedPagesParsed)&&Number.isFinite(coverage.calculatedIndexSpecies) ? coverage.calculatedPagesParsed+' of '+coverage.calculatedIndexSpecies+' calculated overview pages' : 'calculated overview pages as listed in the snapshot manifest';
+    const experimentalCoverage=Number.isFinite(coverage.experimentalPagesParsed)&&Number.isFinite(coverage.experimentalInventorySpecies) ? coverage.experimentalPagesParsed+' of '+coverage.experimentalInventorySpecies+' experimental species pages checked' : coverage.experimentalScope||'experimental coverage as listed in the snapshot manifest';
+    text('catalog-coverage-warning','Incomplete CCCBDB snapshot: '+calculatedCoverage+' loaded; '+experimentalCoverage+'. Included records remain usable, but this snapshot does not establish complete database coverage.');
+    text('catalog-coverage','Snapshot '+(catalog.metadata.retrievedOn||'unavailable')+' · '+calculatedCoverage+' · '+experimentalCoverage+'. Not every CCCBDB species has an electron affinity. Original screening presets remain separate.');
+    const limitations=$('catalog-limitations');limitations.replaceChildren();
+    for(const note of catalog.metadata.limitations||[]){const li=document.createElement('li');li.textContent=note;limitations.append(li);}
+    $('catalog-scope-details').hidden=!(catalog.metadata.limitations||[]).length;
+    $('download-catalog-json').disabled=!catalog.available;$('download-catalog-csv').disabled=!catalog.available;
+    text('data-version','Presets '+data.verifiedOn+' · CCCBDB '+(catalog.metadata.retrievedOn||'unavailable'));
   }
 
   populateSelectors();
@@ -473,15 +675,20 @@
 
   $('system-form').addEventListener('submit', event => event.preventDefault());
   fields.molecule.addEventListener('change',()=>{chooseMolecule(fields.molecule.value);renderResult();});
+  $('molecule-search').addEventListener('input',populateMoleculeOptions);
+  $('include-atoms').addEventListener('change',populateMoleculeOptions);
+  $('ea-record-search').addEventListener('input',populateRecordOptions);
+  $('ea-record-select').addEventListener('change',()=>{chooseRecord($('ea-record-select').value);renderResult();});
   fields.surface.addEventListener('change',()=>{chooseSurface(fields.surface.value);renderResult();});
   fields.affinity.addEventListener('input',()=>{if(state.moleculeId!=='custom')chooseMolecule('custom');renderResult();});
   fields.workFunction.addEventListener('input',()=>{if(state.surfaceId!=='custom')chooseSurface('custom');renderResult();});
   for(const input of [fields.affinityUncertainty,fields.workFunctionUncertainty,fields.threshold,fields.borderlineWidth])input.addEventListener('input',renderResult);
   fields.surfaceCondition.addEventListener('change',renderResult);
+  $('custom-molecule-kind').addEventListener('change',renderResult);
   for(const id of ['custom-molecule','custom-surface','custom-molecule-source','custom-surface-source'])$(id).addEventListener('input',renderResult);
   for(const button of document.querySelectorAll('[data-example]'))button.addEventListener('click',()=>{
     const examples={'h2s-fe':['h2s','fe-110'],'h2-cu':['h2','cu-111'],'o2-al':['o2','al-111']};
-    const pair=examples[button.dataset.example];chooseMolecule(pair[0]);chooseSurface(pair[1]);
+    const pair=examples[button.dataset.example];$('molecule-search').value='';chooseMolecule(pair[0]);chooseSurface(pair[1]);
     fields.threshold.value=7;fields.borderlineWidth.value=.25;fields.surfaceCondition.value='clean';renderResult();
     showToast('Example loaded with the paper’s ~7 eV criterion.');
   });
@@ -490,8 +697,14 @@
   $('download-result').addEventListener('click',()=>{if(!state.current)return;download('gga-surface-result.txt',reportText(state.current),'text/plain;charset=utf-8');showToast('Result summary downloaded.');});
   $('export-csv').addEventListener('click',exportCSV);
   $('clear-comparisons').addEventListener('click',()=>{state.comparisons=[];renderComparisons();showToast('Comparison cleared.');});
-  $('show-molecules').addEventListener('click',()=>{state.referenceType='molecules';renderReferences();});
-  $('show-surfaces').addEventListener('click',()=>{state.referenceType='surfaces';renderReferences();});
-  $('data-search').addEventListener('input',renderReferences);
+  for(const type of ['molecules','atoms','surfaces'])$('show-'+type).addEventListener('click',()=>{state.referenceType=type;state.referencePage=0;renderReferences();});
+  for(const id of ['data-search','data-kind','data-method','data-basis'])$(id).addEventListener(id==='data-search'?'input':'change',()=>{state.referencePage=0;renderReferences();});
+  $('reset-data-filters').addEventListener('click',()=>{for(const id of ['data-search','data-kind','data-method','data-basis'])$(id).value='';state.referencePage=0;renderReferences();});
+  $('data-prev').addEventListener('click',()=>{state.referencePage--;renderReferences();});
+  $('data-next').addEventListener('click',()=>{state.referencePage++;renderReferences();});
+  for(const format of ['json','csv']){
+    $('download-catalog-'+format).addEventListener('click',()=>downloadCatalog(format,false));
+    $('download-species-'+format).addEventListener('click',()=>downloadCatalog(format,true));
+  }
   $('print-result').addEventListener('click',()=>window.print());
 })();

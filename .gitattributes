@@ -1,0 +1,5 @@
+# Preserve hashes on checkouts with automatic Windows line-ending conversion.
+/data/*.part binary
+/data/cccbdb-*.js text eol=lf
+/data/cccbdb-*.json text eol=lf
+/data/cccbdb-scripts.html text eol=lf

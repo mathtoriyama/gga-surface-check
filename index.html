@@ -9,6 +9,20 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./data.js" defer></script>
+  <!-- CCCBDB GENERATED SCRIPTS START -->
+  <script src="./data/cccbdb-ea.part-001.js" defer></script>
+  <script src="./data/cccbdb-ea.part-002.js" defer></script>
+  <script src="./data/cccbdb-ea.part-003.js" defer></script>
+  <script src="./data/cccbdb-ea.part-004.js" defer></script>
+  <script src="./data/cccbdb-ea.part-005.js" defer></script>
+  <script src="./data/cccbdb-ea.part-006.js" defer></script>
+  <script src="./data/cccbdb-ea.part-007.js" defer></script>
+  <script src="./data/cccbdb-ea.part-008.js" defer></script>
+  <script src="./data/cccbdb-ea.part-009.js" defer></script>
+  <script src="./data/cccbdb-ea.part-010.js" defer></script>
+  <script src="./data/cccbdb-ea.js" defer></script>
+  <!-- CCCBDB GENERATED SCRIPTS END -->
+  <script src="./catalog.js" defer></script>
   <script src="./model.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
@@ -21,6 +35,7 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#calculator">Calculator</a>
+      <a href="#reference-data">Electron affinities</a>
       <a href="#method">Method &amp; sources</a>
       <a href="#comparison" class="nav-guide">Compare systems</a>
     </nav>
@@ -37,7 +52,11 @@
     </section>
 
     <noscript><p class="error-box">This calculator needs JavaScript. Enable it in your browser to calculate a descriptor. The method and sources below remain readable.</p></noscript>
-    <p id="load-error" class="error-box" hidden>The calculator could not load. Keep index.html, data.js, model.js, app.js, and styles.css together in the same folder, then reload.</p>
+    <p id="load-error" class="error-box" hidden>The calculator could not load. Keep the project files and data folder together, then reload.</p>
+
+    <p id="catalog-load-error" class="error-box" hidden>The CCCBDB snapshot could not load. Only the original eight presets are available. Restore data/cccbdb-ea.js and reload to browse the full catalogue.</p>
+
+    <p id="catalog-coverage-warning" class="error-box" hidden></p>
 
     <section id="calculator" class="calculator-grid" aria-label="Descriptor calculator">
       <section class="panel input-panel" aria-labelledby="input-title">
@@ -45,11 +64,21 @@
         <form id="system-form" novalidate>
           <div class="species-block">
             <div class="field-caption"><span class="field-symbol" aria-hidden="true">M</span><label for="molecule-select">Gas-phase molecule</label></div>
-            <select id="molecule-select" name="molecule" aria-describedby="molecule-source"></select>
-            <div id="custom-molecule-wrap" class="custom-label" hidden><label for="custom-molecule">Molecule label</label><input id="custom-molecule" type="text" maxlength="80" placeholder="e.g. CO₂"><label for="custom-molecule-source" class="custom-source-label">Source / method (optional)</label><input id="custom-molecule-source" type="text" maxlength="500" placeholder="DOI, URL, or calculation method"></div>
+            <label class="sr-only" for="molecule-search">Search species by formula, name or CAS number</label>
+            <input id="molecule-search" type="search" class="species-search" placeholder="Search formula, name or CAS…" aria-controls="molecule-select" autocomplete="off">
+            <select id="molecule-select" name="molecule" aria-describedby="molecule-source molecule-search-status"></select>
+            <div class="species-search-meta"><span id="molecule-search-status" class="field-help" role="status"></span><label class="checkbox-label"><input id="include-atoms" type="checkbox"> Include atoms</label></div>
+            <div id="ea-record-controls" class="ea-record-controls">
+              <label for="ea-record-select">Electron-affinity record</label>
+              <input id="ea-record-search" type="search" placeholder="Filter method or basis set…" aria-label="Filter electron-affinity records" aria-controls="ea-record-select" autocomplete="off">
+              <select id="ea-record-select" aria-describedby="ea-selection-note ea-record-details"></select>
+              <p id="ea-selection-note" class="field-help"></p>
+            </div>
+            <div id="custom-molecule-wrap" class="custom-label" hidden><label for="custom-molecule">Species label</label><input id="custom-molecule" type="text" maxlength="80" placeholder="e.g. CO₂"><label class="custom-source-label" for="custom-molecule-kind">Species type</label><select id="custom-molecule-kind"><option value="molecule">Molecule</option><option value="atom">Atom · numerical comparison only</option></select><label for="custom-molecule-source" class="custom-source-label">Source / method (optional)</label><input id="custom-molecule-source" type="text" maxlength="500" placeholder="DOI, URL, or calculation method"></div>
             <div class="energy-field"><label for="affinity">Electron affinity <span>E<sub>ea</sub></span></label><div class="number-wrap"><input id="affinity" name="affinity" type="number" step="any" min="-20" max="20" inputmode="decimal" required aria-describedby="affinity-help"><span>eV</span></div></div>
             <p id="affinity-help" class="field-help">Keep the sign: a negative affinity increases W − E<sub>ea</sub>.</p>
             <p id="molecule-source" class="source-line"></p>
+            <details id="ea-provenance" class="ea-provenance"><summary>Record details &amp; source notes</summary><div id="ea-record-details"></div></details>
           </div>
           <div class="species-block surface-block">
             <div class="field-caption"><span class="field-symbol surface-symbol" aria-hidden="true">S</span><label for="surface-select">Metal surface</label></div>
@@ -89,6 +118,7 @@
         <svg id="criterion-chart" class="criterion-chart" viewBox="0 0 600 107" role="img" aria-label="Descriptor compared with the approximately 7 electronvolt criterion"></svg>
         <div class="result-detail-grid"><div><span>Sensitivity interval</span><strong id="interval-value">—</strong></div><div><span>Input provenance</span><strong id="provenance-label">Reference values</strong></div></div>
         <p id="uncertainty-note" class="result-note"></p>
+        <p id="ea-result-note" class="result-note ea-result-note"></p>
         <p id="criterion-note" class="result-note criterion-note">Near-criterion band: ±0.25 eV, chosen for this app. This is an empirical screen for dissociative-chemisorption barriers.</p>
         <div class="result-actions"><button id="add-comparison" class="button button-primary" type="button">Add to comparison</button><button id="copy-result" class="button button-dark" type="button">Copy result</button><button id="download-result" class="button button-dark" type="button" aria-label="Download result as a text file">Download .txt</button></div>
       </section>
@@ -112,17 +142,36 @@
     <section id="comparison" class="panel comparison-panel" aria-labelledby="comparison-title">
       <div class="section-header"><div><p class="eyebrow">SIDE BY SIDE</p><h2 id="comparison-title">Compare your systems <span id="comparison-count" class="count-pill">0</span></h2></div><div class="table-actions"><button id="export-csv" type="button" class="button button-light" disabled>Export CSV</button><button id="clear-comparisons" type="button" class="button button-quiet" disabled>Clear</button></div></div>
       <div id="comparison-empty" class="empty-state"><span class="empty-symbol" aria-hidden="true">≋</span><p>Add results from the calculator to compare molecules, surfaces, or custom values.</p><span>Saved in this tab until you reload. Export to keep a copy.</span></div>
-      <div id="comparison-table-wrap" class="table-scroll" hidden><table><caption class="sr-only">Calculated descriptors and GGA screening assessments</caption><thead><tr><th scope="col">System</th><th scope="col">W (eV)</th><th scope="col">E<sub>ea</sub> (eV)</th><th scope="col">W − E<sub>ea</sub> (eV)</th><th scope="col">Assessment</th><th scope="col">Criterion / band (eV)</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody id="comparison-body"></tbody></table></div>
+      <div id="comparison-table-wrap" class="table-scroll" hidden><table><caption class="sr-only">Calculated descriptors and GGA screening assessments</caption><thead><tr><th scope="col">System</th><th scope="col">EA record</th><th scope="col">W (eV)</th><th scope="col">E<sub>ea</sub> (eV)</th><th scope="col">W − E<sub>ea</sub> (eV)</th><th scope="col">Assessment</th><th scope="col">Criterion / band (eV)</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody id="comparison-body"></tbody></table></div>
     </section>
 
     <section id="method" class="method-section" aria-labelledby="method-title">
       <div class="method-intro"><p class="eyebrow">METHOD &amp; REFERENCE DATA</p><h2 id="method-title">Trace every number.</h2><p>This tool follows the pragmatic source-selection procedure in §S1.5 of the Gerrits et al. Supporting Information: recommended clean-surface work functions and molecular electron affinities from the specified calculations.</p></div>
       <div class="method-grid">
         <article class="method-card"><span class="method-icon" aria-hidden="true">W</span><h3>Start with a clean surface</h3><p>Most presets use recommended experimental work functions from Derry et al., Table I. Crystal orientation and reconstruction matter. Pt(211) uses the derived value in Gerrits Table S1.</p></article>
-        <article class="method-card"><span class="method-icon" aria-hidden="true">E<sub>ea</sub></span><h3>Preserve the molecular method</h3><p>The presets reproduce Gerrits Table S2, with H₂S added from NIST G4. G4 entries include unscaled zero-point energy. HCl, H₂O, and CH₄ use the paper’s stated exceptions.</p></article>
+        <article class="method-card"><span class="method-icon" aria-hidden="true">E<sub>ea</sub></span><h3>Preserve the molecular method</h3><p>The original presets retain Gerrits Table S2 and its exceptions, with H₂S from NIST G4. The expanded CCCBDB catalogue keeps experimental and calculated values separate, including each method and basis set. Changing the EA definition or method changes the screening input.</p></article>
         <article class="method-card"><span class="method-icon" aria-hidden="true">≈7</span><h3>Interpret the empirical criterion</h3><p>Higher values were associated with better prospects for accurate GGA-exchange-based barriers in the studied systems. Applying that trend to a new pair is an extrapolation, even when both inputs are well sourced.</p></article>
       </div>
-      <details class="reference-details"><summary>Browse the included reference values <span id="dataset-count" class="summary-meta"></span></summary><div class="reference-content"><div class="data-toolbar"><div class="segmented-control" role="group" aria-label="Reference data type"><button id="show-molecules" type="button" aria-pressed="true">Molecules</button><button id="show-surfaces" type="button" aria-pressed="false">Surfaces</button></div><label class="search-label" for="data-search"><span class="sr-only">Filter reference data</span><input id="data-search" type="search" placeholder="Filter reference values…"></label></div><p id="data-description" class="field-help"></p><div class="table-scroll"><table id="reference-table"><caption class="sr-only">Curated reference values and sources</caption><thead id="reference-head"></thead><tbody id="reference-body"></tbody></table></div><p class="field-help">Missing a species or facet? Choose “Custom value” and supply a sourced number. The app does not predict missing data from a chemical formula or Miller indices. Dataset documentation: <a href="./DATA.md">DATA.md</a>.</p></div></details>
+      <section id="reference-data" class="reference-details" aria-labelledby="reference-data-title">
+        <div class="catalog-heading"><div><p class="eyebrow">CCCBDB ELECTRON-AFFINITY CATALOGUE</p><h3 id="reference-data-title">Find a species. Choose a sourced value.</h3><p id="dataset-count" class="summary-meta"></p></div><a href="https://cccbdb.nist.gov/elecaff1x.asp" target="_blank" rel="noopener noreferrer" class="text-link">NIST source index ↗</a></div>
+        <div class="reference-content">
+          <div id="catalog-stats" class="catalog-stats" aria-label="Snapshot coverage"></div>
+          <p id="catalog-coverage" class="field-help"></p>
+          <details id="catalog-scope-details" class="ea-provenance"><summary>Snapshot scope &amp; limitations</summary><ul id="catalog-limitations"></ul></details>
+          <div class="data-toolbar"><div class="segmented-control" role="group" aria-label="Reference data type"><button id="show-molecules" type="button" aria-pressed="true">Molecules</button><button id="show-atoms" type="button" aria-pressed="false">Atoms</button><button id="show-surfaces" type="button" aria-pressed="false">Surfaces</button></div><label class="search-label" for="data-search"><span class="sr-only">Search reference records by formula, name, CAS, method or basis</span><input id="data-search" type="search" placeholder="Formula, name, CAS, method…"></label></div>
+          <div id="catalog-filters" class="catalog-filters">
+            <div><label for="data-kind">Value type</label><select id="data-kind"><option value="">All value types</option value="reference">Original screening presets</option><option value="experimental">Experimental</option><option value="calculated">Calculated</option></select></div>
+            <div><label for="data-method">Method</label><select id="data-method"><option value="">All methods</option></select></div>
+            <div><label for="data-basis">Basis set</label><select id="data-basis"><option value="">All basis sets</option></select></div>
+            <button id="reset-data-filters" class="button button-quiet" type="button">Reset filters</button>
+          </div>
+          <p id="data-description" class="field-help"></p>
+          <div class="catalog-pagination"><span id="data-result-count" role="status"></span><div><button id="data-prev" class="button button-light" type="button">Previous</button><span id="data-page"></span><button id="data-next" class="button button-light" type="button">Next</button></div></div>
+          <div class="table-scroll" tabindex="0" role="group" aria-label="Scrollable reference data"><table id="reference-table"><caption class="sr-only">Electron-affinity records and surface work functions with sources</caption><thead id="reference-head"></thead><tbody id="reference-body"></tbody></table></div>
+          <div class="catalog-downloads"><span>CCCBDB snapshot</span><button id="download-catalog-json" type="button" class="button button-light">Download JSON</button><button id="download-catalog-csv" type="button" class="button button-light">Download CSV</button><span class="selected-download-label">Selected species</span><button id="download-species-json" type="button" class="button button-quiet">JSON</button><button id="download-species-csv" type="button" class="button button-quiet">CSV</button></div>
+          <p class="field-help">Blank source cells are missing data, never zero. The catalogue retains reported negative values and method differences. The calculated overview values include the source’s stated ZPE convention; they are not automatically vertical attachment energies. Missing a species or facet? Choose “Custom value” and supply a sourced number. <a href="./DATA.md">Coverage and data documentation</a>.</p>
+        </div>
+      </section>
       <div id="sources-list" class="sources-list" aria-label="Scientific references"></div>
       <div class="limits-note"><strong>About uncertainty.</strong> A blank range is unknown, not zero. The displayed interval adds the supplied ± values as a conservative sensitivity exercise; different uncertainty conventions are not converted into a common confidence interval. Negative electron affinities deserve particular caution. The approximate 7 eV criterion has no calibrated probability of success, and the app-defined near-criterion band is not a statistical error bar.</div>
     </section>

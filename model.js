@@ -87,6 +87,13 @@
       result.upper = delta + knownHalfWidth;
     }
 
+    if (input.molecularKind === 'atom') {
+      result.classification = 'out-of-scope';
+      result.label = 'Atomic affinity: numerical comparison only';
+      result.explanation = 'The numerical difference is shown, but atomic electron affinities are outside the molecule–metal dissociative-chemisorption criterion. No GGA reliability assessment is assigned.';
+      return result;
+    }
+
     if (condition !== 'clean') {
       result.classification = 'out-of-scope';
       result.label = 'Outside the clean-surface scope';

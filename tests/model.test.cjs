@@ -163,6 +163,17 @@ test('nonclean surfaces retain arithmetic but suppress the clean-metal interpret
   }
 });
 
+test('atomic affinities retain subtraction and uncertainty but suppress molecular screening', () => {
+  const result = model.evaluate({ workFunction: 5.07, affinity: 3.4011895, affinityUncertainty: 0.0000025, molecularKind: 'atom' });
+  assert.equal(result.valid, true);
+  close(result.delta, 1.6688105);
+  close(result.lower, 1.668808);
+  assert.equal(result.classification, 'out-of-scope');
+  assert.match(result.explanation, /atomic electron affinities/);
+  assert.equal(model.evaluate({ ...base, molecularKind: 'molecule' }).classification, 'concern');
+  assert.equal(model.evaluate({ ...base, affinity: '', molecularKind: 'atom' }).valid, false);
+});
+
 test('invalid input is rejected before evaluating surface scope', () => {
   const result = model.evaluate({ workFunction: '', affinity: 0, surfaceCondition: 'covered' });
   assert.equal(result.valid, false);
