@@ -1,3 +1,7 @@
+# Strict G4 policy (current UI)
+
+Only calculated NIST CCCBDB molecular G4 records with the predefined composite protocol are eligible. The following is historical source documentation; alternative methods, custom inputs, sensitivity and comparison described below are no longer enabled in the current UI.
+
 # Data provenance and scientific model
 
 This project implements the numerical screening descriptor **Δ = W − EA**, with all values in **electronvolts (eV)**. It does not run electronic-structure calculations, retrieve live database records, estimate reaction barriers, or predict a probability that a functional will succeed. The original screening presets remain versioned in `data.js`. The expanded CCCBDB source snapshot has separate metadata, a retrieval date, and a source-coverage audit under `data/`. Scientific source values, historical screening defaults, and user-selected alternatives remain distinguishable.
