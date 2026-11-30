@@ -10,7 +10,7 @@
   'use strict';
 
   var DEFAULT_THRESHOLD = 7;
-  var DEFAULT_BORDERLINE_WIDTH = 0.25;
+  var DEFAULT_BORDERLINE_WIDTH = 0;
   var DECIMAL = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
 
   function isBlank(value) {
@@ -48,13 +48,16 @@
     if (!input || typeof input !== 'object' || Array.isArray(input)) input = {};
     var workFunction = readNumber(input.workFunction, 'Work function', 0, 20, true, errors);
     var affinity = readNumber(input.affinity, 'Electron affinity', -20, 20, false, errors);
-    var threshold = readNumber(input.threshold === undefined ? DEFAULT_THRESHOLD : input.threshold,
-      'Threshold', 1, 15, false, errors);
-    var borderlineWidth = readNumber(input.borderlineWidth === undefined ? DEFAULT_BORDERLINE_WIDTH : input.borderlineWidth,
-      'Borderline half-width', 0, 2, false, errors);
-    var workFunctionUncertainty = readUncertainty(input.workFunctionUncertainty, 'Work-function ± range', errors);
-    var affinityUncertainty = readUncertainty(input.affinityUncertainty, 'Electron-affinity ± range', errors);
+    var threshold = DEFAULT_THRESHOLD;
+    var borderlineWidth = 0;
+    var workFunctionUncertainty = null;
+    var affinityUncertainty = null;
     var condition = input.surfaceCondition === undefined ? 'clean' : input.surfaceCondition;
+    if (condition !== 'clean') errors.push('Only clean, bare metal surfaces are supported.');
+    if (input.molecularKind === 'atom') errors.push('Only molecular affinities are supported.');
+    if (input.threshold !== undefined && Number(input.threshold) !== 7) errors.push('The criterion is fixed at 7 eV.');
+    if (input.borderlineWidth !== undefined && Number(input.borderlineWidth) !== 0) errors.push('Sensitivity bands are disabled.');
+    if (!isBlank(input.workFunctionUncertainty) || !isBlank(input.affinityUncertainty)) errors.push('Sensitivity ranges are disabled.');
     var uncertaintyKnown = workFunctionUncertainty !== null || affinityUncertainty !== null;
     var uncertaintyComplete = workFunctionUncertainty !== null && affinityUncertainty !== null;
     var result = {
@@ -111,7 +114,7 @@
       result.classification = 'borderline';
       result.label = 'Near the screening threshold';
       result.explanation = centralInBand ?
-        'The central value lies in the selected threshold band. The band is an app sensitivity setting, not a confidence bound reported by the paper.' :
+        'The central value equals the approximate 7 eV criterion; no sensitivity band is used.' :
         'The supplied input range overlaps the selected threshold band. Treat the classification as sensitive to the input values; the band is an app setting, not a paper-derived uncertainty.';
     } else if (delta < threshold) {
       result.classification = 'concern';

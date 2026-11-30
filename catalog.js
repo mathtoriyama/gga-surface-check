@@ -34,38 +34,25 @@
   function usableDefault(record) {
     return Number.isFinite(record.ea) && Math.abs(record.ea) <= 20 && !(record.qualityFlags || []).includes('extreme-source-value');
   }
-  function defaultRecord(species) {
-    return species.records.find(function(r){return r.kind === 'reference' && usableDefault(r);}) ||
-      species.records.find(function(r){return r.kind === 'calculated' && /^G4$/i.test(r.method || '') && usableDefault(r);}) ||
-      species.records.find(function(r){return r.kind === 'experimental' && usableDefault(r);}) || null;
-  }
+  function isG4(record) { return record.kind === 'calculated' && record.method === 'G4' && record.basis === 'Predefined by method' && record.sourceId === 'nist-cccbdb' && usableDefault(record); }
+  function defaultRecord(species) { return species.records.find(isG4) || null; }
   function create(reference,snapshot) {
     var byCAS = new Map();
     var species = [];
-    var imported = snapshot && Array.isArray(snapshot.species) ? snapshot.species : [];
+    var imported = snapshot && Array.isArray(snapshot.species) ? snapshot.species.filter(function(s){return s.kind !== 'atom';}) : [];
     imported.forEach(function (item) {
       var casDigits = item.casDigits || String(item.cas || '').replace(/\D/g,'');
       var copy = Object.assign({},item,{
         formula:formulaLabel(item.formula),formulaAscii:item.formula,casDigits:casDigits,
         records:item.records.map(function(record) {
           return Object.assign({uncertainty:null,note:'',basis:'',sourceId:'nist-cccbdb'},record);
-        })
+        }).filter(isG4)
       });
+      if (!copy.records.length) return;
       copy.label = copy.formula + ' · ' + copy.name;
       byCAS.set(casDigits,copy);
     });
-    (reference.molecules || []).forEach(function (item) {
-      var casDigits = historicalCAS[item.id];
-      var importedSpecies = byCAS.get(casDigits);
-      var copy = Object.assign({}, importedSpecies || {}, item, {
-        kind:'molecule',casDigits:casDigits,
-        cas:importedSpecies ? importedSpecies.cas : casDigits.slice(0,-3)+'-'+casDigits.slice(-3,-1)+'-'+casDigits.slice(-1),
-        formulaAscii:importedSpecies ? importedSpecies.formulaAscii : item.formula.replace(/[₀₁₂₃₄₅₆₇₈₉]/g,function(c){return '₀₁₂₃₄₅₆₇₈₉'.indexOf(c);}),
-        records:[Object.assign({},item,{id:'reference-'+item.id,kind:'reference',basis:'',eaText:String(item.ea),selectionNote:'Preserved screening preset'})]
-          .concat(importedSpecies ? importedSpecies.records : [])
-      });
-      species.push(copy); byCAS.delete(casDigits);
-    });
+    // Historical non-NIST and non-G4 values are deliberately not merged.
     species = species.concat(Array.from(byCAS.values()).sort(function(a,b){return a.formulaAscii.localeCompare(b.formulaAscii) || a.name.localeCompare(b.name);}));
     var allRecords = [];
     species.forEach(function (item) {
@@ -80,11 +67,11 @@
     });
     return {
       species:species,allRecords:allRecords,metadata:snapshot ? snapshot.metadata || {} : {},
-      available:imported.length > 0,
+      available:species.length > 0,
       counts:{
-        species:imported.length,
-        molecules:imported.filter(function(s){return s.kind !== 'atom';}).length,
-        atoms:imported.filter(function(s){return s.kind === 'atom';}).length,
+        species:species.length,
+        molecules:species.length,
+        atoms:0,
         calculated:allRecords.filter(function(r){return r.record.kind === 'calculated';}).length,
         experimental:allRecords.filter(function(r){return r.record.kind === 'experimental';}).length
       }
