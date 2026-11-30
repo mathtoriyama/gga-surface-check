@@ -4,7 +4,9 @@ A browser calculator for the **work function minus electron affinity** descripto
 
 **D = W(surface) − EA(molecule)**, in electronvolts.
 
-Search a molecule by formula, name, or CAS number, select an individual electron-affinity record, and compare **W − EA** with the paper's approximate 7 eV criterion. The app combines the eight original screening presets with a versioned **NIST CCCBDB electron-affinity catalogue**. Each experimental or calculated value keeps its own provenance; methods and basis sets are never averaged.
+Search a molecule by formula, name, or CAS number, select an individual electron-affinity record, and compare **W − EA** with the paper's approximate 7 eV criterion. The default **NIST G4 only** policy uses the exact G4 composite method and the source overview's ZPE convention. The populated G4 snapshot contains **137 published molecular entries**, of which **136** are within the calculator's safeguards. Historical paper inputs and the wider all-method CCCBDB archive remain separately available.
+
+For this update's exact file list, deployment steps, and scientific decisions, start with **[G4_UPDATE_GUIDE.md](G4_UPDATE_GUIDE.md)**.
 
 The browser includes record-level method selection, source notes, experimental uncertainties, catalogue filters and pagination, full-snapshot and selected-species downloads, custom inputs, sensitivity checks, an energy diagram, pinned comparisons, and text/CSV/print exports.
 
@@ -26,11 +28,17 @@ Opening the HTML directly is sufficient. Node.js and Git are only needed for the
 3. Select a clean metal surface and inspect its work function and source.
 4. Compare alternative records by adding each result to the comparison table. The table and its CSV retain the method actually selected.
 
-The eight historical presets retain their original defaults, including H₂O, HCl, and CH₄'s special methods. For an additional species, the default is a usable **G4** record when available, then an **experimental** record. If neither exists, you must choose a calculated record explicitly. Values flagged as extreme, or outside the calculator's ±20 eV safeguard, cannot become defaults. The app never chooses an arbitrary HF result or averages available calculations.
+Select the input policy explicitly:
 
-An experimental fallback is a practical input-selection policy, not a claim that it reproduces the paper's mainly calculated EA convention. The result and exports label alternative inputs. The approximately 7 eV relationship has not been recalibrated for each new method or species.
+| Policy | Behavior |
+| --- | --- |
+| **NIST G4 only** (default) | Requires a molecular calculated record with exact method `G4`, method ID `74`, and predefined-basis ID `0`. No experimental, G4MP2, other-method, or historical fallback. Missing published G4 values stay blank. |
+| **Paper references + H₂S extension** | Uses the seven historical Table S2 values, including its H₂O/HCl/CH₄ exceptions, plus the separate H₂S extension. N₂'s −1.982 eV remains explicitly sourced to the SI. |
+| **Explore all methods / custom inputs** | Allows deliberate alternative or experimental selections and user-supplied values. The actual selected method and policy appear in results and exports. |
 
-Atoms appear in a separate catalogue tab and can be enabled in the selector using **Include atoms**. Their numerical differences are available, but the molecular dissociative-chemisorption criterion is suppressed. A custom species-type control preserves this distinction when editing an atomic value.
+Values flagged as extreme, or outside the calculator's ±20 eV safeguard, cannot become screening defaults. No policy averages calculations. A method label alone does not validate an unbound anion, and the approximate 7 eV relationship has not been recalibrated for other methods or new species.
+
+Atoms appear in a separate catalogue tab and can be enabled with **Include atoms** in exploration mode. Their numerical differences are available, but the molecular dissociative-chemisorption criterion is suppressed. A custom species-type control preserves this distinction when editing an atomic value.
 
 For a species or surface that is missing, use the custom option and enter a referenced value. Optional source/method fields preserve the citation in your exported result. Editing a preset energy automatically marks it as custom and clears the inherited source and range. Enter **signed electron affinities**: a negative affinity remains negative. For example, `5.07 - (-1.162)` is `6.232`, not `3.908`. All energies and sensitivity inputs use eV.
 
@@ -66,13 +74,22 @@ The **Electron affinities** section has separate Molecules, Atoms, and Surfaces 
 
 | Download | Contents |
 | --- | --- |
+| Molecular **G4 JSON / G4 CSV** | All 137 molecular G4 values, exact source text and method identity, collection dates, source URLs, ZPE convention, and flags; JSON includes the complete G4 coverage inventory |
 | CCCBDB snapshot JSON | The complete *included snapshot*, with species, records, coverage metadata, source conventions, and limitations |
 | CCCBDB snapshot CSV | Every imported record, preserving numerical EA, original printed value, uncertainty, method/basis identifiers, source URL, reference code/DOI, overview precision source and original table text, quality flags, snapshot date, and coverage status |
 | Selected species JSON/CSV | All included records for the selected species, including its preserved historical preset where applicable; JSON also identifies the selected record |
 | Comparison CSV / result text | The numerical inputs and unrounded result/range endpoints actually used, source method and basis, uncertainties, interpretation, and snapshot provenance/completeness |
 | [Public source cache package](data/cccbdb-package.json) | Verified small file parts restore the ZIP containing 408 cached source pages and their manifest; see the restore command below |
 
-### Included snapshot: 2026-11-28
+### Published molecular G4 snapshot: 2026-11-28
+
+The G4 importer checked **162/162 molecular overviews** in the **192-entry calculated-EA index**; 30 atomic entries are outside its molecular scope. It found **137** exact G4 values and **25** checked overviews without a published G4 value. Of the 137, **17 are negative**; one is the anomalous SO₃ source value **−188469.105 eV**, retained for audit but excluded from screening. The other **136** pass the app's numerical bounds; that is not a claim of physical validation.
+
+The new [G4 data](data/cccbdb-g4.json) and [G4 audit](data/cccbdb-g4-audit.json) are complete **for published numeric G4 values in those default overviews**. This does not mean every possible affinity derivable from every raw G4 state/conformer calculation. For example, N₂ has G4 calculation records but no G4 affinity in its audited overview. Its historical SI value is available only in paper-reference mode. No missing value is replaced by a different method.
+
+The source-collection date remains **2026-11-28** when rebuilding the cache. Independent checking on 2026-11-29 confirmed that the live calculated-EA index had the same 192 ordered species. The new G4 dataset becomes authoritative when loaded: refreshing it updates molecular G4 rows even if the wider archive remains older.
+
+### Preserved all-method archive: 2026-11-28
 
 | Coverage | Included data |
 | --- | --- |
@@ -88,7 +105,7 @@ The **Electron affinities** section has separate Molecules, Atoms, and Surfaces 
 
 The calculated overview audit is complete under CCCBDB's default method settings. **Experimental coverage remains incomplete:** NIST returned HTTP 429 during the extended scan, and the importer stopped requests. Accordingly, `metadata.complete` and `coverage.experimentalComplete` are `false`, while `coverage.overviewComplete` is `true`. The catalogue contains **11 experimental-only species**, which would have been missed by importing only the calculated index. It also retains and flags **95** extreme calculated source entries rather than deleting them or using them as automatic screening defaults.
 
-A download of the included snapshot must not be described as every EA in the entire CCCBDB unless the coverage audit supports that claim. The generated [manifest](data/cccbdb-manifest.json) and metadata in the site's **CCCBDB snapshot JSON** download are authoritative for the number of source pages checked, missing pages, records, molecules, and atoms. The 44,300 imported records exclude the eight preserved historical presets. The browser displays an **incomplete snapshot** banner whenever the manifest coverage flags are false. If the snapshot cannot load, it explicitly falls back to the original eight presets.
+A download of the archive must not be described as every EA in the entire CCCBDB. Its [manifest](data/cccbdb-manifest.json) is authoritative for the experimental and all-method coverage. The 44,300 imported records exclude the eight historical presets. The UI reports this archive's incomplete experimental coverage separately from the completed G4 overview audit. If data cannot load, G4 values remain unavailable; the user can explicitly choose the preserved paper-reference mode.
 
 ### Coverage and scientific distinctions
 
@@ -105,7 +122,7 @@ The source itself contains extreme calculated numbers, including some with magni
 The project is hosted at [mathtoriyama.github.io/gga-surface-check](https://mathtoriyama.github.io/gga-surface-check/) from [mathtoriyama/gga-surface-check](https://github.com/mathtoriyama/gga-surface-check).
 
 1. Pull or upload the changed files to the existing repository, keeping `index.html` at the root and the generated snapshot files under `data/`.
-2. Keep `data.js`, every generated `data/cccbdb-ea.part-*.js` file, `data/cccbdb-ea.js`, `catalog.js`, `model.js`, and `app.js` in the script order used by `index.html`. The importer maintains the marked script block automatically.
+2. Keep `data.js`, every generated `data/cccbdb-ea.part-*.js` file, `data/cccbdb-ea.js`, **`data/cccbdb-g4.js`**, `catalog.js`, `model.js`, and `app.js` in the script order used by `index.html`. The all-method importer maintains its marked archive block; the G4 tag follows it.
 3. Commit the complete update to the branch configured for Pages, currently the intended `main` / `/(root)` setup. The site has no backend or build service to configure.
 4. Check the repository's Pages deployment, then reload the public site with **Ctrl+F5**. Confirm H₂S/Fe(110) is still **6.232 eV**, inspect the coverage banner/counts, select an alternative EA, and verify a comparison export.
 
@@ -187,19 +204,42 @@ Then enable Pages using `main` and `/(root)` as above. These commands assume the
 | `data.js` | Preserved historical molecular presets, clean-surface values, and literature references |
 | `catalog.js` | CAS-based merge, method-aware default selection, and searchable record catalogue |
 | `model.js` | Descriptor arithmetic, sensitivity intervals, and molecular/surface scope |
+| `data/cccbdb-g4.js`, `data/cccbdb-g4.json`, `data/cccbdb-g4.csv` | Authoritative, populated molecular G4 snapshot for browser use and direct download |
+| `data/cccbdb-g4-audit.json` | G4 coverage, all 25 checked missing entries, source hashes, dates, and output hashes |
 | `data/cccbdb-ea.json.gz.*.part` | Versioned gzip parts that restore the full JSON source snapshot and coverage metadata |
 | `data/cccbdb-ea.part-*.js`, `data/cccbdb-ea.js` | Ordered browser data parts and synchronous loader, using classic scripts for `file://` compatibility |
 | `data/cccbdb-manifest.json` | Source audit, coverage, cached-page hashes, and dataset hash |
 | `data/cccbdb-source-cache.zip.*.part` | Versioned parts restoring public HTML responses and their source manifest |
 | `data/cccbdb-package.json`, `data/cccbdb-scripts.html` | Ordered part hashes/sizes and the generated browser script block |
 | `scripts/import_cccbdb.py` | Reproducible source import and validation |
+| `scripts/import_cccbdb_g4.py` | Strict molecular G4 import, independent of the experimental sweep; validates every molecular overview before publishing |
 | `scripts/restore_cccbdb_files.py` | Standard-library-only restoration and hash verification of full JSON and ZIP files |
 | `scripts/requirements.txt` | Python import dependencies: `requests` and `lxml` |
 | `tests/` | Model, catalogue, snapshot, and importer checks where included |
 | `DATA.md` | Source definitions, scientific interpretation, schema, and coverage rules |
+| `G4_UPDATE_GUIDE.md` | This update's implementation and verification instructions |
 | `.nojekyll` | Optional static Pages publishing marker |
 
-### Reproduce or resume the source snapshot
+### Maintain the G4 snapshot
+
+The populated files already work; this is only for reproducibility or future source updates. Use Python 3.10 or newer. Restore the bundled cache once into a fresh directory:
+
+```powershell
+python -m pip install -r scripts/requirements.txt
+python scripts/restore_cccbdb_files.py
+python -m zipfile -e data/cccbdb-source-cache.zip .cache/cccbdb
+python scripts/import_cccbdb_g4.py --offline
+```
+
+An offline rebuild preserves the original collection date and verifies source hashes. Do not extract an old archive over a cache containing newer pages. To refresh G4 directly from NIST:
+
+```powershell
+python scripts/import_cccbdb_g4.py --refresh --request-interval 3
+```
+
+This sequential scan retrieves the index and every indexed molecular page; it does not scan experimental species or run quantum-chemistry calculations. On an access denial, rate limit, missing page, changed method metadata, or parsing failure it stops without replacing the four published G4 files. Successful cached pages are retained. Rerunning without `--refresh` resumes from cache; per-page collection dates remain visible. Mixed source dates are recorded as a date range, not presented as one fresh scrape. Commit all four generated G4 files together.
+
+### Reproduce or resume the wider archive
 
 Python is needed only to maintain the data; visitors need no Python runtime. From the repository root, install the small importer dependencies in an environment of your choice:
 

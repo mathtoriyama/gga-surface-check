@@ -64,9 +64,11 @@ test('ordered classic scripts decode the same data without CommonJS, fetch, or e
   assert.deepEqual(structuredClone(context.GGA_CCCBDB), snapshot);
   assert.equal(context.GGA_CCCBDB_PARTS, undefined);
   const markup = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const loaded = [...markup.matchAll(/<script src="\.\/data\/(cccbdb[^" ]+)" defer><\/script>/g)].map(match => match[1]);
+  const loaded = [...markup.matchAll(/<script src="\.\/data\/(cccbdb-ea[^" ]+)" defer><\/script>/g)].map(match => match[1]);
   assert.deepEqual(loaded, scripts.map(entry => entry.path));
   assert.ok(markup.indexOf('cccbdb-ea.js') < markup.indexOf('./catalog.js'));
+  assert.ok(markup.indexOf('cccbdb-ea.js') < markup.indexOf('cccbdb-g4.js'));
+  assert.ok(markup.indexOf('cccbdb-g4.js') < markup.indexOf('./catalog.js'));
 });
 
 test('published coverage counts agree with every included record and species', () => {
@@ -115,4 +117,28 @@ test('source anomalies cannot silently become screening defaults', () => {
   }
   const h2s = catalog.species.find(s => s.id === 'h2s');
   assert.equal(h2s.records.find(r => r.id === h2s.defaultRecordId).ea, -1.162);
+});
+
+test('authoritative G4 dataset and UI catalogue agree record for record', () => {
+  const g4 = require('../data/cccbdb-g4.js');
+  const api = require('../catalog.js');
+  const current = api.create(require('../data.js'), snapshot, g4);
+  assert.equal(current.counts.g4Molecules, g4.metadata.counts.molecules);
+  assert.equal(current.counts.usableG4Molecules, g4.metadata.counts.screeningEligibleMolecules);
+  for (const species of g4.species) {
+    const displayed = current.species.find(s => s.casDigits === species.casDigits);
+    const source = species.records[0];
+    const selected = api.defaultRecord(displayed);
+    if (source.qualityFlags.includes('extreme-source-value')) {
+      assert.equal(selected, null, species.cas);
+      continue;
+    }
+    assert.equal(api.isG4(selected), true, species.cas);
+    for (const key of ['ea','eaText','methodId','basisId','sourceUrl','zpe','retrievedOn']) assert.equal(selected[key], source[key], species.cas + ' ' + key);
+  }
+  for (const id of ['n2','h2o','hcl']) {
+    const species = current.species.find(s => s.id === id);
+    assert.equal(api.defaultRecord(species), null, id);
+    assert.equal(api.defaultRecord(species, 'paper').kind, 'reference', id);
+  }
 });

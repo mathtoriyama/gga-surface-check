@@ -22,6 +22,7 @@
   <script src="./data/cccbdb-ea.part-010.js" defer></script>
   <script src="./data/cccbdb-ea.js" defer></script>
   <!-- CCCBDB GENERATED SCRIPTS END -->
+  <script src="./data/cccbdb-g4.js" defer></script>
   <script src="./catalog.js" defer></script>
   <script src="./model.js" defer></script>
   <script src="./app.js" defer></script>
@@ -54,7 +55,7 @@
     <noscript><p class="error-box">This calculator needs JavaScript. Enable it in your browser to calculate a descriptor. The method and sources below remain readable.</p></noscript>
     <p id="load-error" class="error-box" hidden>The calculator could not load. Keep the project files and data folder together, then reload.</p>
 
-    <p id="catalog-load-error" class="error-box" hidden>The CCCBDB snapshot could not load. Only the original eight presets are available. Restore data/cccbdb-ea.js and reload to browse the full catalogue.</p>
+    <p id="catalog-load-error" class="error-box" hidden>The CCCBDB snapshot could not load. G4 values are unavailable until the data files are restored. The separate paper-reference mode retains the historical presets.</p>
 
     <p id="catalog-coverage-warning" class="error-box" hidden></p>
 
@@ -62,6 +63,15 @@
       <section class="panel input-panel" aria-labelledby="input-title">
         <div class="panel-heading"><div><p class="eyebrow">INPUTS</p><h2 id="input-title">Choose your system</h2></div><span class="unit-pill">eV</span></div>
         <form id="system-form" novalidate>
+          <div class="ea-policy-control">
+            <label for="ea-policy">Electron-affinity policy</label>
+            <select id="ea-policy" aria-describedby="ea-policy-note">
+              <option value="g4">NIST G4 only</option>
+              <option value="paper">Paper references + H₂S extension</option>
+              <option value="explore">Explore all methods / custom inputs</option>
+            </select>
+            <p id="ea-policy-note" class="field-help"></p>
+          </div>
           <div class="species-block">
             <div class="field-caption"><span class="field-symbol" aria-hidden="true">M</span><label for="molecule-select">Gas-phase molecule</label></div>
             <label class="sr-only" for="molecule-search">Search species by formula, name or CAS number</label>
@@ -149,26 +159,28 @@
       <div class="method-intro"><p class="eyebrow">METHOD &amp; REFERENCE DATA</p><h2 id="method-title">Trace every number.</h2><p>This tool follows the pragmatic source-selection procedure in §S1.5 of the Gerrits et al. Supporting Information: recommended clean-surface work functions and molecular electron affinities from the specified calculations.</p></div>
       <div class="method-grid">
         <article class="method-card"><span class="method-icon" aria-hidden="true">W</span><h3>Start with a clean surface</h3><p>Most presets use recommended experimental work functions from Derry et al., Table I. Crystal orientation and reconstruction matter. Pt(211) uses the derived value in Gerrits Table S1.</p></article>
-        <article class="method-card"><span class="method-icon" aria-hidden="true">E<sub>ea</sub></span><h3>Preserve the molecular method</h3><p>The original presets retain Gerrits Table S2 and its exceptions, with H₂S from NIST G4. The expanded CCCBDB catalogue keeps experimental and calculated values separate, including each method and basis set. Changing the EA definition or method changes the screening input.</p></article>
+        <article class="method-card"><span class="method-icon" aria-hidden="true">E<sub>ea</sub></span><h3>Use the specified G4 calculation</h3><p>The default uses exact NIST G4 composite results with unscaled ZPE from the EA overview. G4 is a composite method, not a basis set. Missing G4 stays missing. Paper-reference mode preserves Table S2, including the H₂O, HCl and CH₄ exceptions, plus the separate H₂S extension. A strict G4 extension does not reproduce those exceptions.</p></article>
         <article class="method-card"><span class="method-icon" aria-hidden="true">≈7</span><h3>Interpret the empirical criterion</h3><p>Higher values were associated with better prospects for accurate GGA-exchange-based barriers in the studied systems. Applying that trend to a new pair is an extrapolation, even when both inputs are well sourced.</p></article>
       </div>
       <section id="reference-data" class="reference-details" aria-labelledby="reference-data-title">
-        <div class="catalog-heading"><div><p class="eyebrow">CCCBDB ELECTRON-AFFINITY CATALOGUE</p><h3 id="reference-data-title">Find a species. Choose a sourced value.</h3><p id="dataset-count" class="summary-meta"></p></div><a href="https://cccbdb.nist.gov/elecaff1x.asp" target="_blank" rel="noopener noreferrer" class="text-link">NIST source index ↗</a></div>
+        <div class="catalog-heading"><div><p class="eyebrow">CCCBDB ELECTRON-AFFINITY CATALOGUE</p><h3 id="reference-data-title">Molecular G4 affinities, with source records.</h3><p id="dataset-count" class="summary-meta"></p></div><a href="https://cccbdb.nist.gov/elecaff1x.asp" target="_blank" rel="noopener noreferrer" class="text-link">NIST source index</a></div>
         <div class="reference-content">
           <div id="catalog-stats" class="catalog-stats" aria-label="Snapshot coverage"></div>
           <p id="catalog-coverage" class="field-help"></p>
+          <p id="g4-coverage" class="g4-coverage" role="status"></p>
           <details id="catalog-scope-details" class="ea-provenance"><summary>Snapshot scope &amp; limitations</summary><ul id="catalog-limitations"></ul></details>
           <div class="data-toolbar"><div class="segmented-control" role="group" aria-label="Reference data type"><button id="show-molecules" type="button" aria-pressed="true">Molecules</button><button id="show-atoms" type="button" aria-pressed="false">Atoms</button><button id="show-surfaces" type="button" aria-pressed="false">Surfaces</button></div><label class="search-label" for="data-search"><span class="sr-only">Search reference records by formula, name, CAS, method or basis</span><input id="data-search" type="search" placeholder="Formula, name, CAS, method…"></label></div>
           <div id="catalog-filters" class="catalog-filters">
             <div><label for="data-kind">Value type</label><select id="data-kind"><option value="">All value types</option value="reference">Original screening presets</option><option value="experimental">Experimental</option><option value="calculated">Calculated</option></select></div>
             <div><label for="data-method">Method</label><select id="data-method"><option value="">All methods</option></select></div>
             <div><label for="data-basis">Basis set</label><select id="data-basis"><option value="">All basis sets</option></select></div>
-            <button id="reset-data-filters" class="button button-quiet" type="button">Reset filters</button>
+            <button id="reset-data-filters" class="button button-quiet" type="button">Reset to G4</button>
           </div>
           <p id="data-description" class="field-help"></p>
           <div class="catalog-pagination"><span id="data-result-count" role="status"></span><div><button id="data-prev" class="button button-light" type="button">Previous</button><span id="data-page"></span><button id="data-next" class="button button-light" type="button">Next</button></div></div>
           <div class="table-scroll" tabindex="0" role="group" aria-label="Scrollable reference data"><table id="reference-table"><caption class="sr-only">Electron-affinity records and surface work functions with sources</caption><thead id="reference-head"></thead><tbody id="reference-body"></tbody></table></div>
-          <div class="catalog-downloads"><span>CCCBDB snapshot</span><button id="download-catalog-json" type="button" class="button button-light">Download JSON</button><button id="download-catalog-csv" type="button" class="button button-light">Download CSV</button><span class="selected-download-label">Selected species</span><button id="download-species-json" type="button" class="button button-quiet">JSON</button><button id="download-species-csv" type="button" class="button button-quiet">CSV</button></div>
+          <div class="catalog-downloads"><span>Molecular G4 dataset</span><button id="download-g4-json" type="button" class="button button-light">G4 JSON</button><button id="download-g4-csv" type="button" class="button button-light">G4 CSV</button><a href="./data/cccbdb-g4.json" class="text-link">G4 data and coverage audit</a></div>
+          <div class="catalog-downloads"><span>All-method archive</span><button id="download-catalog-json" type="button" class="button button-quiet">JSON</button><button id="download-catalog-csv" type="button" class="button button-quiet">CSV</button><span class="selected-download-label">Selected species</span><button id="download-species-json" type="button" class="button button-quiet">JSON</button><button id="download-species-csv" type="button" class="button button-quiet">CSV</button></div>
           <p class="field-help">Blank source cells are missing data, never zero. The catalogue retains reported negative values and method differences. The calculated overview values include the source’s stated ZPE convention; they are not automatically vertical attachment energies. Missing a species or facet? Choose “Custom value” and supply a sourced number. <a href="./DATA.md">Coverage and data documentation</a>.</p>
         </div>
       </section>

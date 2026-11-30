@@ -31,7 +31,25 @@ G4 is a composite computational method with predefined component calculations, n
 
 [NIST’s calculated-affinity guidance](https://cccbdb.nist.gov/elecaff1x.asp) cautions that unbound-anion results can depend strongly on basis set. Negative EA means the modeled anion is above the neutral-plus-free-electron reference. It is retained with its negative sign. These presets should not be described as exact measured affinities; a more rigorous treatment of resonances may be needed for quantitative research. The app does not automatically treat these numbers as vertical attachment energies.
 
-## CCCBDB source snapshot and coverage
+## Authoritative molecular G4 dataset
+
+`data/cccbdb-g4.json` and its equivalent classic browser script `data/cccbdb-g4.js` contain the published molecular G4 EAs selected for the default calculator. `data/cccbdb-g4.csv` is a direct, readable table; `data/cccbdb-g4-audit.json` records coverage, source-page hashes, original collection dates, and hashes of all three data formats.
+
+The exact selection contract is `kind == calculated`, `method == G4`, `methodFamily == composite`, `methodId == 74`, and `basisId == 0`. G4 is a composite model chemistry with its own protocol; `0` means the basis is predefined by that method, not that G4 is a basis-set name. See [Curtiss, Redfern, and Raghavachari, Gaussian-4 theory (2007)](https://doi.org/10.1063/1.2436888).
+
+The source-collection date is **2026-11-28**. Every one of **162 molecular overview pages** in the **192-species calculated-EA index** was parsed, producing **137 published G4 rows** and **25 checked absences**; 30 atomic index entries are excluded. **136 molecular rows** are within the calculator's numerical bounds. All 137 printed values, including 17 negative values, are retained exactly. SO₃'s **−188469.105 eV** is the one G4 source anomaly outside those bounds; it is retained, flagged, and blocked from screening, without substituting its experimental EA.
+
+`complete: true` applies only to **published numeric molecular G4 entries in the audited index and default overviews**. It does not apply to all raw G4 energy pairs, optional session settings, every excited state, every conformer, or the separate experimental database. `coverage.missingG4Molecules` distinguishes successfully checked overview absences from retrieval failures. The importer has no partial-publication option: any unparsed molecular page prevents replacement of the working dataset.
+
+The printed overview states that its molecular EAs include unscaled ZPE. The SI's H₂/O₂/NH₃ values agree with that display. We copy the table convention without applying any additional scaling; this does not mean removing a correction intrinsic to the G4 protocol. The SI itself does not independently prescribe a new ZPE recipe, and the imported values are not relabeled as vertical attachment energies.
+
+### Raw calculations beyond the published EA tables
+
+An absent overview value is **not evidence that G4 calculations do not exist**. For example, [N₂⁻'s calculation inventory](https://cccbdb.nist.gov/onecalc2x.asp?c1fromdone=7727379&q1fromdone=-1) lists G4 even though the [N₂ EA overview](https://cccbdb.nist.gov/elecaff2x.asp?casno=7727379) does not list a G4 affinity. The G4 completed-calculation inventory also contains multiple electronic-state/conformer entries. A calculation's presence cannot identify a correct energy pair or its energy/ZPE convention.
+
+No extra affinity has been synthesized from those inventory flags. Deriving a new record would require verified neutral and anion total energies, charges, states, conformers, units, geometry conventions, and ZPE treatment, followed by reproduction of known table benchmarks. A reported G4 energy at 0 K may already include ZPE, so adding another ZPE can double count it. Such a derived value would need a separately labeled provenance tier. N₂'s −1.982 eV remains available as a historical SI value in paper-reference mode.
+
+## Preserved all-method CCCBDB source snapshot and coverage
 
 The generated JSON snapshot, available through the site's **CCCBDB snapshot JSON** download or the [verified file package](data/cccbdb-package.json), and equivalent [browser loader](data/cccbdb-ea.js) with ordered data parts are imported from the NIST Computational Chemistry Comparison and Benchmark Database, **SRD 101, Release 22 (May 2022)**. The actual retrieval date is recorded as `metadata.retrievedOn`; the release date and the retrieval date have different meanings. Source attribution and the [manifest](data/cccbdb-manifest.json) accompany the records.
 
@@ -93,14 +111,11 @@ CCCBDB experimental entries should retain their reported definition. The app doe
 
 `catalog.js` merges original presets with imported species using **CAS identity**. Matching chemical formulas alone do not merge isomers. The historical IDs (`h2s`, `h2`, `o2`, `n2`, `nh3`, `h2o`, `hcl`, and `ch4`) remain stable. Their preserved records have IDs beginning `reference-` and coexist with current imported values, even if the numbers happen to match.
 
-The automatic record policy is:
+The default **NIST G4 only** policy accepts only exact current molecular G4 records. It chooses one unambiguous, non-extreme value within the numerical bounds. If a published G4 record is absent, ambiguous, or flagged, the input remains blank; there is no experimental, historical, G4MP2, or other-method fallback. A flagged source value remains inspectable, but values outside the bounds cannot yield a screening result.
 
-1. Use the preserved historical screening preset, if present.
-2. Otherwise use a non-extreme, in-range record whose source method is exactly **G4**.
-3. Otherwise use an available non-extreme, in-range experimental reference.
-4. Otherwise leave the EA input empty and require an explicit record selection.
+**Paper references + H₂S extension** explicitly selects the preserved historical presets, including the paper's non-G4 CH₄/H₂O/HCl exceptions and N₂'s historical SI G4 value. **Explore all methods / custom inputs** enables deliberate alternative selections, including experiments and atoms. It still does not select an arbitrary non-G4 calculation automatically. Editing an EA switches to exploration/custom provenance and clears inherited source/range attribution.
 
-The policy never averages methods and never uses the first arbitrary calculation in a table. Experimental fallback does not make an experimental EA equivalent to the paper's predominantly calculated convention. Selecting an alternative method, basis set, or experimental value produces a corresponding interpretation note in the result and its exports. The approximate 7 eV trend has not been recalibrated for these substitutions.
+No policy averages methods. Selecting an alternative method, basis set, or experimental value produces a corresponding interpretation note and policy label in the result and its exports. The approximate 7 eV trend has not been recalibrated for these substitutions.
 
 New species and molecule–surface pairs are extrapolations even when the default is G4. A G4 label is a method choice, not a physical validity certificate for a particular anion.
 
@@ -184,9 +199,9 @@ Raw HTML is not loaded by the application. The versioned `data/cccbdb-source-cac
 
 ### Runtime merged catalogue
 
-`catalog.js` exports `GGACatalog.create(reference, snapshot)`, returning `species`, flattened `{species, record}` pairs in `allRecords`, `metadata`, `counts`, and an `available` flag. It does not modify either input object. Imported species are merged with historical presets by CAS, retaining distinct records and stable historical IDs.
+`catalog.js` exports `GGACatalog.create(reference, snapshot, g4Snapshot)`, returning `species`, flattened `{species, record}` pairs in `allRecords`, archive `metadata`, `g4Metadata`, `g4Coverage`, `counts`, and an `available` flag. It does not modify the input objects. Imported species are merged with historical presets by CAS, retaining distinct records and stable historical IDs. When supplied, the G4 snapshot replaces the archive's molecular G4 records, so an older value cannot reappear after a refresh has removed it. Non-G4 and atomic archive records remain separate.
 
-Each runtime species has a `defaultRecordId` or `null`. Records gain a readable `displayMethod` and normalized search text. Search accepts Unicode or ASCII subscripts, species names, and hyphenated or digit-only CAS numbers. `defaultRecord`, `methodLabel`, `normalize`, `matches`, and `matcher` are exported for consistent selection/search behavior and tests.
+Each runtime species has a strict-G4 `defaultRecordId` or `null`. `defaultRecord(species, policy)` applies the currently selected policy. Records gain a readable `displayMethod` and normalized search text. Search accepts Unicode or ASCII subscripts, species names, and hyphenated or digit-only CAS numbers. `isG4`, `recordAllowed`, `defaultRecord`, `methodLabel`, `normalize`, `matches`, and `matcher` are exported for consistent behavior and tests.
 
 The browser renders 30 catalogue rows at a time. Filters do not change data or collapse method variants. Selecting a catalogue row loads its exact record; manually changing an energy creates a custom input and clears inherited source/range attribution. Editing an atomic value retains the atomic scope unless the user explicitly changes the custom species type.
 
@@ -205,6 +220,8 @@ Full-catalogue JSON is the imported snapshot, with its metadata and completeness
 Catalogue and comparison CSV/text exports carry snapshot completeness and calculated/experimental checked-versus-expected counts; the JSON/manifest retain the exact missing-page inventory. Comparison CSV and text summaries use the **selected record**, including EA type, record ID, CAS, method/basis, ZPE, source link, source notes, unknown-versus-known uncertainty, interpretation, and snapshot date/version. They do not silently revert to a species default after another record has been selected. Pinned comparisons are local to the current browser tab and do not alter the dataset.
 
 ## Maintenance and validation
+
+The dedicated **`scripts/import_cccbdb_g4.py`** imports only the molecular G4 overview scope. It reuses the established parser in `scripts/import_cccbdb.py`, checks exact method/family/ID/basis, source identity, eV units, unscaled-ZPE declaration, source hashes and dates, and every molecular inventory page. A visible G4 number whose method link cannot be parsed causes a failure rather than a false missing-data claim. Blank cells remain missing; zero is a valid numeric value. HTTP 401/403/429 stops immediately. All pages must pass before any published G4 output is replaced. See [G4_UPDATE_GUIDE.md](G4_UPDATE_GUIDE.md) for the short reproducible workflow.
 
 The source importer is `scripts/import_cccbdb.py`; its dependencies are recorded in `scripts/requirements.txt` (`requests` and `lxml`). Run `python scripts/import_cccbdb.py --help` for the exact options in the checked-out revision. [README.md](README.md) provides installation, cached/offline rebuild, and deployment commands.
 

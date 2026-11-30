@@ -15,8 +15,9 @@
   }
   function formulaLabel(formula) {return String(formula).replace(/\d/g,function(c){return '₀₁₂₃₄₅₆₇₈₉'[Number(c)];});}
   function methodLabel(record) {
+    if (isG4(record)) return 'G4 composite (predefined protocol)';
     var label = record.method || (record.kind === 'experimental' ? 'Experimental' : 'Method not specified');
-    if (record.basis && !/^(?:predefined|none|not applicable)$/i.test(record.basis) && !label.includes(record.basis)) label += ' / ' + record.basis;
+    if (record.basis && !/^predefined\b/i.test(record.basis) && !/^(?:none|not applicable)$/i.test(record.basis) && !label.includes(record.basis)) label += ' / ' + record.basis;
     return label;
   }
   function recordSearchText(record) {
@@ -34,12 +35,29 @@
   function usableDefault(record) {
     return Number.isFinite(record.ea) && Math.abs(record.ea) <= 20 && !(record.qualityFlags || []).includes('extreme-source-value');
   }
-  function defaultRecord(species) {
-    return species.records.find(function(r){return r.kind === 'reference' && usableDefault(r);}) ||
-      species.records.find(function(r){return r.kind === 'calculated' && /^G4$/i.test(r.method || '') && usableDefault(r);}) ||
-      species.records.find(function(r){return r.kind === 'experimental' && usableDefault(r);}) || null;
+  function isG4(record) {
+    // CCCBDB 74/0 is G4's predefined composite protocol. G4MP2 and a
+    // historical label mentioning G4 are different records, not fallbacks.
+    return Boolean(record && record.kind === 'calculated' && record.method === 'G4' &&
+      record.methodId === 74 && record.basisId === 0);
   }
-  function create(reference,snapshot) {
+  function recordAllowed(species,record,policy) {
+    if (!record) return false;
+    if (policy === 'explore') return true;
+    if (species.kind === 'atom') return false;
+    if (policy === 'paper') return record.kind === 'reference';
+    return isG4(record);
+  }
+  function defaultRecord(species,policy) {
+    policy = policy || 'g4';
+    var allowed = species.records.filter(function(r){return recordAllowed(species,r,policy) && usableDefault(r);});
+    if (policy === 'paper') return allowed[0] || null;
+    var g4 = allowed.filter(isG4);
+    // More than one compatible source record requires an explicit choice.
+    if (g4.length === 1) return g4[0];
+    return null;
+  }
+  function create(reference,snapshot,g4Snapshot) {
     var byCAS = new Map();
     var species = [];
     var imported = snapshot && Array.isArray(snapshot.species) ? snapshot.species : [];
@@ -54,6 +72,28 @@
       copy.label = copy.formula + ' · ' + copy.name;
       byCAS.set(casDigits,copy);
     });
+    // A refreshed G4 snapshot is authoritative for published molecular G4
+    // affinities. Never revive a missing G4 value from the older all-method
+    // archive. Atomic archive records remain available for exploration.
+    if (g4Snapshot && Array.isArray(g4Snapshot.species)) {
+      byCAS.forEach(function(item) {
+        if (item.kind !== 'atom') item.records = item.records.filter(function(record){return !isG4(record);});
+      });
+      g4Snapshot.species.forEach(function(item) {
+        if (item.kind === 'atom') return;
+        var casDigits = item.casDigits || String(item.cas || '').replace(/\D/g,'');
+        var existing = byCAS.get(casDigits);
+        var records = item.records.filter(isG4).map(function(record) {
+          return Object.assign({uncertainty:null,note:'',basis:'Predefined by method',sourceId:'nist-cccbdb'},record);
+        });
+        var copy = Object.assign({},existing || {},item,{
+          formula:formulaLabel(item.formula),formulaAscii:item.formula,casDigits:casDigits,
+          records:(existing ? existing.records : []).concat(records)
+        });
+        copy.label = copy.formula + ' · ' + copy.name;
+        byCAS.set(casDigits,copy);
+      });
+    }
     (reference.molecules || []).forEach(function (item) {
       var casDigits = historicalCAS[item.id];
       var importedSpecies = byCAS.get(casDigits);
@@ -75,20 +115,26 @@
         record.searchText = recordSearchText(record);
         allRecords.push({species:item,record:record});
       });
-      var selected = defaultRecord(item);
+      var selected = defaultRecord(item,'g4');
       item.defaultRecordId = selected ? selected.id : null;
     });
     return {
       species:species,allRecords:allRecords,metadata:snapshot ? snapshot.metadata || {} : {},
-      available:imported.length > 0,
+      g4Metadata:g4Snapshot ? g4Snapshot.metadata || {} : {},
+      g4Coverage:g4Snapshot ? g4Snapshot.coverage || {} : {},
+      available:imported.length > 0 || Boolean(g4Snapshot && g4Snapshot.species.length),
       counts:{
         species:imported.length,
         molecules:imported.filter(function(s){return s.kind !== 'atom';}).length,
         atoms:imported.filter(function(s){return s.kind === 'atom';}).length,
         calculated:allRecords.filter(function(r){return r.record.kind === 'calculated';}).length,
-        experimental:allRecords.filter(function(r){return r.record.kind === 'experimental';}).length
+        experimental:allRecords.filter(function(r){return r.record.kind === 'experimental';}).length,
+        g4Molecules:species.filter(function(s){return s.kind !== 'atom' && s.records.some(isG4);}).length,
+        usableG4Molecules:species.filter(function(s){return defaultRecord(s,'g4') !== null;}).length,
+        g4Atoms:species.filter(function(s){return s.kind === 'atom' && s.records.some(isG4);}).length,
+        g4Records:allRecords.filter(function(r){return isG4(r.record);}).length
       }
     };
   }
-  return {create:create,normalize:normalize,matches:matches,matcher:matcher,methodLabel:methodLabel,defaultRecord:defaultRecord};
+  return {create:create,normalize:normalize,matches:matches,matcher:matcher,methodLabel:methodLabel,defaultRecord:defaultRecord,isG4:isG4,recordAllowed:recordAllowed};
 });

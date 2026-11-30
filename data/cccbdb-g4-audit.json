@@ -1,0 +1,4140 @@
+{
+  "metadata": {
+    "schemaVersion": 1,
+    "dataset": "NIST CCCBDB published molecular G4 electron affinities",
+    "sourceRelease": "CCCBDB SRD 101; see the archived source pages for release identification",
+    "retrievedOn": "2026-11-28",
+    "sourceDateRange": {
+      "earliest": "2026-11-28",
+      "latest": "2026-11-28"
+    },
+    "complete": true,
+    "completenessScope": "Every displayed numeric molecular G4 electron-affinity entry in the calculated-EA index and its species overviews, using default CCCBDB method options and the overview unscaled-ZPE convention.",
+    "units": "eV",
+    "method": "G4",
+    "methodId": 74,
+    "basisId": 0,
+    "basis": "Predefined by the G4 composite model chemistry; G4 is not a basis set",
+    "zpe": "unscaled ZPE included, as printed in the CCCBDB EA overview",
+    "signConvention": "EA = E(neutral) - E(anion); positive EA favors a bound anion.",
+    "sourceUrls": [
+      "https://cccbdb.nist.gov/elecaff1x.asp"
+    ],
+    "counts": {
+      "species": 137,
+      "molecules": 137,
+      "atoms": 0,
+      "records": 137,
+      "calculatedRecords": 137,
+      "experimentalRecords": 0,
+      "screeningEligibleMolecules": 136,
+      "flaggedRecords": 1,
+      "negativeRecords": 17
+    },
+    "coverage": {
+      "scope": "Every displayed numeric molecular G4 electron-affinity entry in the calculated-EA index and its species overviews, using default CCCBDB method options and the overview unscaled-ZPE convention.",
+      "complete": true,
+      "indexSpecies": 192,
+      "indexMolecules": 162,
+      "indexAtomsExcluded": 30,
+      "molecularPagesParsed": 162,
+      "g4Molecules": 137,
+      "screeningEligibleMolecules": 136,
+      "missingG4Molecules": [
+        {
+          "id": "cccbdb-7784216",
+          "cas": "7784-21-6",
+          "casDigits": "7784216",
+          "formula": "AlH3",
+          "name": "aluminum trihydride",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7784216",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-12011540",
+          "cas": "12011-54-0",
+          "casDigits": "12011540",
+          "formula": "BC",
+          "name": "boron monocarbide",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12011540",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-7637072",
+          "cas": "7637-07-2",
+          "casDigits": "7637072",
+          "formula": "BF3",
+          "name": "Borane, trifluoro-",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7637072",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-37279111",
+          "cas": "37279-11-1",
+          "casDigits": "37279111",
+          "formula": "BeN",
+          "name": "Beryllium mononitride",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=37279111",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-74862",
+          "cas": "74-86-2",
+          "casDigits": "74862",
+          "formula": "C2H2",
+          "name": "Acetylene",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74862",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-2025561",
+          "cas": "2025-56-1",
+          "casDigits": "2025561",
+          "formula": "C2H5",
+          "name": "Ethyl radical",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2025561",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-2396012",
+          "cas": "2396-01-2",
+          "casDigits": "2396012",
+          "formula": "C6H5",
+          "name": "phenyl",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2396012",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-670542",
+          "cas": "670-54-2",
+          "casDigits": "670542",
+          "formula": "C6N4",
+          "name": "Tetracyanoethylene",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=670542",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-67641",
+          "cas": "67-64-1",
+          "casDigits": "67641",
+          "formula": "CH3COCH3",
+          "name": "Acetone",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=67641",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-67561",
+          "cas": "67-56-1",
+          "casDigits": "67561",
+          "formula": "CH3OH",
+          "name": "Methyl alcohol",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=67561",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-12326851",
+          "cas": "12326-85-1",
+          "casDigits": "12326851",
+          "formula": "CP",
+          "name": "Carbon monophosphide",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12326851",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-75150",
+          "cas": "75-15-0",
+          "casDigits": "75150",
+          "formula": "CS2",
+          "name": "Carbon disulfide",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=75150",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-7790898",
+          "cas": "7790-89-8",
+          "casDigits": "7790898",
+          "formula": "ClF",
+          "name": "Chlorine monofluoride",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7790898",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-18130740",
+          "cas": "18130-74-0",
+          "casDigits": "18130740",
+          "formula": "FHF",
+          "name": "Hydrogen difluoride",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=18130740",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-24968556",
+          "cas": "24968-55-6",
+          "casDigits": "24968556",
+          "formula": "GeH2",
+          "name": "germylene",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=24968556",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-50000",
+          "cas": "50-00-0",
+          "casDigits": "50000",
+          "formula": "H2CO",
+          "name": "Formaldehyde",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=50000",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-865361",
+          "cas": "865-36-1",
+          "casDigits": "865361",
+          "formula": "H2CS",
+          "name": "Thioformaldehyde",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=865361",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-7732185",
+          "cas": "7732-18-5",
+          "casDigits": "7732185",
+          "formula": "H2O",
+          "name": "Water",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7732185",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-7647010",
+          "cas": "7647-01-0",
+          "casDigits": "7647010",
+          "formula": "HCl",
+          "name": "Hydrogen chloride",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7647010",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-9000242",
+          "cas": "9000-24-2",
+          "casDigits": "9000242",
+          "formula": "HNS",
+          "name": "Sulfur imide",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=9000242",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-7727379",
+          "cas": "7727-37-9",
+          "casDigits": "7727379",
+          "formula": "N2",
+          "name": "Nitrogen diatomic",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7727379",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-7783542",
+          "cas": "7783-54-2",
+          "casDigits": "7783542",
+          "formula": "NF3",
+          "name": "Nitrogen trifluoride",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7783542",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-13770406",
+          "cas": "13770-40-6",
+          "casDigits": "13770406",
+          "formula": "NH2",
+          "name": "Amino radical",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13770406",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-13814250",
+          "cas": "13814-25-0",
+          "casDigits": "13814250",
+          "formula": "SF2",
+          "name": "sulfur difluoride",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13814250",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        },
+        {
+          "id": "cccbdb-9000139",
+          "cas": "9000-13-9",
+          "casDigits": "9000139",
+          "formula": "ZnF",
+          "name": "Zinc monofluoride",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=9000139",
+          "status": "no-published-g4-overview-ea",
+          "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+        }
+      ],
+      "flaggedG4Molecules": [
+        {
+          "id": "cccbdb-7446119",
+          "cas": "7446-11-9",
+          "casDigits": "7446119",
+          "formula": "SO3",
+          "name": "Sulfur trioxide",
+          "kind": "molecule",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7446119",
+          "ea": -188469.105,
+          "eaText": "-188469.105",
+          "qualityFlags": [
+            "extreme-source-value"
+          ]
+        }
+      ],
+      "excludedAtoms": [
+        {
+          "id": "cccbdb-16873179",
+          "cas": "16873-17-9",
+          "casDigits": "16873179",
+          "formula": "D",
+          "name": "Deuterium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16873179"
+        },
+        {
+          "id": "cccbdb-12385136",
+          "cas": "12385-13-6",
+          "casDigits": "12385136",
+          "formula": "H",
+          "name": "Hydrogen atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12385136"
+        },
+        {
+          "id": "cccbdb-7440597",
+          "cas": "7440-59-7",
+          "casDigits": "7440597",
+          "formula": "He",
+          "name": "Helium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440597"
+        },
+        {
+          "id": "cccbdb-7439932",
+          "cas": "7439-93-2",
+          "casDigits": "7439932",
+          "formula": "Li",
+          "name": "Lithium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7439932"
+        },
+        {
+          "id": "cccbdb-7440417",
+          "cas": "7440-41-7",
+          "casDigits": "7440417",
+          "formula": "Be",
+          "name": "Beryllium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440417"
+        },
+        {
+          "id": "cccbdb-7440428",
+          "cas": "7440-42-8",
+          "casDigits": "7440428",
+          "formula": "B",
+          "name": "Boron atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440428"
+        },
+        {
+          "id": "cccbdb-7440440",
+          "cas": "7440-44-0",
+          "casDigits": "7440440",
+          "formula": "C",
+          "name": "Carbon atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440440"
+        },
+        {
+          "id": "cccbdb-17778880",
+          "cas": "17778-88-0",
+          "casDigits": "17778880",
+          "formula": "N",
+          "name": "Nitrogen atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=17778880"
+        },
+        {
+          "id": "cccbdb-17778802",
+          "cas": "17778-80-2",
+          "casDigits": "17778802",
+          "formula": "O",
+          "name": "Oxygen atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=17778802"
+        },
+        {
+          "id": "cccbdb-14762948",
+          "cas": "14762-94-8",
+          "casDigits": "14762948",
+          "formula": "F",
+          "name": "Fluorine atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14762948"
+        },
+        {
+          "id": "cccbdb-7440019",
+          "cas": "7440-01-9",
+          "casDigits": "7440019",
+          "formula": "Ne",
+          "name": "Neon atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440019"
+        },
+        {
+          "id": "cccbdb-7440235",
+          "cas": "7440-23-5",
+          "casDigits": "7440235",
+          "formula": "Na",
+          "name": "Sodium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440235"
+        },
+        {
+          "id": "cccbdb-7439954",
+          "cas": "7439-95-4",
+          "casDigits": "7439954",
+          "formula": "Mg",
+          "name": "Magnesium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7439954"
+        },
+        {
+          "id": "cccbdb-7429905",
+          "cas": "7429-90-5",
+          "casDigits": "7429905",
+          "formula": "Al",
+          "name": "Aluminum atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7429905"
+        },
+        {
+          "id": "cccbdb-7440213",
+          "cas": "7440-21-3",
+          "casDigits": "7440213",
+          "formula": "Si",
+          "name": "Silicon atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440213"
+        },
+        {
+          "id": "cccbdb-7723140",
+          "cas": "7723-14-0",
+          "casDigits": "7723140",
+          "formula": "P",
+          "name": "Phosphorus atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7723140"
+        },
+        {
+          "id": "cccbdb-7704349",
+          "cas": "7704-34-9",
+          "casDigits": "7704349",
+          "formula": "S",
+          "name": "Sulfur atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7704349"
+        },
+        {
+          "id": "cccbdb-22537151",
+          "cas": "22537-15-1",
+          "casDigits": "22537151",
+          "formula": "Cl",
+          "name": "Chlorine atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=22537151"
+        },
+        {
+          "id": "cccbdb-7440371",
+          "cas": "7440-37-1",
+          "casDigits": "7440371",
+          "formula": "Ar",
+          "name": "Argon atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440371"
+        },
+        {
+          "id": "cccbdb-7440097",
+          "cas": "7440-09-7",
+          "casDigits": "7440097",
+          "formula": "K",
+          "name": "Potassium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440097"
+        },
+        {
+          "id": "cccbdb-7440702",
+          "cas": "7440-70-2",
+          "casDigits": "7440702",
+          "formula": "Ca",
+          "name": "Calcium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440702"
+        },
+        {
+          "id": "cccbdb-7440326",
+          "cas": "7440-32-6",
+          "casDigits": "7440326",
+          "formula": "Ti",
+          "name": "Titanium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440326"
+        },
+        {
+          "id": "cccbdb-7440508",
+          "cas": "7440-50-8",
+          "casDigits": "7440508",
+          "formula": "Cu",
+          "name": "Copper atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440508"
+        },
+        {
+          "id": "cccbdb-7440666",
+          "cas": "7440-66-6",
+          "casDigits": "7440666",
+          "formula": "Zn",
+          "name": "Zinc atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440666"
+        },
+        {
+          "id": "cccbdb-7440553",
+          "cas": "7440-55-3",
+          "casDigits": "7440553",
+          "formula": "Ga",
+          "name": "Gallium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440553"
+        },
+        {
+          "id": "cccbdb-7440564",
+          "cas": "7440-56-4",
+          "casDigits": "7440564",
+          "formula": "Ge",
+          "name": "Germanium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440564"
+        },
+        {
+          "id": "cccbdb-7440382",
+          "cas": "7440-38-2",
+          "casDigits": "7440382",
+          "formula": "As",
+          "name": "Arsenic atomic",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440382"
+        },
+        {
+          "id": "cccbdb-7782492",
+          "cas": "7782-49-2",
+          "casDigits": "7782492",
+          "formula": "Se",
+          "name": "Selenium atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7782492"
+        },
+        {
+          "id": "cccbdb-10097322",
+          "cas": "10097-32-2",
+          "casDigits": "10097322",
+          "formula": "Br",
+          "name": "Bromine atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10097322"
+        },
+        {
+          "id": "cccbdb-14362448",
+          "cas": "14362-44-8",
+          "casDigits": "14362448",
+          "formula": "I",
+          "name": "Iodine atom",
+          "kind": "atom",
+          "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14362448"
+        }
+      ],
+      "unparsedPages": []
+    },
+    "limitations": [
+      "Complete means all published G4 values in the checked default calculated-EA overviews; it does not claim every possible neutral/anion state pair or raw-energy-derived affinity.",
+      "Missing published G4 affinities remain missing; no experiments, G4MP2, other methods, or paper-specific exceptions are substituted.",
+      "Negative affinities may describe unbound or metastable anions and can be strongly method dependent.",
+      "Values with |EA| > 20 eV are retained verbatim and flagged, but not used for screening. This software guard does not validate the physical accuracy of values inside the range.",
+      "The three-decimal source display is numerical precision, not a calculated uncertainty.",
+      "The paper is an empirical screening heuristic for molecule-metal reaction barriers; new species/surfaces are extrapolations and GGA suitability is not guaranteed.",
+      "Detail-page links depend on CCCBDB species session state; start with each species overview."
+    ]
+  },
+  "coverage": {
+    "scope": "Every displayed numeric molecular G4 electron-affinity entry in the calculated-EA index and its species overviews, using default CCCBDB method options and the overview unscaled-ZPE convention.",
+    "complete": true,
+    "indexSpecies": 192,
+    "indexMolecules": 162,
+    "indexAtomsExcluded": 30,
+    "molecularPagesParsed": 162,
+    "g4Molecules": 137,
+    "screeningEligibleMolecules": 136,
+    "missingG4Molecules": [
+      {
+        "id": "cccbdb-7784216",
+        "cas": "7784-21-6",
+        "casDigits": "7784216",
+        "formula": "AlH3",
+        "name": "aluminum trihydride",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7784216",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-12011540",
+        "cas": "12011-54-0",
+        "casDigits": "12011540",
+        "formula": "BC",
+        "name": "boron monocarbide",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12011540",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-7637072",
+        "cas": "7637-07-2",
+        "casDigits": "7637072",
+        "formula": "BF3",
+        "name": "Borane, trifluoro-",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7637072",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-37279111",
+        "cas": "37279-11-1",
+        "casDigits": "37279111",
+        "formula": "BeN",
+        "name": "Beryllium mononitride",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=37279111",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-74862",
+        "cas": "74-86-2",
+        "casDigits": "74862",
+        "formula": "C2H2",
+        "name": "Acetylene",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74862",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-2025561",
+        "cas": "2025-56-1",
+        "casDigits": "2025561",
+        "formula": "C2H5",
+        "name": "Ethyl radical",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2025561",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-2396012",
+        "cas": "2396-01-2",
+        "casDigits": "2396012",
+        "formula": "C6H5",
+        "name": "phenyl",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2396012",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-670542",
+        "cas": "670-54-2",
+        "casDigits": "670542",
+        "formula": "C6N4",
+        "name": "Tetracyanoethylene",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=670542",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-67641",
+        "cas": "67-64-1",
+        "casDigits": "67641",
+        "formula": "CH3COCH3",
+        "name": "Acetone",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=67641",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-67561",
+        "cas": "67-56-1",
+        "casDigits": "67561",
+        "formula": "CH3OH",
+        "name": "Methyl alcohol",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=67561",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-12326851",
+        "cas": "12326-85-1",
+        "casDigits": "12326851",
+        "formula": "CP",
+        "name": "Carbon monophosphide",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12326851",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-75150",
+        "cas": "75-15-0",
+        "casDigits": "75150",
+        "formula": "CS2",
+        "name": "Carbon disulfide",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=75150",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-7790898",
+        "cas": "7790-89-8",
+        "casDigits": "7790898",
+        "formula": "ClF",
+        "name": "Chlorine monofluoride",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7790898",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-18130740",
+        "cas": "18130-74-0",
+        "casDigits": "18130740",
+        "formula": "FHF",
+        "name": "Hydrogen difluoride",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=18130740",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-24968556",
+        "cas": "24968-55-6",
+        "casDigits": "24968556",
+        "formula": "GeH2",
+        "name": "germylene",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=24968556",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-50000",
+        "cas": "50-00-0",
+        "casDigits": "50000",
+        "formula": "H2CO",
+        "name": "Formaldehyde",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=50000",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-865361",
+        "cas": "865-36-1",
+        "casDigits": "865361",
+        "formula": "H2CS",
+        "name": "Thioformaldehyde",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=865361",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-7732185",
+        "cas": "7732-18-5",
+        "casDigits": "7732185",
+        "formula": "H2O",
+        "name": "Water",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7732185",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-7647010",
+        "cas": "7647-01-0",
+        "casDigits": "7647010",
+        "formula": "HCl",
+        "name": "Hydrogen chloride",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7647010",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-9000242",
+        "cas": "9000-24-2",
+        "casDigits": "9000242",
+        "formula": "HNS",
+        "name": "Sulfur imide",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=9000242",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-7727379",
+        "cas": "7727-37-9",
+        "casDigits": "7727379",
+        "formula": "N2",
+        "name": "Nitrogen diatomic",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7727379",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-7783542",
+        "cas": "7783-54-2",
+        "casDigits": "7783542",
+        "formula": "NF3",
+        "name": "Nitrogen trifluoride",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7783542",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-13770406",
+        "cas": "13770-40-6",
+        "casDigits": "13770406",
+        "formula": "NH2",
+        "name": "Amino radical",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13770406",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-13814250",
+        "cas": "13814-25-0",
+        "casDigits": "13814250",
+        "formula": "SF2",
+        "name": "sulfur difluoride",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13814250",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      },
+      {
+        "id": "cccbdb-9000139",
+        "cas": "9000-13-9",
+        "casDigits": "9000139",
+        "formula": "ZnF",
+        "name": "Zinc monofluoride",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=9000139",
+        "status": "no-published-g4-overview-ea",
+        "reason": "No numeric G4 EA in the checked overview. This does not imply no underlying G4 calculation exists."
+      }
+    ],
+    "flaggedG4Molecules": [
+      {
+        "id": "cccbdb-7446119",
+        "cas": "7446-11-9",
+        "casDigits": "7446119",
+        "formula": "SO3",
+        "name": "Sulfur trioxide",
+        "kind": "molecule",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7446119",
+        "ea": -188469.105,
+        "eaText": "-188469.105",
+        "qualityFlags": [
+          "extreme-source-value"
+        ]
+      }
+    ],
+    "excludedAtoms": [
+      {
+        "id": "cccbdb-16873179",
+        "cas": "16873-17-9",
+        "casDigits": "16873179",
+        "formula": "D",
+        "name": "Deuterium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16873179"
+      },
+      {
+        "id": "cccbdb-12385136",
+        "cas": "12385-13-6",
+        "casDigits": "12385136",
+        "formula": "H",
+        "name": "Hydrogen atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12385136"
+      },
+      {
+        "id": "cccbdb-7440597",
+        "cas": "7440-59-7",
+        "casDigits": "7440597",
+        "formula": "He",
+        "name": "Helium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440597"
+      },
+      {
+        "id": "cccbdb-7439932",
+        "cas": "7439-93-2",
+        "casDigits": "7439932",
+        "formula": "Li",
+        "name": "Lithium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7439932"
+      },
+      {
+        "id": "cccbdb-7440417",
+        "cas": "7440-41-7",
+        "casDigits": "7440417",
+        "formula": "Be",
+        "name": "Beryllium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440417"
+      },
+      {
+        "id": "cccbdb-7440428",
+        "cas": "7440-42-8",
+        "casDigits": "7440428",
+        "formula": "B",
+        "name": "Boron atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440428"
+      },
+      {
+        "id": "cccbdb-7440440",
+        "cas": "7440-44-0",
+        "casDigits": "7440440",
+        "formula": "C",
+        "name": "Carbon atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440440"
+      },
+      {
+        "id": "cccbdb-17778880",
+        "cas": "17778-88-0",
+        "casDigits": "17778880",
+        "formula": "N",
+        "name": "Nitrogen atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=17778880"
+      },
+      {
+        "id": "cccbdb-17778802",
+        "cas": "17778-80-2",
+        "casDigits": "17778802",
+        "formula": "O",
+        "name": "Oxygen atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=17778802"
+      },
+      {
+        "id": "cccbdb-14762948",
+        "cas": "14762-94-8",
+        "casDigits": "14762948",
+        "formula": "F",
+        "name": "Fluorine atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14762948"
+      },
+      {
+        "id": "cccbdb-7440019",
+        "cas": "7440-01-9",
+        "casDigits": "7440019",
+        "formula": "Ne",
+        "name": "Neon atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440019"
+      },
+      {
+        "id": "cccbdb-7440235",
+        "cas": "7440-23-5",
+        "casDigits": "7440235",
+        "formula": "Na",
+        "name": "Sodium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440235"
+      },
+      {
+        "id": "cccbdb-7439954",
+        "cas": "7439-95-4",
+        "casDigits": "7439954",
+        "formula": "Mg",
+        "name": "Magnesium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7439954"
+      },
+      {
+        "id": "cccbdb-7429905",
+        "cas": "7429-90-5",
+        "casDigits": "7429905",
+        "formula": "Al",
+        "name": "Aluminum atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7429905"
+      },
+      {
+        "id": "cccbdb-7440213",
+        "cas": "7440-21-3",
+        "casDigits": "7440213",
+        "formula": "Si",
+        "name": "Silicon atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440213"
+      },
+      {
+        "id": "cccbdb-7723140",
+        "cas": "7723-14-0",
+        "casDigits": "7723140",
+        "formula": "P",
+        "name": "Phosphorus atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7723140"
+      },
+      {
+        "id": "cccbdb-7704349",
+        "cas": "7704-34-9",
+        "casDigits": "7704349",
+        "formula": "S",
+        "name": "Sulfur atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7704349"
+      },
+      {
+        "id": "cccbdb-22537151",
+        "cas": "22537-15-1",
+        "casDigits": "22537151",
+        "formula": "Cl",
+        "name": "Chlorine atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=22537151"
+      },
+      {
+        "id": "cccbdb-7440371",
+        "cas": "7440-37-1",
+        "casDigits": "7440371",
+        "formula": "Ar",
+        "name": "Argon atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440371"
+      },
+      {
+        "id": "cccbdb-7440097",
+        "cas": "7440-09-7",
+        "casDigits": "7440097",
+        "formula": "K",
+        "name": "Potassium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440097"
+      },
+      {
+        "id": "cccbdb-7440702",
+        "cas": "7440-70-2",
+        "casDigits": "7440702",
+        "formula": "Ca",
+        "name": "Calcium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440702"
+      },
+      {
+        "id": "cccbdb-7440326",
+        "cas": "7440-32-6",
+        "casDigits": "7440326",
+        "formula": "Ti",
+        "name": "Titanium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440326"
+      },
+      {
+        "id": "cccbdb-7440508",
+        "cas": "7440-50-8",
+        "casDigits": "7440508",
+        "formula": "Cu",
+        "name": "Copper atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440508"
+      },
+      {
+        "id": "cccbdb-7440666",
+        "cas": "7440-66-6",
+        "casDigits": "7440666",
+        "formula": "Zn",
+        "name": "Zinc atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440666"
+      },
+      {
+        "id": "cccbdb-7440553",
+        "cas": "7440-55-3",
+        "casDigits": "7440553",
+        "formula": "Ga",
+        "name": "Gallium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440553"
+      },
+      {
+        "id": "cccbdb-7440564",
+        "cas": "7440-56-4",
+        "casDigits": "7440564",
+        "formula": "Ge",
+        "name": "Germanium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440564"
+      },
+      {
+        "id": "cccbdb-7440382",
+        "cas": "7440-38-2",
+        "casDigits": "7440382",
+        "formula": "As",
+        "name": "Arsenic atomic",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7440382"
+      },
+      {
+        "id": "cccbdb-7782492",
+        "cas": "7782-49-2",
+        "casDigits": "7782492",
+        "formula": "Se",
+        "name": "Selenium atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7782492"
+      },
+      {
+        "id": "cccbdb-10097322",
+        "cas": "10097-32-2",
+        "casDigits": "10097322",
+        "formula": "Br",
+        "name": "Bromine atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10097322"
+      },
+      {
+        "id": "cccbdb-14362448",
+        "cas": "14362-44-8",
+        "casDigits": "14362448",
+        "formula": "I",
+        "name": "Iodine atom",
+        "kind": "atom",
+        "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14362448"
+      }
+    ],
+    "unparsedPages": []
+  },
+  "speciesAudit": [
+    {
+      "id": "cccbdb-1333740",
+      "cas": "1333-74-0",
+      "casDigits": "1333740",
+      "formula": "H2",
+      "name": "Hydrogen diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=1333740",
+      "status": "published-g4",
+      "calculatedCellsAudited": 436
+    },
+    {
+      "id": "cccbdb-7580678",
+      "cas": "7580-67-8",
+      "casDigits": "7580678",
+      "formula": "LiH",
+      "name": "Lithium Hydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7580678",
+      "status": "published-g4",
+      "calculatedCellsAudited": 62
+    },
+    {
+      "id": "cccbdb-14452596",
+      "cas": "14452-59-6",
+      "casDigits": "14452596",
+      "formula": "Li2",
+      "name": "Lithium diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452596",
+      "status": "published-g4",
+      "calculatedCellsAudited": 53
+    },
+    {
+      "id": "cccbdb-13597972",
+      "cas": "13597-97-2",
+      "casDigits": "13597972",
+      "formula": "BeH",
+      "name": "beryllium monohydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13597972",
+      "status": "published-g4",
+      "calculatedCellsAudited": 262
+    },
+    {
+      "id": "cccbdb-14452609",
+      "cas": "14452-60-9",
+      "casDigits": "14452609",
+      "formula": "Be2",
+      "name": "Beryllium diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452609",
+      "status": "published-g4",
+      "calculatedCellsAudited": 46
+    },
+    {
+      "id": "cccbdb-13766262",
+      "cas": "13766-26-2",
+      "casDigits": "13766262",
+      "formula": "BH",
+      "name": "Boron monohydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13766262",
+      "status": "published-g4",
+      "calculatedCellsAudited": 62
+    },
+    {
+      "id": "cccbdb-14452610",
+      "cas": "14452-61-0",
+      "casDigits": "14452610",
+      "formula": "B2",
+      "name": "Boron diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452610",
+      "status": "published-g4",
+      "calculatedCellsAudited": 56
+    },
+    {
+      "id": "cccbdb-3315375",
+      "cas": "3315-37-5",
+      "casDigits": "3315375",
+      "formula": "CH",
+      "name": "Methylidyne",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3315375",
+      "status": "published-g4",
+      "calculatedCellsAudited": 66
+    },
+    {
+      "id": "cccbdb-12011540",
+      "cas": "12011-54-0",
+      "casDigits": "12011540",
+      "formula": "BC",
+      "name": "boron monocarbide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12011540",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 44
+    },
+    {
+      "id": "cccbdb-12070154",
+      "cas": "12070-15-4",
+      "casDigits": "12070154",
+      "formula": "C2",
+      "name": "Carbon diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12070154",
+      "status": "published-g4",
+      "calculatedCellsAudited": 63
+    },
+    {
+      "id": "cccbdb-13774920",
+      "cas": "13774-92-0",
+      "casDigits": "13774920",
+      "formula": "NH",
+      "name": "Imidogen",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13774920",
+      "status": "published-g4",
+      "calculatedCellsAudited": 66
+    },
+    {
+      "id": "cccbdb-37279111",
+      "cas": "37279-11-1",
+      "casDigits": "37279111",
+      "formula": "BeN",
+      "name": "Beryllium mononitride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=37279111",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 274
+    },
+    {
+      "id": "cccbdb-10043115",
+      "cas": "10043-11-5",
+      "casDigits": "10043115",
+      "formula": "BN",
+      "name": "boron nitride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10043115",
+      "status": "published-g4",
+      "calculatedCellsAudited": 61
+    },
+    {
+      "id": "cccbdb-2074875",
+      "cas": "2074-87-5",
+      "casDigits": "2074875",
+      "formula": "CN",
+      "name": "Cyano radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2074875",
+      "status": "published-g4",
+      "calculatedCellsAudited": 478
+    },
+    {
+      "id": "cccbdb-7727379",
+      "cas": "7727-37-9",
+      "casDigits": "7727379",
+      "formula": "N2",
+      "name": "Nitrogen diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7727379",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 566
+    },
+    {
+      "id": "cccbdb-3352576",
+      "cas": "3352-57-6",
+      "casDigits": "3352576",
+      "formula": "OH",
+      "name": "Hydroxyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3352576",
+      "status": "published-g4",
+      "calculatedCellsAudited": 590
+    },
+    {
+      "id": "cccbdb-12142777",
+      "cas": "12142-77-7",
+      "casDigits": "12142777",
+      "formula": "LiO",
+      "name": "lithium oxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12142777",
+      "status": "published-g4",
+      "calculatedCellsAudited": 256
+    },
+    {
+      "id": "cccbdb-1304569",
+      "cas": "1304-56-9",
+      "casDigits": "1304569",
+      "formula": "BeO",
+      "name": "beryllium oxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=1304569",
+      "status": "published-g4",
+      "calculatedCellsAudited": 54
+    },
+    {
+      "id": "cccbdb-12505770",
+      "cas": "12505-77-0",
+      "casDigits": "12505770",
+      "formula": "BO",
+      "name": "boron monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12505770",
+      "status": "published-g4",
+      "calculatedCellsAudited": 274
+    },
+    {
+      "id": "cccbdb-630080",
+      "cas": "630-08-0",
+      "casDigits": "630080",
+      "formula": "CO",
+      "name": "Carbon monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=630080",
+      "status": "published-g4",
+      "calculatedCellsAudited": 671
+    },
+    {
+      "id": "cccbdb-10102439",
+      "cas": "10102-43-9",
+      "casDigits": "10102439",
+      "formula": "NO",
+      "name": "Nitric oxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10102439",
+      "status": "published-g4",
+      "calculatedCellsAudited": 681
+    },
+    {
+      "id": "cccbdb-7782447",
+      "cas": "7782-44-7",
+      "casDigits": "7782447",
+      "formula": "O2",
+      "name": "Oxygen diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7782447",
+      "status": "published-g4",
+      "calculatedCellsAudited": 582
+    },
+    {
+      "id": "cccbdb-7789244",
+      "cas": "7789-24-4",
+      "casDigits": "7789244",
+      "formula": "LiF",
+      "name": "lithium fluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7789244",
+      "status": "published-g4",
+      "calculatedCellsAudited": 60
+    },
+    {
+      "id": "cccbdb-7664393",
+      "cas": "7664-39-3",
+      "casDigits": "7664393",
+      "formula": "HF",
+      "name": "Hydrogen fluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7664393",
+      "status": "published-g4",
+      "calculatedCellsAudited": 571
+    },
+    {
+      "id": "cccbdb-13597961",
+      "cas": "13597-96-1",
+      "casDigits": "13597961",
+      "formula": "BeF",
+      "name": "Beryllium monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13597961",
+      "status": "published-g4",
+      "calculatedCellsAudited": 224
+    },
+    {
+      "id": "cccbdb-13768600",
+      "cas": "13768-60-0",
+      "casDigits": "13768600",
+      "formula": "BF",
+      "name": "Boron monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13768600",
+      "status": "published-g4",
+      "calculatedCellsAudited": 57
+    },
+    {
+      "id": "cccbdb-3889756",
+      "cas": "3889-75-6",
+      "casDigits": "3889756",
+      "formula": "CF",
+      "name": "Fluoromethylidyne",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3889756",
+      "status": "published-g4",
+      "calculatedCellsAudited": 59
+    },
+    {
+      "id": "cccbdb-13967061",
+      "cas": "13967-06-1",
+      "casDigits": "13967061",
+      "formula": "NF",
+      "name": "nitrogen fluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13967061",
+      "status": "published-g4",
+      "calculatedCellsAudited": 57
+    },
+    {
+      "id": "cccbdb-12061700",
+      "cas": "12061-70-0",
+      "casDigits": "12061700",
+      "formula": "FO",
+      "name": "Oxygen monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12061700",
+      "status": "published-g4",
+      "calculatedCellsAudited": 253
+    },
+    {
+      "id": "cccbdb-7782414",
+      "cas": "7782-41-4",
+      "casDigits": "7782414",
+      "formula": "F2",
+      "name": "Fluorine diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7782414",
+      "status": "published-g4",
+      "calculatedCellsAudited": 577
+    },
+    {
+      "id": "cccbdb-12333492",
+      "cas": "12333-49-2",
+      "casDigits": "12333492",
+      "formula": "NaLi",
+      "name": "lithium sodium",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12333492",
+      "status": "published-g4",
+      "calculatedCellsAudited": 59
+    },
+    {
+      "id": "cccbdb-7646697",
+      "cas": "7646-69-7",
+      "casDigits": "7646697",
+      "formula": "NaH",
+      "name": "sodium hydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7646697",
+      "status": "published-g4",
+      "calculatedCellsAudited": 234
+    },
+    {
+      "id": "cccbdb-25681792",
+      "cas": "25681-79-2",
+      "casDigits": "25681792",
+      "formula": "Na2",
+      "name": "Sodium diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=25681792",
+      "status": "published-g4",
+      "calculatedCellsAudited": 596
+    },
+    {
+      "id": "cccbdb-12401864",
+      "cas": "12401-86-4",
+      "casDigits": "12401864",
+      "formula": "NaO",
+      "name": "sodium monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12401864",
+      "status": "published-g4",
+      "calculatedCellsAudited": 218
+    },
+    {
+      "id": "cccbdb-7681494",
+      "cas": "7681-49-4",
+      "casDigits": "7681494",
+      "formula": "NaF",
+      "name": "sodium fluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7681494",
+      "status": "published-g4",
+      "calculatedCellsAudited": 55
+    },
+    {
+      "id": "cccbdb-14332537",
+      "cas": "14332-53-7",
+      "casDigits": "14332537",
+      "formula": "MgH",
+      "name": "magnesium monohydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14332537",
+      "status": "published-g4",
+      "calculatedCellsAudited": 256
+    },
+    {
+      "id": "cccbdb-29904798",
+      "cas": "29904-79-8",
+      "casDigits": "29904798",
+      "formula": "Mg2",
+      "name": "Magnesium diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=29904798",
+      "status": "published-g4",
+      "calculatedCellsAudited": 244
+    },
+    {
+      "id": "cccbdb-1309484",
+      "cas": "1309-48-4",
+      "casDigits": "1309484",
+      "formula": "MgO",
+      "name": "magnesium oxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=1309484",
+      "status": "published-g4",
+      "calculatedCellsAudited": 56
+    },
+    {
+      "id": "cccbdb-14953287",
+      "cas": "14953-28-7",
+      "casDigits": "14953287",
+      "formula": "MgF",
+      "name": "Magnesium monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14953287",
+      "status": "published-g4",
+      "calculatedCellsAudited": 123
+    },
+    {
+      "id": "cccbdb-13967221",
+      "cas": "13967-22-1",
+      "casDigits": "13967221",
+      "formula": "AlH",
+      "name": "aluminum monohydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13967221",
+      "status": "published-g4",
+      "calculatedCellsAudited": 46
+    },
+    {
+      "id": "cccbdb-32752946",
+      "cas": "32752-94-6",
+      "casDigits": "32752946",
+      "formula": "Al2",
+      "name": "Aluminum diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=32752946",
+      "status": "published-g4",
+      "calculatedCellsAudited": 46
+    },
+    {
+      "id": "cccbdb-24304005",
+      "cas": "24304-00-5",
+      "casDigits": "24304005",
+      "formula": "AlN",
+      "name": "Aluminum nitride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=24304005",
+      "status": "published-g4",
+      "calculatedCellsAudited": 45
+    },
+    {
+      "id": "cccbdb-14457648",
+      "cas": "14457-64-8",
+      "casDigits": "14457648",
+      "formula": "AlO",
+      "name": "Aluminum monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14457648",
+      "status": "published-g4",
+      "calculatedCellsAudited": 203
+    },
+    {
+      "id": "cccbdb-13595829",
+      "cas": "13595-82-9",
+      "casDigits": "13595829",
+      "formula": "AlF",
+      "name": "Aluminum monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13595829",
+      "status": "published-g4",
+      "calculatedCellsAudited": 51
+    },
+    {
+      "id": "cccbdb-13774942",
+      "cas": "13774-94-2",
+      "casDigits": "13774942",
+      "formula": "SiH",
+      "name": "Silylidyne",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13774942",
+      "status": "published-g4",
+      "calculatedCellsAudited": 378
+    },
+    {
+      "id": "cccbdb-409212",
+      "cas": "409-21-2",
+      "casDigits": "409212",
+      "formula": "SiC",
+      "name": "silicon monocarbide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=409212",
+      "status": "published-g4",
+      "calculatedCellsAudited": 273
+    },
+    {
+      "id": "cccbdb-12597352",
+      "cas": "12597-35-2",
+      "casDigits": "12597352",
+      "formula": "Si2",
+      "name": "Silicon diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12597352",
+      "status": "published-g4",
+      "calculatedCellsAudited": 172
+    },
+    {
+      "id": "cccbdb-12033602",
+      "cas": "12033-60-2",
+      "casDigits": "12033602",
+      "formula": "SiN",
+      "name": "Silicon nitride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12033602",
+      "status": "published-g4",
+      "calculatedCellsAudited": 158
+    },
+    {
+      "id": "cccbdb-10097286",
+      "cas": "10097-28-6",
+      "casDigits": "10097286",
+      "formula": "SiO",
+      "name": "Silicon monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10097286",
+      "status": "published-g4",
+      "calculatedCellsAudited": 244
+    },
+    {
+      "id": "cccbdb-11128248",
+      "cas": "11128-24-8",
+      "casDigits": "11128248",
+      "formula": "SiF",
+      "name": "silicon monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=11128248",
+      "status": "published-g4",
+      "calculatedCellsAudited": 371
+    },
+    {
+      "id": "cccbdb-13967141",
+      "cas": "13967-14-1",
+      "casDigits": "13967141",
+      "formula": "PH",
+      "name": "phosphorus monohydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13967141",
+      "status": "published-g4",
+      "calculatedCellsAudited": 239
+    },
+    {
+      "id": "cccbdb-12326851",
+      "cas": "12326-85-1",
+      "casDigits": "12326851",
+      "formula": "CP",
+      "name": "Carbon monophosphide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12326851",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 166
+    },
+    {
+      "id": "cccbdb-12137643",
+      "cas": "12137-64-3",
+      "casDigits": "12137643",
+      "formula": "SiP",
+      "name": "Silicon monophosphide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12137643",
+      "status": "published-g4",
+      "calculatedCellsAudited": 293
+    },
+    {
+      "id": "cccbdb-17739478",
+      "cas": "17739-47-8",
+      "casDigits": "17739478",
+      "formula": "PN",
+      "name": "Phosphorus mononitride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=17739478",
+      "status": "published-g4",
+      "calculatedCellsAudited": 249
+    },
+    {
+      "id": "cccbdb-12185090",
+      "cas": "12185-09-0",
+      "casDigits": "12185090",
+      "formula": "P2",
+      "name": "Phosphorus diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12185090",
+      "status": "published-g4",
+      "calculatedCellsAudited": 249
+    },
+    {
+      "id": "cccbdb-14452665",
+      "cas": "14452-66-5",
+      "casDigits": "14452665",
+      "formula": "PO",
+      "name": "Phosphorus monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452665",
+      "status": "published-g4",
+      "calculatedCellsAudited": 250
+    },
+    {
+      "id": "cccbdb-16027922",
+      "cas": "16027-92-2",
+      "casDigits": "16027922",
+      "formula": "PF",
+      "name": "phosphorus monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16027922",
+      "status": "published-g4",
+      "calculatedCellsAudited": 149
+    },
+    {
+      "id": "cccbdb-13940211",
+      "cas": "13940-21-1",
+      "casDigits": "13940211",
+      "formula": "HS",
+      "name": "Mercapto radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13940211",
+      "status": "published-g4",
+      "calculatedCellsAudited": 475
+    },
+    {
+      "id": "cccbdb-13598226",
+      "cas": "13598-22-6",
+      "casDigits": "13598226",
+      "formula": "BeS",
+      "name": "beryllium sulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13598226",
+      "status": "published-g4",
+      "calculatedCellsAudited": 46
+    },
+    {
+      "id": "cccbdb-12032369",
+      "cas": "12032-36-9",
+      "casDigits": "12032369",
+      "formula": "MgS",
+      "name": "magnesium sulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12032369",
+      "status": "published-g4",
+      "calculatedCellsAudited": 199
+    },
+    {
+      "id": "cccbdb-12228396",
+      "cas": "12228-39-6",
+      "casDigits": "12228396",
+      "formula": "BS",
+      "name": "boron sulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12228396",
+      "status": "published-g4",
+      "calculatedCellsAudited": 206
+    },
+    {
+      "id": "cccbdb-12251900",
+      "cas": "12251-90-0",
+      "casDigits": "12251900",
+      "formula": "AlS",
+      "name": "Aluminum sulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12251900",
+      "status": "published-g4",
+      "calculatedCellsAudited": 204
+    },
+    {
+      "id": "cccbdb-2944050",
+      "cas": "2944-05-0",
+      "casDigits": "2944050",
+      "formula": "CS",
+      "name": "carbon monosulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2944050",
+      "status": "published-g4",
+      "calculatedCellsAudited": 228
+    },
+    {
+      "id": "cccbdb-12504415",
+      "cas": "12504-41-5",
+      "casDigits": "12504415",
+      "formula": "SiS",
+      "name": "silicon monosulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12504415",
+      "status": "published-g4",
+      "calculatedCellsAudited": 252
+    },
+    {
+      "id": "cccbdb-12033566",
+      "cas": "12033-56-6",
+      "casDigits": "12033566",
+      "formula": "NS",
+      "name": "Mononitrogen monosulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12033566",
+      "status": "published-g4",
+      "calculatedCellsAudited": 366
+    },
+    {
+      "id": "cccbdb-12281366",
+      "cas": "12281-36-6",
+      "casDigits": "12281366",
+      "formula": "PS",
+      "name": "phosphorus sulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12281366",
+      "status": "published-g4",
+      "calculatedCellsAudited": 246
+    },
+    {
+      "id": "cccbdb-23550450",
+      "cas": "23550-45-0",
+      "casDigits": "23550450",
+      "formula": "S2",
+      "name": "Sulfur diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=23550450",
+      "status": "published-g4",
+      "calculatedCellsAudited": 246
+    },
+    {
+      "id": "cccbdb-13827322",
+      "cas": "13827-32-2",
+      "casDigits": "13827322",
+      "formula": "SO",
+      "name": "Sulfur monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13827322",
+      "status": "published-g4",
+      "calculatedCellsAudited": 256
+    },
+    {
+      "id": "cccbdb-16068965",
+      "cas": "16068-96-5",
+      "casDigits": "16068965",
+      "formula": "SF",
+      "name": "Monosulfur monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16068965",
+      "status": "published-g4",
+      "calculatedCellsAudited": 250
+    },
+    {
+      "id": "cccbdb-7647010",
+      "cas": "7647-01-0",
+      "casDigits": "7647010",
+      "formula": "HCl",
+      "name": "Hydrogen chloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7647010",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 553
+    },
+    {
+      "id": "cccbdb-7447418",
+      "cas": "7447-41-8",
+      "casDigits": "7447418",
+      "formula": "LiCl",
+      "name": "lithium chloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7447418",
+      "status": "published-g4",
+      "calculatedCellsAudited": 46
+    },
+    {
+      "id": "cccbdb-7647145",
+      "cas": "7647-14-5",
+      "casDigits": "7647145",
+      "formula": "NaCl",
+      "name": "Sodium Chloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7647145",
+      "status": "published-g4",
+      "calculatedCellsAudited": 245
+    },
+    {
+      "id": "cccbdb-14989298",
+      "cas": "14989-29-8",
+      "casDigits": "14989298",
+      "formula": "MgCl",
+      "name": "magnesium monochloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14989298",
+      "status": "published-g4",
+      "calculatedCellsAudited": 132
+    },
+    {
+      "id": "cccbdb-13814501",
+      "cas": "13814-50-1",
+      "casDigits": "13814501",
+      "formula": "BeCl",
+      "name": "beryllium monochloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13814501",
+      "status": "published-g4",
+      "calculatedCellsAudited": 206
+    },
+    {
+      "id": "cccbdb-20583555",
+      "cas": "20583-55-5",
+      "casDigits": "20583555",
+      "formula": "BCl",
+      "name": "boron monochloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=20583555",
+      "status": "published-g4",
+      "calculatedCellsAudited": 47
+    },
+    {
+      "id": "cccbdb-13595818",
+      "cas": "13595-81-8",
+      "casDigits": "13595818",
+      "formula": "AlCl",
+      "name": "Aluminum monochloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13595818",
+      "status": "published-g4",
+      "calculatedCellsAudited": 45
+    },
+    {
+      "id": "cccbdb-13966579",
+      "cas": "13966-57-9",
+      "casDigits": "13966579",
+      "formula": "SiCl",
+      "name": "Clorosilylidyne",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13966579",
+      "status": "published-g4",
+      "calculatedCellsAudited": 238
+    },
+    {
+      "id": "cccbdb-3889767",
+      "cas": "3889-76-7",
+      "casDigits": "3889767",
+      "formula": "CCl",
+      "name": "carbon monochloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3889767",
+      "status": "published-g4",
+      "calculatedCellsAudited": 47
+    },
+    {
+      "id": "cccbdb-17167554",
+      "cas": "17167-55-4",
+      "casDigits": "17167554",
+      "formula": "PCl",
+      "name": "phosphorus chloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=17167554",
+      "status": "published-g4",
+      "calculatedCellsAudited": 149
+    },
+    {
+      "id": "cccbdb-12190759",
+      "cas": "12190-75-9",
+      "casDigits": "12190759",
+      "formula": "NCl",
+      "name": "nitrogen monochloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12190759",
+      "status": "published-g4",
+      "calculatedCellsAudited": 48
+    },
+    {
+      "id": "cccbdb-14989323",
+      "cas": "14989-32-3",
+      "casDigits": "14989323",
+      "formula": "SCl",
+      "name": "sulfur monochloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14989323",
+      "status": "published-g4",
+      "calculatedCellsAudited": 255
+    },
+    {
+      "id": "cccbdb-14989301",
+      "cas": "14989-30-1",
+      "casDigits": "14989301",
+      "formula": "ClO",
+      "name": "Monochlorine monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14989301",
+      "status": "published-g4",
+      "calculatedCellsAudited": 242
+    },
+    {
+      "id": "cccbdb-7790898",
+      "cas": "7790-89-8",
+      "casDigits": "7790898",
+      "formula": "ClF",
+      "name": "Chlorine monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7790898",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 168
+    },
+    {
+      "id": "cccbdb-7782505",
+      "cas": "7782-50-5",
+      "casDigits": "7782505",
+      "formula": "Cl2",
+      "name": "Chlorine diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7782505",
+      "status": "published-g4",
+      "calculatedCellsAudited": 410
+    },
+    {
+      "id": "cccbdb-9000139",
+      "cas": "9000-13-9",
+      "casDigits": "9000139",
+      "formula": "ZnF",
+      "name": "Zinc monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=9000139",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 39
+    },
+    {
+      "id": "cccbdb-13940222",
+      "cas": "13940-22-2",
+      "casDigits": "13940222",
+      "formula": "HSe",
+      "name": "Selenium monohydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13940222",
+      "status": "published-g4",
+      "calculatedCellsAudited": 639
+    },
+    {
+      "id": "cccbdb-16674183",
+      "cas": "16674-18-3",
+      "casDigits": "16674183",
+      "formula": "CSe",
+      "name": "Carbon monoselenide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16674183",
+      "status": "published-g4",
+      "calculatedCellsAudited": 232
+    },
+    {
+      "id": "cccbdb-7446346",
+      "cas": "7446-34-6",
+      "casDigits": "7446346",
+      "formula": "SeS",
+      "name": "Selenium monosulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7446346",
+      "status": "published-g4",
+      "calculatedCellsAudited": 46
+    },
+    {
+      "id": "cccbdb-12640890",
+      "cas": "12640-89-0",
+      "casDigits": "12640890",
+      "formula": "SeO",
+      "name": "Selenium monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12640890",
+      "status": "published-g4",
+      "calculatedCellsAudited": 236
+    },
+    {
+      "id": "cccbdb-12185170",
+      "cas": "12185-17-0",
+      "casDigits": "12185170",
+      "formula": "Se2",
+      "name": "Selenium diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12185170",
+      "status": "published-g4",
+      "calculatedCellsAudited": 227
+    },
+    {
+      "id": "cccbdb-7550358",
+      "cas": "7550-35-8",
+      "casDigits": "7550358",
+      "formula": "LiBr",
+      "name": "Lithium Bromide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7550358",
+      "status": "published-g4",
+      "calculatedCellsAudited": 47
+    },
+    {
+      "id": "cccbdb-10035106",
+      "cas": "10035-10-6",
+      "casDigits": "10035106",
+      "formula": "HBr",
+      "name": "hydrogen bromide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10035106",
+      "status": "published-g4",
+      "calculatedCellsAudited": 661
+    },
+    {
+      "id": "cccbdb-7647156",
+      "cas": "7647-15-6",
+      "casDigits": "7647156",
+      "formula": "NaBr",
+      "name": "Sodium Bromide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7647156",
+      "status": "published-g4",
+      "calculatedCellsAudited": 204
+    },
+    {
+      "id": "cccbdb-15656196",
+      "cas": "15656-19-6",
+      "casDigits": "15656196",
+      "formula": "BrO",
+      "name": "Bromine monoxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=15656196",
+      "status": "published-g4",
+      "calculatedCellsAudited": 339
+    },
+    {
+      "id": "cccbdb-7726956",
+      "cas": "7726-95-6",
+      "casDigits": "7726956",
+      "formula": "Br2",
+      "name": "Bromine diatomic",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7726956",
+      "status": "published-g4",
+      "calculatedCellsAudited": 642
+    },
+    {
+      "id": "cccbdb-13863597",
+      "cas": "13863-59-7",
+      "casDigits": "13863597",
+      "formula": "BrF",
+      "name": "Bromine monofluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13863597",
+      "status": "published-g4",
+      "calculatedCellsAudited": 47
+    },
+    {
+      "id": "cccbdb-13863417",
+      "cas": "13863-41-7",
+      "casDigits": "13863417",
+      "formula": "BrCl",
+      "name": "Bromine monochloride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13863417",
+      "status": "published-g4",
+      "calculatedCellsAudited": 46
+    },
+    {
+      "id": "cccbdb-14452643",
+      "cas": "14452-64-3",
+      "casDigits": "14452643",
+      "formula": "BH2",
+      "name": "boron dihydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452643",
+      "status": "published-g4",
+      "calculatedCellsAudited": 226
+    },
+    {
+      "id": "cccbdb-2465567",
+      "cas": "2465-56-7",
+      "casDigits": "2465567",
+      "formula": "CH2",
+      "name": "Methylene",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2465567",
+      "status": "published-g4",
+      "calculatedCellsAudited": 485
+    },
+    {
+      "id": "cccbdb-2122487",
+      "cas": "2122-48-7",
+      "casDigits": "2122487",
+      "formula": "C2H",
+      "name": "Ethynyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2122487",
+      "status": "published-g4",
+      "calculatedCellsAudited": 373
+    },
+    {
+      "id": "cccbdb-13770406",
+      "cas": "13770-40-6",
+      "casDigits": "13770406",
+      "formula": "NH2",
+      "name": "Amino radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13770406",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 197
+    },
+    {
+      "id": "cccbdb-74908",
+      "cas": "74-90-8",
+      "casDigits": "74908",
+      "formula": "HCN",
+      "name": "Hydrogen cyanide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74908",
+      "status": "published-g4",
+      "calculatedCellsAudited": 39
+    },
+    {
+      "id": "cccbdb-12596600",
+      "cas": "12596-60-0",
+      "casDigits": "12596600",
+      "formula": "N3",
+      "name": "azide radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12596600",
+      "status": "published-g4",
+      "calculatedCellsAudited": 197
+    },
+    {
+      "id": "cccbdb-7732185",
+      "cas": "7732-18-5",
+      "casDigits": "7732185",
+      "formula": "H2O",
+      "name": "Water",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7732185",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 467
+    },
+    {
+      "id": "cccbdb-2597446",
+      "cas": "2597-44-6",
+      "casDigits": "2597446",
+      "formula": "HCO",
+      "name": "Formyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2597446",
+      "status": "published-g4",
+      "calculatedCellsAudited": 542
+    },
+    {
+      "id": "cccbdb-14332286",
+      "cas": "14332-28-6",
+      "casDigits": "14332286",
+      "formula": "HNO",
+      "name": "Nitrosyl hydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14332286",
+      "status": "published-g4",
+      "calculatedCellsAudited": 51
+    },
+    {
+      "id": "cccbdb-3170830",
+      "cas": "3170-83-0",
+      "casDigits": "3170830",
+      "formula": "HO2",
+      "name": "Hydroperoxy radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3170830",
+      "status": "published-g4",
+      "calculatedCellsAudited": 244
+    },
+    {
+      "id": "cccbdb-22400266",
+      "cas": "22400-26-6",
+      "casDigits": "22400266",
+      "formula": "NCO",
+      "name": "isocyanato radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=22400266",
+      "status": "published-g4",
+      "calculatedCellsAudited": 228
+    },
+    {
+      "id": "cccbdb-13840885",
+      "cas": "13840-88-5",
+      "casDigits": "13840885",
+      "formula": "BO2",
+      "name": "Boron dioxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13840885",
+      "status": "published-g4",
+      "calculatedCellsAudited": 188
+    },
+    {
+      "id": "cccbdb-10024972",
+      "cas": "10024-97-2",
+      "casDigits": "10024972",
+      "formula": "N2O",
+      "name": "Nitrous oxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10024972",
+      "status": "published-g4",
+      "calculatedCellsAudited": 454
+    },
+    {
+      "id": "cccbdb-124389",
+      "cas": "124-38-9",
+      "casDigits": "124389",
+      "formula": "CO2",
+      "name": "Carbon dioxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=124389",
+      "status": "published-g4",
+      "calculatedCellsAudited": 75
+    },
+    {
+      "id": "cccbdb-10102440",
+      "cas": "10102-44-0",
+      "casDigits": "10102440",
+      "formula": "NO2",
+      "name": "Nitrogen dioxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10102440",
+      "status": "published-g4",
+      "calculatedCellsAudited": 239
+    },
+    {
+      "id": "cccbdb-10028156",
+      "cas": "10028-15-6",
+      "casDigits": "10028156",
+      "formula": "O3",
+      "name": "Ozone",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10028156",
+      "status": "published-g4",
+      "calculatedCellsAudited": 43
+    },
+    {
+      "id": "cccbdb-18130740",
+      "cas": "18130-74-0",
+      "casDigits": "18130740",
+      "formula": "FHF",
+      "name": "Hydrogen difluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=18130740",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 7
+    },
+    {
+      "id": "cccbdb-2154598",
+      "cas": "2154-59-8",
+      "casDigits": "2154598",
+      "formula": "CF2",
+      "name": "Difluoromethylene",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2154598",
+      "status": "published-g4",
+      "calculatedCellsAudited": 50
+    },
+    {
+      "id": "cccbdb-14457659",
+      "cas": "14457-65-9",
+      "casDigits": "14457659",
+      "formula": "AlH2",
+      "name": "aluminum dihydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14457659",
+      "status": "published-g4",
+      "calculatedCellsAudited": 210
+    },
+    {
+      "id": "cccbdb-13825906",
+      "cas": "13825-90-6",
+      "casDigits": "13825906",
+      "formula": "SiH2",
+      "name": "silicon dihydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13825906",
+      "status": "published-g4",
+      "calculatedCellsAudited": 118
+    },
+    {
+      "id": "cccbdb-13765430",
+      "cas": "13765-43-0",
+      "casDigits": "13765430",
+      "formula": "PH2",
+      "name": "Phosphino radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13765430",
+      "status": "published-g4",
+      "calculatedCellsAudited": 155
+    },
+    {
+      "id": "cccbdb-12164975",
+      "cas": "12164-97-5",
+      "casDigits": "12164975",
+      "formula": "PO2",
+      "name": "Phosphorus dioxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12164975",
+      "status": "published-g4",
+      "calculatedCellsAudited": 152
+    },
+    {
+      "id": "cccbdb-7783064",
+      "cas": "7783-06-4",
+      "casDigits": "7783064",
+      "formula": "H2S",
+      "name": "Hydrogen sulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7783064",
+      "status": "published-g4",
+      "calculatedCellsAudited": 7
+    },
+    {
+      "id": "cccbdb-36058283",
+      "cas": "36058-28-3",
+      "casDigits": "36058283",
+      "formula": "HCS",
+      "name": "Thioformyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=36058283",
+      "status": "published-g4",
+      "calculatedCellsAudited": 43
+    },
+    {
+      "id": "cccbdb-9000242",
+      "cas": "9000-24-2",
+      "casDigits": "9000242",
+      "formula": "HNS",
+      "name": "Sulfur imide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=9000242",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 241
+    },
+    {
+      "id": "cccbdb-15941772",
+      "cas": "15941-77-2",
+      "casDigits": "15941772",
+      "formula": "SCN",
+      "name": "thiocyanato radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=15941772",
+      "status": "published-g4",
+      "calculatedCellsAudited": 199
+    },
+    {
+      "id": "cccbdb-75150",
+      "cas": "75-15-0",
+      "casDigits": "75150",
+      "formula": "CS2",
+      "name": "Carbon disulfide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=75150",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 258
+    },
+    {
+      "id": "cccbdb-7446095",
+      "cas": "7446-09-5",
+      "casDigits": "7446095",
+      "formula": "SO2",
+      "name": "Sulfur dioxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7446095",
+      "status": "published-g4",
+      "calculatedCellsAudited": 272
+    },
+    {
+      "id": "cccbdb-12597034",
+      "cas": "12597-03-4",
+      "casDigits": "12597034",
+      "formula": "S3",
+      "name": "Sulfur trimer",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12597034",
+      "status": "published-g4",
+      "calculatedCellsAudited": 217
+    },
+    {
+      "id": "cccbdb-13814250",
+      "cas": "13814-25-0",
+      "casDigits": "13814250",
+      "formula": "SF2",
+      "name": "sulfur difluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13814250",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 44
+    },
+    {
+      "id": "cccbdb-1605727",
+      "cas": "1605-72-7",
+      "casDigits": "1605727",
+      "formula": "CCl2",
+      "name": "dichloromethylene",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=1605727",
+      "status": "published-g4",
+      "calculatedCellsAudited": 216
+    },
+    {
+      "id": "cccbdb-10049044",
+      "cas": "10049-04-4",
+      "casDigits": "10049044",
+      "formula": "OClO",
+      "name": "Chlorine dioxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10049044",
+      "status": "published-g4",
+      "calculatedCellsAudited": 537
+    },
+    {
+      "id": "cccbdb-24968556",
+      "cas": "24968-55-6",
+      "casDigits": "24968556",
+      "formula": "GeH2",
+      "name": "germylene",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=24968556",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 358
+    },
+    {
+      "id": "cccbdb-13283313",
+      "cas": "13283-31-3",
+      "casDigits": "13283313",
+      "formula": "BH3",
+      "name": "boron trihydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13283313",
+      "status": "published-g4",
+      "calculatedCellsAudited": 21
+    },
+    {
+      "id": "cccbdb-2229074",
+      "cas": "2229-07-4",
+      "casDigits": "2229074",
+      "formula": "CH3",
+      "name": "Methyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2229074",
+      "status": "published-g4",
+      "calculatedCellsAudited": 500
+    },
+    {
+      "id": "cccbdb-2143693",
+      "cas": "2143-69-3",
+      "casDigits": "2143693",
+      "formula": "CCH2",
+      "name": "vinylidene",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2143693",
+      "status": "published-g4",
+      "calculatedCellsAudited": 225
+    },
+    {
+      "id": "cccbdb-74862",
+      "cas": "74-86-2",
+      "casDigits": "74862",
+      "formula": "C2H2",
+      "name": "Acetylene",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74862",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 50
+    },
+    {
+      "id": "cccbdb-7664417",
+      "cas": "7664-41-7",
+      "casDigits": "7664417",
+      "formula": "NH3",
+      "name": "Ammonia",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7664417",
+      "status": "published-g4",
+      "calculatedCellsAudited": 397
+    },
+    {
+      "id": "cccbdb-50000",
+      "cas": "50-00-0",
+      "casDigits": "50000",
+      "formula": "H2CO",
+      "name": "Formaldehyde",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=50000",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 462
+    },
+    {
+      "id": "cccbdb-12033497",
+      "cas": "12033-49-7",
+      "casDigits": "12033497",
+      "formula": "NO3",
+      "name": "Nitrogen trioxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12033497",
+      "status": "published-g4",
+      "calculatedCellsAudited": 33
+    },
+    {
+      "id": "cccbdb-7637072",
+      "cas": "7637-07-2",
+      "casDigits": "7637072",
+      "formula": "BF3",
+      "name": "Borane, trifluoro-",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7637072",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 5
+    },
+    {
+      "id": "cccbdb-2264213",
+      "cas": "2264-21-3",
+      "casDigits": "2264213",
+      "formula": "CF3",
+      "name": "Trifluoromethyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2264213",
+      "status": "published-g4",
+      "calculatedCellsAudited": 220
+    },
+    {
+      "id": "cccbdb-7783542",
+      "cas": "7783-54-2",
+      "casDigits": "7783542",
+      "formula": "NF3",
+      "name": "Nitrogen trifluoride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7783542",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 8
+    },
+    {
+      "id": "cccbdb-7784216",
+      "cas": "7784-21-6",
+      "casDigits": "7784216",
+      "formula": "AlH3",
+      "name": "aluminum trihydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7784216",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 2
+    },
+    {
+      "id": "cccbdb-13765441",
+      "cas": "13765-44-1",
+      "casDigits": "13765441",
+      "formula": "SiH3",
+      "name": "Silyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13765441",
+      "status": "published-g4",
+      "calculatedCellsAudited": 275
+    },
+    {
+      "id": "cccbdb-865361",
+      "cas": "865-36-1",
+      "casDigits": "865361",
+      "formula": "H2CS",
+      "name": "Thioformaldehyde",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=865361",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 342
+    },
+    {
+      "id": "cccbdb-7446119",
+      "cas": "7446-11-9",
+      "casDigits": "7446119",
+      "formula": "SO3",
+      "name": "Sulfur trioxide",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7446119",
+      "status": "published-g4",
+      "calculatedCellsAudited": 236
+    },
+    {
+      "id": "cccbdb-3170807",
+      "cas": "3170-80-7",
+      "casDigits": "3170807",
+      "formula": "CCl3",
+      "name": "Trichloromethyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3170807",
+      "status": "published-g4",
+      "calculatedCellsAudited": 185
+    },
+    {
+      "id": "cccbdb-16971292",
+      "cas": "16971-29-2",
+      "casDigits": "16971292",
+      "formula": "BH4",
+      "name": "borohydride",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16971292",
+      "status": "published-g4",
+      "calculatedCellsAudited": 486
+    },
+    {
+      "id": "cccbdb-74828",
+      "cas": "74-82-8",
+      "casDigits": "74828",
+      "formula": "CH4",
+      "name": "Methane",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74828",
+      "status": "published-g4",
+      "calculatedCellsAudited": 363
+    },
+    {
+      "id": "cccbdb-2669898",
+      "cas": "2669-89-8",
+      "casDigits": "2669898",
+      "formula": "C2H3",
+      "name": "vinyl",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2669898",
+      "status": "published-g4",
+      "calculatedCellsAudited": 467
+    },
+    {
+      "id": "cccbdb-2143682",
+      "cas": "2143-68-2",
+      "casDigits": "2143682",
+      "formula": "CH3O",
+      "name": "Methoxy radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2143682",
+      "status": "published-g4",
+      "calculatedCellsAudited": 133
+    },
+    {
+      "id": "cccbdb-74851",
+      "cas": "74-85-1",
+      "casDigits": "74851",
+      "formula": "C2H4",
+      "name": "Ethylene",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74851",
+      "status": "published-g4",
+      "calculatedCellsAudited": 2
+    },
+    {
+      "id": "cccbdb-2932787",
+      "cas": "2932-78-7",
+      "casDigits": "2932787",
+      "formula": "C3H3",
+      "name": "Propargyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2932787",
+      "status": "published-g4",
+      "calculatedCellsAudited": 189
+    },
+    {
+      "id": "cccbdb-75058",
+      "cas": "75-05-8",
+      "casDigits": "75058",
+      "formula": "CH3CN",
+      "name": "Acetonitrile",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=75058",
+      "status": "published-g4",
+      "calculatedCellsAudited": 174
+    },
+    {
+      "id": "cccbdb-67561",
+      "cas": "67-56-1",
+      "casDigits": "67561",
+      "formula": "CH3OH",
+      "name": "Methyl alcohol",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=67561",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 234
+    },
+    {
+      "id": "cccbdb-3170692",
+      "cas": "3170-69-2",
+      "casDigits": "3170692",
+      "formula": "CH3CO",
+      "name": "Acetyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3170692",
+      "status": "published-g4",
+      "calculatedCellsAudited": 39
+    },
+    {
+      "id": "cccbdb-2143580",
+      "cas": "2143-58-0",
+      "casDigits": "2143580",
+      "formula": "CH3OO",
+      "name": "methylperoxy radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2143580",
+      "status": "published-g4",
+      "calculatedCellsAudited": 210
+    },
+    {
+      "id": "cccbdb-2025561",
+      "cas": "2025-56-1",
+      "casDigits": "2025561",
+      "formula": "C2H5",
+      "name": "Ethyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2025561",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 347
+    },
+    {
+      "id": "cccbdb-16919189",
+      "cas": "16919-18-9",
+      "casDigits": "16919189",
+      "formula": "PF6",
+      "name": "Hexafluorophosphate neutral",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16919189",
+      "status": "published-g4",
+      "calculatedCellsAudited": 224
+    },
+    {
+      "id": "cccbdb-36954037",
+      "cas": "36954-03-7",
+      "casDigits": "36954037",
+      "formula": "C3H3N2",
+      "name": "imidazolyl radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=36954037",
+      "status": "published-g4",
+      "calculatedCellsAudited": 321
+    },
+    {
+      "id": "cccbdb-23303095",
+      "cas": "23303-09-5",
+      "casDigits": "23303095",
+      "formula": "C4H4N",
+      "name": "pyrrolide radical",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=23303095",
+      "status": "published-g4",
+      "calculatedCellsAudited": 266
+    },
+    {
+      "id": "cccbdb-670542",
+      "cas": "670-54-2",
+      "casDigits": "670542",
+      "formula": "C6N4",
+      "name": "Tetracyanoethylene",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=670542",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 33
+    },
+    {
+      "id": "cccbdb-67641",
+      "cas": "67-64-1",
+      "casDigits": "67641",
+      "formula": "CH3COCH3",
+      "name": "Acetone",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=67641",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 205
+    },
+    {
+      "id": "cccbdb-2396012",
+      "cas": "2396-01-2",
+      "casDigits": "2396012",
+      "formula": "C6H5",
+      "name": "phenyl",
+      "kind": "molecule",
+      "sourceUrl": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2396012",
+      "status": "no-published-g4-overview-ea",
+      "calculatedCellsAudited": 120
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cccbdb.nist.gov/elecaff1x.asp",
+      "cacheFile": "elecaff1x.asp.html",
+      "bytes": 48028,
+      "sha256": "939c63347be376ef65ea03d3044a84fb09df0cc9113751b2a02be42a23e1e17f",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10024972",
+      "cacheFile": "elecaff2-10024972.html",
+      "bytes": 88342,
+      "sha256": "ef97acbb5eabd739939e73c0bff179ef403bc2fbaad1efb917dcb446b71ffdbe",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10028156",
+      "cacheFile": "elecaff2-10028156.html",
+      "bytes": 46048,
+      "sha256": "9be8b3ff0daad9defe6df77901c9b9787d5d5c3a954fdadc1802dffa7a426503",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10035106",
+      "cacheFile": "elecaff2-10035106.html",
+      "bytes": 110514,
+      "sha256": "fe362073b4b9e34b5b253bc3a39e162d1e2e63c80c45878dcd9695254ed1c825",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10043115",
+      "cacheFile": "elecaff2-10043115.html",
+      "bytes": 55776,
+      "sha256": "cb667398acb96babcbe69bc93bf15f16223ff65ce28b57a64aeb15c05713c34a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10049044",
+      "cacheFile": "elecaff2-10049044.html",
+      "bytes": 100097,
+      "sha256": "7f0c975d029adeb2f6d8e43a7b4896126729ad13e54d57f70478af9f364162fc",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10097286",
+      "cacheFile": "elecaff2-10097286.html",
+      "bytes": 70986,
+      "sha256": "949eda14aa7c3ac5e2aabd402c5e40418ae2bf2c44d18e988079074d446c3863",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10102439",
+      "cacheFile": "elecaff2-10102439.html",
+      "bytes": 114990,
+      "sha256": "2ba527420548899fc9e7fc1e834024fb1b80e0fcacc5bc1dedc584c90e3dbcf3",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=10102440",
+      "cacheFile": "elecaff2-10102440.html",
+      "bytes": 70787,
+      "sha256": "d3b3052d7f4c6f6a5cae7f87464351130588dfa7f9bd49cc3e05cddd52d8f696",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=11128248",
+      "cacheFile": "elecaff2-11128248.html",
+      "bytes": 81298,
+      "sha256": "c627926164365f9dde80551d6392ab7cf521d42c8741ba86d9a3ee50460bf229",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12011540",
+      "cacheFile": "elecaff2-12011540.html",
+      "bytes": 47714,
+      "sha256": "9e9d3cedbc7035009353195c5ee92668cd17269134bee8d87e4a02debaaa776c",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12032369",
+      "cacheFile": "elecaff2-12032369.html",
+      "bytes": 68045,
+      "sha256": "296b9016b53fe96c88f8bb1a34e237b7ab4dc80b5f57b269145e6d420838cb3a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12033497",
+      "cacheFile": "elecaff2-12033497.html",
+      "bytes": 47665,
+      "sha256": "2139993b0dc53b97df9d35872af198f4d9b02614186f5685d231d4389fa62788",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12033566",
+      "cacheFile": "elecaff2-12033566.html",
+      "bytes": 80912,
+      "sha256": "99d4232839c52072643a0c1d12198615c5c94f43ea93f7ab5105074b6769bd72",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12033602",
+      "cacheFile": "elecaff2-12033602.html",
+      "bytes": 63151,
+      "sha256": "1a5df5432d231f6af35a869886ccec9ab1320c592dc75b4e04f7b78b292f26b5",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12061700",
+      "cacheFile": "elecaff2-12061700.html",
+      "bytes": 72513,
+      "sha256": "260b69c1d653c2d04f564be83ef26463a3ba9e9b319a8db3aafac0bf5e21244d",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12070154",
+      "cacheFile": "elecaff2-12070154.html",
+      "bytes": 55213,
+      "sha256": "db9020ecdf78e1c1dd816a2f8bfc5e77c844b2edfeb9020767ce9c04f536bed8",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12137643",
+      "cacheFile": "elecaff2-12137643.html",
+      "bytes": 75639,
+      "sha256": "c372d464c587c66fd5ff89cec821191be615c0fb9f7cc1fcd1b2d6371dfc97ea",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12142777",
+      "cacheFile": "elecaff2-12142777.html",
+      "bytes": 70154,
+      "sha256": "8a576ac72f998eeff96c9b78d5779efd7829259c9f6096f7fff9e7b0059a8e10",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12164975",
+      "cacheFile": "elecaff2-12164975.html",
+      "bytes": 61924,
+      "sha256": "9831ab2631e42009c43542f15fa40d063d7528866b2cd7e096b7437a1dd0de5e",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12185090",
+      "cacheFile": "elecaff2-12185090.html",
+      "bytes": 70503,
+      "sha256": "b6cc927f7468de29c873096f80d77fa140da96b5cb128a99f8de763a8c19b0e8",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12185170",
+      "cacheFile": "elecaff2-12185170.html",
+      "bytes": 68524,
+      "sha256": "80c5dd43bdf2077279c4b537d308d0a2e53cc420dedd5d8d180e07afc5218e4a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12190759",
+      "cacheFile": "elecaff2-12190759.html",
+      "bytes": 48347,
+      "sha256": "5aef91c8d6c69b9c81f16bb5001369a4e200d612dbd56c304fe0b05b6d718c29",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12228396",
+      "cacheFile": "elecaff2-12228396.html",
+      "bytes": 68540,
+      "sha256": "f746e23c496d3952b8ca278695a5fdd38089d6e95a1e81eb68d53ecb987e46d9",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12251900",
+      "cacheFile": "elecaff2-12251900.html",
+      "bytes": 68884,
+      "sha256": "16d1c5e019ccf632c1a4ec2aa8f1467ec13ee0c873d8fb49bd5994fd2691790a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12281366",
+      "cacheFile": "elecaff2-12281366.html",
+      "bytes": 70893,
+      "sha256": "350dd0fe624323b57e041293081b7f3864ab0e183854820a2a7f49180a0b4bba",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12326851",
+      "cacheFile": "elecaff2-12326851.html",
+      "bytes": 61633,
+      "sha256": "1a86c1b0f4dcca7b714721ac9f7cd4fde3f8b3a5a8313ae38cd97c5b1526509c",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12333492",
+      "cacheFile": "elecaff2-12333492.html",
+      "bytes": 53789,
+      "sha256": "e5d86f9ad1de04044bd116dc90de1f19d668583eac5c0ac7543d27f3abe1bf33",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12401864",
+      "cacheFile": "elecaff2-12401864.html",
+      "bytes": 65987,
+      "sha256": "eb8dbc9d173e45042adbb8eb9c4e9cd227e29a2c9fcd7979e76314cf5ea32b8a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=124389",
+      "cacheFile": "elecaff2-124389.html",
+      "bytes": 49308,
+      "sha256": "58959a84373f187dea805b5410a4673c480cf9501fe4301336439c8ec67f7e2d",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12504415",
+      "cacheFile": "elecaff2-12504415.html",
+      "bytes": 71863,
+      "sha256": "d3b6ea8340548bce737ddcdb7d36bdb80fc85c9f162093b6379ae929ddf629f9",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12505770",
+      "cacheFile": "elecaff2-12505770.html",
+      "bytes": 74179,
+      "sha256": "4828b180983657ff72ea0c4ad14e181d6cfe8cdcc38c0803a78ca31bcf7a1d53",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12596600",
+      "cacheFile": "elecaff2-12596600.html",
+      "bytes": 65181,
+      "sha256": "dacf70b3395427e7de229e740c16214bb8faa286b97e9fb88655a65b963c4a1a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12597034",
+      "cacheFile": "elecaff2-12597034.html",
+      "bytes": 67076,
+      "sha256": "779d90cc383284fb69313f3788562b82dfc4591f74ae70e5b1e649c8c10aeff2",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12597352",
+      "cacheFile": "elecaff2-12597352.html",
+      "bytes": 64644,
+      "sha256": "d6892abe114eb485522b3f0f36c3d5d011cdc6079860fe5f6b85f39ab85cc941",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=12640890",
+      "cacheFile": "elecaff2-12640890.html",
+      "bytes": 70407,
+      "sha256": "f19364a534604f5ffbb8c0a4b022b19131abcaee8c17be0c329ff46d25a1a227",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=1304569",
+      "cacheFile": "elecaff2-1304569.html",
+      "bytes": 52517,
+      "sha256": "9a0dcf038563c6a9fa65947aeae225559b9533b1766a4425e89516539be4192b",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=1309484",
+      "cacheFile": "elecaff2-1309484.html",
+      "bytes": 51623,
+      "sha256": "d9d8a6147c46656f4fde8ef87e7f0ec3e00cba6479c18393051cd2a7553bcdac",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13283313",
+      "cacheFile": "elecaff2-13283313.html",
+      "bytes": 40902,
+      "sha256": "c519eeda551db3a799426b70e009833dde500ab88e1ed8abba898a427a082715",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=1333740",
+      "cacheFile": "elecaff2-1333740.html",
+      "bytes": 85237,
+      "sha256": "b3e3a7ca87d814066ef8324b53334c1fc4ddca7966cb2f4377aaff4afba2d765",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13595818",
+      "cacheFile": "elecaff2-13595818.html",
+      "bytes": 47900,
+      "sha256": "76de4aff495eff9d4d379d9bbdbbe01e68e99008e5cd08ab66cde0e3931c7014",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13595829",
+      "cacheFile": "elecaff2-13595829.html",
+      "bytes": 47998,
+      "sha256": "d6fd3985add8b7c2113c959767115d736b23228ac43f259c6ccecf5f7fe68f9a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13597961",
+      "cacheFile": "elecaff2-13597961.html",
+      "bytes": 71593,
+      "sha256": "1c92a57878b45bb428fa37505a4f0d9d43096a3189883a519a3e76286e47fec0",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13597972",
+      "cacheFile": "elecaff2-13597972.html",
+      "bytes": 72993,
+      "sha256": "ba03b143ffa4527f9c1256c9fb8d09aef5342808de24d47d4d7945d32142d55c",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13598226",
+      "cacheFile": "elecaff2-13598226.html",
+      "bytes": 47288,
+      "sha256": "6bbf82cccf1ec0777a2c0c15686dbe7741acf7d8ae55132b68fe1edda363b5cc",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13765430",
+      "cacheFile": "elecaff2-13765430.html",
+      "bytes": 62438,
+      "sha256": "c216486eb10e04bcd85e9a204faab52247c4cdeba4b553527bba9acbbaff37d5",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13765441",
+      "cacheFile": "elecaff2-13765441.html",
+      "bytes": 74212,
+      "sha256": "23dfe8a4e56cb433eecf022ae6416d1097e4ae4224f281af8d0678fa0f7571a3",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13766262",
+      "cacheFile": "elecaff2-13766262.html",
+      "bytes": 56353,
+      "sha256": "3b0f411a4f4692eee8e9a9fc8b363f9eb220d7ffb5f853c740a56fe10b3c8e16",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13768600",
+      "cacheFile": "elecaff2-13768600.html",
+      "bytes": 52744,
+      "sha256": "e8cc886f875af25f1653b3417ae2d750a7c21b0ed283c1049592c6401690703d",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13770406",
+      "cacheFile": "elecaff2-13770406.html",
+      "bytes": 65281,
+      "sha256": "94ed27457034822b7970e192375c7f4363b7d028c73a93b7e12e6bd8faf838c6",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13774920",
+      "cacheFile": "elecaff2-13774920.html",
+      "bytes": 57426,
+      "sha256": "d3c0afc6d36025761d3d4594f36a629c0674209585ec109f02ac17f1417a5e40",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13774942",
+      "cacheFile": "elecaff2-13774942.html",
+      "bytes": 81399,
+      "sha256": "09c61967db52a54c8aedcb268c6081e374f87a88b12318c5dfe7272a30a9fee3",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13814250",
+      "cacheFile": "elecaff2-13814250.html",
+      "bytes": 45413,
+      "sha256": "b9a1f36925c9f7260322ef9c38c528389e94bff73a21c749bf2091dd277fd0e5",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13814501",
+      "cacheFile": "elecaff2-13814501.html",
+      "bytes": 70217,
+      "sha256": "13714d23d206f26d61b4d8bcfae429988e6ce2e941076d5339f3b6b5e4496c13",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13825906",
+      "cacheFile": "elecaff2-13825906.html",
+      "bytes": 60079,
+      "sha256": "544e238e630439567074819337c9cfe61662dca31f534f6ee13cca568a6a5e79",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13827322",
+      "cacheFile": "elecaff2-13827322.html",
+      "bytes": 72268,
+      "sha256": "82cf79e822874ade9777b1f456d2bc6f1f01510d3ed3d506562f42c2b93aeaaf",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13840885",
+      "cacheFile": "elecaff2-13840885.html",
+      "bytes": 65930,
+      "sha256": "a856bec864154c4606036c86b5304af84e7a6d030ec2d180e88187ee86e4aa30",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13863417",
+      "cacheFile": "elecaff2-13863417.html",
+      "bytes": 46950,
+      "sha256": "882035fa4f3c9d098ff424efb83980075a5bc4b8e47880ecc5314ddf5d98a289",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13863597",
+      "cacheFile": "elecaff2-13863597.html",
+      "bytes": 47306,
+      "sha256": "36bcd0300f20422df0ad2964d579259322dcb3ccfc341257802d2f12a6d84a94",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13940211",
+      "cacheFile": "elecaff2-13940211.html",
+      "bytes": 90184,
+      "sha256": "7680b588fa76c938691039d2de5f76afe5a219ff46ed9627ae3612cecfd8af3a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13940222",
+      "cacheFile": "elecaff2-13940222.html",
+      "bytes": 107684,
+      "sha256": "47dd772c28af8faa02b9acb2e022b0109171b0bcc7a75c912b60c19ca19d202a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13966579",
+      "cacheFile": "elecaff2-13966579.html",
+      "bytes": 71513,
+      "sha256": "c84d36107e73d8869eb2229eab84e9db63da10d5a0a52cdd64b8fbd33fc29930",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13967061",
+      "cacheFile": "elecaff2-13967061.html",
+      "bytes": 53015,
+      "sha256": "ec1865b3ad2f56ce6830211672fe62f18deeafb5f2d3640902bb7deb9673ea13",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13967141",
+      "cacheFile": "elecaff2-13967141.html",
+      "bytes": 70636,
+      "sha256": "282dc053295345f6125d6d4ee318ca8643accdc6c48a5830c35ddb63d0c63163",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=13967221",
+      "cacheFile": "elecaff2-13967221.html",
+      "bytes": 47150,
+      "sha256": "1d903222137df606942a0a71a02e2a087469c78bb634cf89eb23c16a15689aa4",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14332286",
+      "cacheFile": "elecaff2-14332286.html",
+      "bytes": 48600,
+      "sha256": "d78dc6226945106318309967c7da5bd3883a6debf4ac92b9793a5932b174efa6",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14332537",
+      "cacheFile": "elecaff2-14332537.html",
+      "bytes": 73083,
+      "sha256": "2c197ded3903c2eb1b97971a6166ce8d9cf07ff9a86428083b8aa2afcfc860ff",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452596",
+      "cacheFile": "elecaff2-14452596.html",
+      "bytes": 51757,
+      "sha256": "e5f41576ea6379e6f7adf9a71141664a293b915f9fb00495f29203339cc49055",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452609",
+      "cacheFile": "elecaff2-14452609.html",
+      "bytes": 47163,
+      "sha256": "4aa28f10e0c8a23123078d05128d3e2a3b7df1dd1f0e87fbc87ca7feae0aa6fc",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452610",
+      "cacheFile": "elecaff2-14452610.html",
+      "bytes": 52279,
+      "sha256": "c7638cc11141fb8a742f46b4de36defe3ffb8cfda54ee7124fded31e913968b5",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452643",
+      "cacheFile": "elecaff2-14452643.html",
+      "bytes": 70038,
+      "sha256": "efd51a1408ea133c5b3148e53a938215d0433c0f0a23b4966e3b37752032d537",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14452665",
+      "cacheFile": "elecaff2-14452665.html",
+      "bytes": 71910,
+      "sha256": "98e7676558a184b1c79c10fa1df6bc58111b2ba6c7de0f378a29ed54d76b930b",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14457648",
+      "cacheFile": "elecaff2-14457648.html",
+      "bytes": 67727,
+      "sha256": "e8fb2a5ecf2ddeaed2c2657cccb06164d6f20bee57e2786d42dfc40057bcfe8d",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14457659",
+      "cacheFile": "elecaff2-14457659.html",
+      "bytes": 68593,
+      "sha256": "d3995ef669452e71df7ddcba0f25dc96877116d9e62452bce33bfe43ae65d371",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14953287",
+      "cacheFile": "elecaff2-14953287.html",
+      "bytes": 63099,
+      "sha256": "d129f548bfff51827ff62625ae5164e1375338f6804e626bc8ba2e9dd8a1d48e",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14989298",
+      "cacheFile": "elecaff2-14989298.html",
+      "bytes": 62191,
+      "sha256": "2943c9ae44744e01b99deea53accaa1552db5e07426cd3720a6b6761aa25704b",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14989301",
+      "cacheFile": "elecaff2-14989301.html",
+      "bytes": 69735,
+      "sha256": "01e418c759fc58228bf4d375f4faa72a679541e5c12542466700250c85ffeaf5",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=14989323",
+      "cacheFile": "elecaff2-14989323.html",
+      "bytes": 72942,
+      "sha256": "379a4f534be85bda324b459d0df8937ff29bc901052644d1fec1abe714c980c7",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=15656196",
+      "cacheFile": "elecaff2-15656196.html",
+      "bytes": 77233,
+      "sha256": "c58110cd28e3e151a67aac5322a111f2046b9827dab8798d9d2d5057c737a341",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=15941772",
+      "cacheFile": "elecaff2-15941772.html",
+      "bytes": 66981,
+      "sha256": "42e37124e59e014eb0fd9d8f05472e11158f2d161c2d411dc24075db1238f1f1",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16027922",
+      "cacheFile": "elecaff2-16027922.html",
+      "bytes": 63222,
+      "sha256": "13ec5b823aaa60b953c7c57a894dc36c768aefbfc6720a0a712d3e0791917158",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=1605727",
+      "cacheFile": "elecaff2-1605727.html",
+      "bytes": 66883,
+      "sha256": "39ebe4777051d0506fd126233bfa6010f0adee9ab7543052bab2d11cb34916c9",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16068965",
+      "cacheFile": "elecaff2-16068965.html",
+      "bytes": 72044,
+      "sha256": "83083104b8e46678245a6d5da0c884bbf9ad4cc202207f23746a466eb05e76ae",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16674183",
+      "cacheFile": "elecaff2-16674183.html",
+      "bytes": 69444,
+      "sha256": "d2175cf8a351d6c33c5255107e591df1663d4c8a5634af3b685f611ee284841c",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16919189",
+      "cacheFile": "elecaff2-16919189.html",
+      "bytes": 65195,
+      "sha256": "50604efc116dbb67b40bb86f9df35cbe774a7507d1fdcd952abbededc5c37d6c",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=16971292",
+      "cacheFile": "elecaff2-16971292.html",
+      "bytes": 90064,
+      "sha256": "02544b7bc24cd08c3614f517d282b25d7a9c68a93ff03c86f378f7ab9899fc22",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=17167554",
+      "cacheFile": "elecaff2-17167554.html",
+      "bytes": 63591,
+      "sha256": "f5abc9afd7f1c302b5d8498029b3dc9f3ded3fc9dd6d7ad362b1ceb7b392a40d",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=17739478",
+      "cacheFile": "elecaff2-17739478.html",
+      "bytes": 71667,
+      "sha256": "a0556704254bad03dff2d07e4c6bd267f98698fa17ca6b9711d5f1f7fb5ab9a6",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=18130740",
+      "cacheFile": "elecaff2-18130740.html",
+      "bytes": 36472,
+      "sha256": "723dd4013952f1f2f08b381a6080a25a4849f97ff6b2437c9486edf109282b1b",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2025561",
+      "cacheFile": "elecaff2-2025561.html",
+      "bytes": 78277,
+      "sha256": "958beee2ac13a841657d158d29af1c4f2bf08a29ff91240ed850ca03d7ff93a1",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=20583555",
+      "cacheFile": "elecaff2-20583555.html",
+      "bytes": 48351,
+      "sha256": "bc4884f907836bb6d15bca730f90d07dc5454b7468f0b8662b9b11264a3bdc49",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2074875",
+      "cacheFile": "elecaff2-2074875.html",
+      "bytes": 90515,
+      "sha256": "8aad838193337ca980f8f250e6fdf6c4d44a0604c1ab96c79e59f91d80b9d55c",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2122487",
+      "cacheFile": "elecaff2-2122487.html",
+      "bytes": 82544,
+      "sha256": "3961cf67335953454495984d8fd17638f93768c9d69f7ad1fd9bd0b7c2f46525",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2143580",
+      "cacheFile": "elecaff2-2143580.html",
+      "bytes": 68330,
+      "sha256": "dc7187d2f3d452d6559e47f69981fee4df58f6c5328e7e182bc372c17ecd7f6b",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2143682",
+      "cacheFile": "elecaff2-2143682.html",
+      "bytes": 60405,
+      "sha256": "63523ed79eefa4861dd64e0bb8b691c199ffa8de33c7ee3642e42443a9a96635",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2143693",
+      "cacheFile": "elecaff2-2143693.html",
+      "bytes": 67847,
+      "sha256": "2fd11b20a608661d08baf0dd72777f349e3788d792fa26d710ee21ef434d48fe",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2154598",
+      "cacheFile": "elecaff2-2154598.html",
+      "bytes": 48210,
+      "sha256": "d30f496da3b46ffd837049b518b0b539934b90739dfd4e2daeae9c438f516802",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2229074",
+      "cacheFile": "elecaff2-2229074.html",
+      "bytes": 93835,
+      "sha256": "c03e0610e1e9e07b98c1534a06da75bff25f51a0e6f5a768f51e35dd7c454ae7",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=22400266",
+      "cacheFile": "elecaff2-22400266.html",
+      "bytes": 70447,
+      "sha256": "8febcb83ca9ba3326c29f387ef462c25c546f79d46f1089c6104a2dd0737f2ec",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2264213",
+      "cacheFile": "elecaff2-2264213.html",
+      "bytes": 69268,
+      "sha256": "375aa09059ce6b0ef26b258d6c9fa951ea216ca1d80601873aa0bb322e2b716e",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=23303095",
+      "cacheFile": "elecaff2-23303095.html",
+      "bytes": 71164,
+      "sha256": "3d47e35aea5240925a04daf67922729ff208680b8232fed79be8331be4488b93",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=23550450",
+      "cacheFile": "elecaff2-23550450.html",
+      "bytes": 70276,
+      "sha256": "28a802d3210bb622425290826c76125e9aec78a180ea2f5f16bbf7631791c578",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2396012",
+      "cacheFile": "elecaff2-2396012.html",
+      "bytes": 56986,
+      "sha256": "42fd4a379510db5fff3d59f3d17da54348b7cbf8778024acb4a711cc37054c1d",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=24304005",
+      "cacheFile": "elecaff2-24304005.html",
+      "bytes": 47237,
+      "sha256": "cb454aa37561937b8331db4b498b41824fe413b1da73eeea882582d296d780bc",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2465567",
+      "cacheFile": "elecaff2-2465567.html",
+      "bytes": 90814,
+      "sha256": "f89c618fc9373c8089bfd0580cd17c350dcda03c96a66ef03bcac3f623f20085",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=24968556",
+      "cacheFile": "elecaff2-24968556.html",
+      "bytes": 79500,
+      "sha256": "4c13c2d8ebac4a90d33e1cbf06d82d8f9b2c0e536c3001c80def480fbdee06fa",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=25681792",
+      "cacheFile": "elecaff2-25681792.html",
+      "bytes": 104017,
+      "sha256": "dc9237aa94df5aea9e4c82821ecd56b9a88b1eec378d0ca1170323ed446f6e48",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2597446",
+      "cacheFile": "elecaff2-2597446.html",
+      "bytes": 101903,
+      "sha256": "3e85998172819afd331a601743daa3faf904bbf62219c4d5a10378650a06a20f",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2669898",
+      "cacheFile": "elecaff2-2669898.html",
+      "bytes": 88545,
+      "sha256": "1b6435b1d1bdc05b26970a98bfc891e7e46f0565f297c7ee035b29c263711d9c",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2932787",
+      "cacheFile": "elecaff2-2932787.html",
+      "bytes": 64727,
+      "sha256": "c650d43062ad9fd06ce48067ca639d84d1345ef2bca5997add128760e9aded67",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=2944050",
+      "cacheFile": "elecaff2-2944050.html",
+      "bytes": 70078,
+      "sha256": "35122cb9c9660d9313bc131e3e134be6aa82e4dece7791be81d9fc5795bd9533",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=29904798",
+      "cacheFile": "elecaff2-29904798.html",
+      "bytes": 69214,
+      "sha256": "d48a49382a74668577d480dc7b6a39fff6a5d097e66cee436369680487d8329d",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3170692",
+      "cacheFile": "elecaff2-3170692.html",
+      "bytes": 46294,
+      "sha256": "9b4bf32efcc9f236efbda95b44acee3f8adaa94e23ae23e3ecb2a2f68ca581b9",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3170807",
+      "cacheFile": "elecaff2-3170807.html",
+      "bytes": 65339,
+      "sha256": "dcb21e6ea33c0c9115e1cb9306085d1426a05a52d8b98e030fa0f5c5e52fd958",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3170830",
+      "cacheFile": "elecaff2-3170830.html",
+      "bytes": 70911,
+      "sha256": "e9e51a07d111cef9caa05765566522294045c0526605b0c7b0694194976f44a3",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=32752946",
+      "cacheFile": "elecaff2-32752946.html",
+      "bytes": 47158,
+      "sha256": "80ab165733eb7a88191c0bb7ab01342d33425d695c65f8c94bd1545b09d85277",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3315375",
+      "cacheFile": "elecaff2-3315375.html",
+      "bytes": 56502,
+      "sha256": "e2fa80821183deeb6e3f8fcee6c6706bf92f3431f824cb4bfd8865da00769115",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3352576",
+      "cacheFile": "elecaff2-3352576.html",
+      "bytes": 98061,
+      "sha256": "6ac98c0f73181ed8b801c39fa5404d63156b32020680c9627161fc948fd1aef7",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=36058283",
+      "cacheFile": "elecaff2-36058283.html",
+      "bytes": 48107,
+      "sha256": "72710c50ff1c7150104cf38437ff4a7d3a267d712c145a210b7b5589ba3805aa",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=36954037",
+      "cacheFile": "elecaff2-36954037.html",
+      "bytes": 76139,
+      "sha256": "3c5b9fefa61daaf95bac1d22c8c4fd48971f26e6fb6299648c87f9ca086a661b",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=37279111",
+      "cacheFile": "elecaff2-37279111.html",
+      "bytes": 73928,
+      "sha256": "a6d3988967b1308382181b117b19e8a2356dac747a1bcb79a7dea826c73f0f7a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3889756",
+      "cacheFile": "elecaff2-3889756.html",
+      "bytes": 53144,
+      "sha256": "9c7d9490faa002a831e2702e09a87c2ac996ca746b149598dcac9220f67a57bf",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=3889767",
+      "cacheFile": "elecaff2-3889767.html",
+      "bytes": 48271,
+      "sha256": "1db1184337b2710d9cfdafca135b9546c5471c95b3b49cb196bc8f9ce4c4d65b",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=409212",
+      "cacheFile": "elecaff2-409212.html",
+      "bytes": 73933,
+      "sha256": "3c803a8a6c7d63e01531b31ccc1db4405cf893b994c23110b42bce5462493a82",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=50000",
+      "cacheFile": "elecaff2-50000.html",
+      "bytes": 95456,
+      "sha256": "c9c58824959204a743e064cb8138d8f7a67146fbdb9c4daeb0bffa87620efc27",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=630080",
+      "cacheFile": "elecaff2-630080.html",
+      "bytes": 105686,
+      "sha256": "e9f18d8b02b8b7ed80b649e6e8386d91aec13f213e25f5579aaa85c389c8b20a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=670542",
+      "cacheFile": "elecaff2-670542.html",
+      "bytes": 44727,
+      "sha256": "abb52825d6691443509d7cbbbe6d6398e83d22e7818ea095a0bf5f796fbae490",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=67561",
+      "cacheFile": "elecaff2-67561.html",
+      "bytes": 73190,
+      "sha256": "945d90abd4d1ef6ceb35c48a703d20617512809737ac8fc17b0b2cf1530dc2de",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=67641",
+      "cacheFile": "elecaff2-67641.html",
+      "bytes": 63522,
+      "sha256": "c621097f2ac0b532bf82aa7458e7644f14b5b7f4341eea012a47dd035aefc7a2",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7446095",
+      "cacheFile": "elecaff2-7446095.html",
+      "bytes": 74704,
+      "sha256": "69c384f5e8680ef62038cbdaec6ebe62e6310a72005388ee88bec26b2a70cece",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7446119",
+      "cacheFile": "elecaff2-7446119.html",
+      "bytes": 70144,
+      "sha256": "dfd5885b30d04b501720733c1af0fc10d94c7f1fbda3aa72ad479a11337b799e",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7446346",
+      "cacheFile": "elecaff2-7446346.html",
+      "bytes": 46945,
+      "sha256": "8ed6249bf1b3fc40978c27a98913e1889ad28ee400633d49b6b2841ce05ab301",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7447418",
+      "cacheFile": "elecaff2-7447418.html",
+      "bytes": 48286,
+      "sha256": "dc2e9033b1ffab10689f69a27e7998b3fd6684a9531d282b854b8ab0831af504",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74828",
+      "cacheFile": "elecaff2-74828.html",
+      "bytes": 80161,
+      "sha256": "c805fdb9f71ebbf6746bfae9206cc685a096e89a48ec206466fafc0ec01c0441",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74851",
+      "cacheFile": "elecaff2-74851.html",
+      "bytes": 33380,
+      "sha256": "60cdcb958dbda03a17013eca549f2a52aeb127dfa213281f1e59af5972e243c5",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74862",
+      "cacheFile": "elecaff2-74862.html",
+      "bytes": 42539,
+      "sha256": "65d47d0b110f66f2883e46e037376584db3920dfcf8c1da0cb5153fa6cd739a5",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=74908",
+      "cacheFile": "elecaff2-74908.html",
+      "bytes": 47234,
+      "sha256": "7fc7d75a473e26f829ad04eebab2c141baf0266003c4251c0fb104ab8336e73c",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=75058",
+      "cacheFile": "elecaff2-75058.html",
+      "bytes": 65140,
+      "sha256": "8070eefa859a9fe151346a16f0cd0dd28989c296421e5e84715b554267d7949f",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=75150",
+      "cacheFile": "elecaff2-75150.html",
+      "bytes": 65319,
+      "sha256": "c52a680f3954f6beb7be68735091b6b43ffeccd56d3164a55ee24d65a25b6155",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7550358",
+      "cacheFile": "elecaff2-7550358.html",
+      "bytes": 47358,
+      "sha256": "2673fd625d5dcfdc27e4f042b4bd8d6efc7645fca8543adbe716a352b2d2ee93",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7580678",
+      "cacheFile": "elecaff2-7580678.html",
+      "bytes": 54012,
+      "sha256": "d85cee258065726941c2048c4f4c8939c889229b1ea82c09cffe1fdba25fc2e4",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7637072",
+      "cacheFile": "elecaff2-7637072.html",
+      "bytes": 34913,
+      "sha256": "11dfa8c731fe41ec7efb9baad1b7a10d6d44e286bdc0261eb1eb9976279a3be2",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7646697",
+      "cacheFile": "elecaff2-7646697.html",
+      "bytes": 70867,
+      "sha256": "d089b5b80da9099085538749211f3c0a612b49b217e4675bc86909a016b85b5a",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7647010",
+      "cacheFile": "elecaff2-7647010.html",
+      "bytes": 101674,
+      "sha256": "750111f57a0f6d00fabdb0fd9df3968a64855be9eb96f50f95add527f5bae563",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7647145",
+      "cacheFile": "elecaff2-7647145.html",
+      "bytes": 72255,
+      "sha256": "abcfb3f598fee4840c3de574d37c661df5f89dd08badd2aa9d74bc97bdcd068e",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7647156",
+      "cacheFile": "elecaff2-7647156.html",
+      "bytes": 66898,
+      "sha256": "b7711ad306031d177d8a016fb56f636b6f0ad561af573f3d605838cd399d63c5",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7664393",
+      "cacheFile": "elecaff2-7664393.html",
+      "bytes": 103127,
+      "sha256": "91f574d07df9fe2b6dbeb439679d5e6f529d7b73b449b856907a2cba8d765431",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7664417",
+      "cacheFile": "elecaff2-7664417.html",
+      "bytes": 83511,
+      "sha256": "1897b3d1f487ca47c4a8ab9b39b077d9c4e59c4ebf5ead23ad9cbcebef9f62a4",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7681494",
+      "cacheFile": "elecaff2-7681494.html",
+      "bytes": 52527,
+      "sha256": "8a8093d82f849305e8be4fc905631819afd07d2534f9e6607303483683b0c560",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7726956",
+      "cacheFile": "elecaff2-7726956.html",
+      "bytes": 107544,
+      "sha256": "d596d5174524c1dd83ad717ab4a0070183a1e0bb361e4ffbf96e5395f8a802af",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7727379",
+      "cacheFile": "elecaff2-7727379.html",
+      "bytes": 94334,
+      "sha256": "dd54986314ee209e3c3af98673b2199ef5eadd94398cf23206ab5e7aec0901c5",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7732185",
+      "cacheFile": "elecaff2-7732185.html",
+      "bytes": 96773,
+      "sha256": "7a6b868e181a2c2b6890dff340ba2364dfe5fc95c53614605ca3e18700a83371",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7782414",
+      "cacheFile": "elecaff2-7782414.html",
+      "bytes": 96022,
+      "sha256": "e2f675f2cb45998a6317dc32d4f4f5f6c3c6990590fc33cc4b7fbbe8a56f13fe",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7782447",
+      "cacheFile": "elecaff2-7782447.html",
+      "bytes": 97636,
+      "sha256": "00515b9fb5da061ac493da824bf8f977cb39d90f0b7df6e84f388edb5b81749c",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7782505",
+      "cacheFile": "elecaff2-7782505.html",
+      "bytes": 82986,
+      "sha256": "4bf868678d445510a72fc10a57ff08e8477b6cbe51dc8f5ce23683adcdd14fc8",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7783064",
+      "cacheFile": "elecaff2-7783064.html",
+      "bytes": 34593,
+      "sha256": "23fcdf113d5bd2dad321d893a3686cc3de3acce1cdf68315bcab30346d8aa7e8",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7783542",
+      "cacheFile": "elecaff2-7783542.html",
+      "bytes": 34796,
+      "sha256": "2a27cd62e30501724fbe91160c9996db7a0541368514835e136470636968c818",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7784216",
+      "cacheFile": "elecaff2-7784216.html",
+      "bytes": 33379,
+      "sha256": "3d5fd7892fd2817f1bfa3bb3098c0bc902ebfbe029b176d7ddbb9a4dfdbd0d68",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7789244",
+      "cacheFile": "elecaff2-7789244.html",
+      "bytes": 53294,
+      "sha256": "40f5c4df40a0174c22f9b3d37262b2517592b0aff450f43b1f0b69ceda2ce0f8",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=7790898",
+      "cacheFile": "elecaff2-7790898.html",
+      "bytes": 65016,
+      "sha256": "ffcf426f86b6a8e9b78ebc5370063321eb751e55e8e9ac3463169268dce99353",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=865361",
+      "cacheFile": "elecaff2-865361.html",
+      "bytes": 87847,
+      "sha256": "31262c7a3735cc6c49b559206e457b9b659153f3a3e646eec96bfc6b71695b45",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=9000139",
+      "cacheFile": "elecaff2-9000139.html",
+      "bytes": 45873,
+      "sha256": "2d52ced4be8f2348fe07a85ef1782a8d6e655296185e9c91916b8a1afc836b93",
+      "retrievedOn": "2026-11-28"
+    },
+    {
+      "url": "https://cccbdb.nist.gov/elecaff2x.asp?casno=9000242",
+      "cacheFile": "elecaff2-9000242.html",
+      "bytes": 69591,
+      "sha256": "4d8aff52a9f9162de5360caa6813731c3d18563de446bc477883ce712e333360",
+      "retrievedOn": "2026-11-28"
+    }
+  ],
+  "files": [
+    {
+      "path": "cccbdb-g4.json",
+      "bytes": 220651,
+      "sha256": "e12d91b9ca0c93d724d0b66bb0f43fbf6fd23575db0c95d44fbfa42d8fe5e33f"
+    },
+    {
+      "path": "cccbdb-g4.js",
+      "bytes": 160670,
+      "sha256": "603caf77ecbfdaec2704c682890343500ed404735b2ced68eeb38fceff10916f"
+    },
+    {
+      "path": "cccbdb-g4.csv",
+      "bytes": 19005,
+      "sha256": "9748bc9a3708a1401ad5ab748854e837fa2aef4eb80d27d7e1640babf7fd5ace"
+    }
+  ]
+}
